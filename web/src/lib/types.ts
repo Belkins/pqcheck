@@ -129,6 +129,7 @@ export const CATEGORY_PRESETS = [
   'Cloud & CDN',
   'Auth & Identity',
   'Payments & FinTech',
+  'Banking & Enterprise',
   'Security & GRC',
   'Productivity & SaaS',
 ] as const;
@@ -140,6 +141,136 @@ export const QUICK_TRY_DOMAINS: Array<{ domain: string; label: string; ssh?: boo
   { domain: 'cloudflare.com', label: 'cloudflare.com' },
   { domain: 'stripe.com', label: 'stripe.com' },
   { domain: 'vanta.com', label: 'vanta.com' },
+];
+
+export type AppTab = 'grader' | 'cascade' | 'trust';
+
+export interface PulseEvent {
+  domain: string;
+  displayName?: string;
+  category?: string;
+  eventType?: 'upgraded' | 'regressed' | 'certRotated' | 'sshSplitResolved' | string;
+  previousGrade?: string;
+  currentGrade?: string;
+  previousGroup?: string;
+  currentGroup?: string;
+  previousCert?: string;
+  currentCert?: string;
+  verifiedTwice?: boolean;
+  detail?: string;
+  detectedAt?: string;
+}
+
+export interface PulseChangesData {
+  generatedAt: string;
+  previousDate?: string;
+  currentDate?: string;
+  totalTracked?: number;
+  hybridPqCount?: number;
+  hybridPqPercent?: number;
+  strictACount?: number;
+  upgraded: PulseEvent[];
+  regressed: PulseEvent[];
+  certRotated: PulseEvent[];
+  sshSplitResolved: PulseEvent[];
+}
+
+export interface VendorNudgeTemplate {
+  domain: string;
+  grade: string;
+  tlsVersion?: string;
+  negotiatedGroup?: string;
+  edgeProvider?: string;
+  subject: string;
+  body: string;
+}
+
+export interface CascadeResponse {
+  company: string;
+  scannedAt: string;
+  totalVendors: number;
+  reachableCount: number;
+  hybridPqCount: number;
+  hybridPqPercent: number;
+  strictACount: number;
+  weakestGrade: Grade;
+  hndlExposedDomains: string[];
+  nsa256EccLeafCount: number;
+  results: PqcResult[];
+  vendorNudgeTemplates: VendorNudgeTemplate[];
+  source: 'live' | 'snapshot';
+}
+
+export interface TrustQuestionnaireItem {
+  id: string;
+  category?: string;
+  question: string;
+  status: string;
+  answer: string;
+  evidence?: string;
+}
+
+export interface TrustAttestation {
+  alg: string;
+  kid: string;
+  issuedAt: string;
+  signature: string;
+  payloadSha256?: string;
+  canonicalPayload?: string;
+  verifyJwksUrl?: string;
+}
+
+export interface TrustProfile {
+  slug: string;
+  companyName: string;
+  primaryDomain: string;
+  domains: string[];
+  updatedAt: string;
+  overallGrade: Grade;
+  hybridPqCount?: number;
+  totalEndpoints?: number;
+  endpoints: PqcResult[];
+  zeroCbomSummary?: Record<string, unknown> | null;
+  questionnaire: TrustQuestionnaireItem[];
+  attestation?: TrustAttestation | null;
+  trustUrl?: string;
+  verifyJwksUrl?: string;
+  rawJson?: unknown;
+}
+
+export const CASCADE_PRESETS: Array<{ label: string; company: string; domains: string[] }> = [
+  {
+    label: 'Modern SaaS Stack (10 vendors)',
+    company: 'Modern B2B SaaS Stack',
+    domains: [
+      'github.com',
+      'stripe.com',
+      'slack.com',
+      'okta.com',
+      'cloudflare.com',
+      'vercel.com',
+      'datadoghq.com',
+      'notion.so',
+      'linear.app',
+      'vanta.com',
+    ],
+  },
+  {
+    label: 'AI & FinTech Stack (10 vendors)',
+    company: 'AI & FinTech Production Stack',
+    domains: [
+      'api.openai.com',
+      'api.anthropic.com',
+      'gemini.google.com',
+      'stripe.com',
+      'adyen.com',
+      'plaid.com',
+      'twilio.com',
+      'snowflake.com',
+      'mongodb.com',
+      'docusign.com',
+    ],
+  },
 ];
 
 export const COMPARE_PRESETS: Array<{ a: string; b: string; label: string }> = [

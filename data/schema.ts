@@ -15,6 +15,7 @@ export type SaasCategory =
   | 'Cloud & CDN'
   | 'Auth & Identity'
   | 'Payments & FinTech'
+  | 'Banking & Enterprise'
   | 'Security & GRC'
   | 'Productivity & SaaS';
 
@@ -171,4 +172,151 @@ export interface SaasIndexSnapshot {
   methodologyNote: string;
   summary: SaasIndexSummary;
   endpoints: PqcEndpointResult[];
+}
+
+// ==================== WAVE B: PQC INTERNET PULSE, CASCADE & TRUSTPQC ====================
+
+export interface PulseChangeEvent {
+  domain: string;
+  displayName?: string;
+  category?: SaasCategory | string;
+  eventType: 'upgraded' | 'regressed' | 'certRotated' | 'sshSplitResolved';
+  detectedAt: string;
+  previousGrade: PqcGrade | string;
+  currentGrade: PqcGrade | string;
+  previousGroup: string;
+  currentGroup: string;
+  previousCert?: string;
+  currentCert?: string;
+  verifiedTwice: boolean;
+  summary: string;
+}
+
+export interface PulseChangesSnapshot {
+  schemaVersion: '1.0.0';
+  generatedAt: string;
+  snapshotDate: string;
+  previousDate?: string;
+  totalTracked: number;
+  hybridPqCount: number;
+  hybridPqPercent: number;
+  strictACount: number;
+  upgraded: PulseChangeEvent[];
+  regressed: PulseChangeEvent[];
+  certRotated: PulseChangeEvent[];
+  sshSplitResolved: PulseChangeEvent[];
+}
+
+export interface DomainHistoryPoint {
+  date: string;
+  grade: PqcGrade | string;
+  score: number;
+  hybridPqSupported: boolean;
+  negotiatedGroup: string;
+  leafCertAlgorithm: string;
+}
+
+export interface DomainHistoryResponse {
+  domain: string;
+  points: DomainHistoryPoint[];
+}
+
+export interface CascadeRequest {
+  company?: string;
+  domains: string[];
+}
+
+export interface VendorNudgeTemplate {
+  domain: string;
+  grade: PqcGrade | string;
+  tlsVersion: string;
+  negotiatedGroup: string;
+  edgeProvider: string;
+  subject: string;
+  body: string;
+}
+
+export interface CascadeResponse {
+  company?: string;
+  scannedAt: string;
+  totalVendors: number;
+  reachableCount: number;
+  hybridPqCount: number;
+  hybridPqPercent: number;
+  strictACount: number;
+  weakestGrade: PqcGrade | string;
+  hndlExposedDomains: string[];
+  nsa256EccLeafCount: number;
+  results: PqcEndpointResult[];
+  vendorNudgeTemplates: VendorNudgeTemplate[];
+}
+
+export interface ZeroCbomNumbersOnlySummary {
+  schemaVersion?: string;
+  tool?: string;
+  toolVersion?: string;
+  toolSha256?: string;
+  scannedAt?: string;
+  zeroEgress?: boolean;
+  numbersOnly?: boolean;
+  postureGrade?: string;
+  filesScanned?: number;
+  totalFindings?: number;
+  suppressedCount?: number;
+  countsByTier?: Record<string, number>;
+  countsByCategory?: Record<string, number>;
+  countsByRuleId?: Record<string, number>;
+  countsByAlgorithm?: Record<string, number>;
+}
+
+export interface TrustQuestionnaireItem {
+  id: string;
+  category: string;
+  question: string;
+  status: 'pass' | 'partial' | 'action-needed' | 'info';
+  answer: string;
+  evidence: string;
+}
+
+export interface TrustAttestation {
+  kid: string;
+  alg: 'EdDSA';
+  signedAt: string;
+  payloadSha256: string;
+  canonicalPayload: string;
+  signature: string;
+  verifyJwksUrl: string;
+}
+
+export interface TrustProfile {
+  schemaVersion: '1.0.0';
+  slug: string;
+  companyName: string;
+  primaryDomain: string;
+  domains: string[];
+  generatedAt: string;
+  overallGrade: PqcGrade | string;
+  hybridPqCount: number;
+  totalEndpoints: number;
+  endpoints: PqcEndpointResult[];
+  zeroCbomNumbersOnly?: ZeroCbomNumbersOnlySummary | null;
+  questionnaire: TrustQuestionnaireItem[];
+  attestation: TrustAttestation;
+}
+
+export interface TrustCreateRequest {
+  slug: string;
+  companyName: string;
+  primaryDomain: string;
+  extraDomains?: string[];
+  zeroCbomNumbersOnly?: ZeroCbomNumbersOnlySummary | null;
+}
+
+export interface TrustCreateResponse {
+  ok: boolean;
+  slug: string;
+  trustUrl: string;
+  verifyJwksUrl: string;
+  attestation: TrustAttestation;
+  profile: TrustProfile;
 }

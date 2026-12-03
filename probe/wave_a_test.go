@@ -499,7 +499,7 @@ func TestLoadTargets_ExternalJSON(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadTargets(../data/targets.json) failed: %v", err)
 	}
-	if len(targets) != 114 {
-		t.Fatalf("loaded %d targets, want 114", len(targets))
+	if len(targets) < 250 {
+		t.Fatalf("loaded %d targets, want >= 250", len(targets))
 	}
 }

@@ -34,10 +34,11 @@ const (
 )
 
 type indexPayload struct {
-	raw      []byte
-	gzipped  []byte
-	etag     string
-	byDomain map[string]PqcEndpointResult
+	raw          []byte
+	gzipped      []byte
+	etag         string
+	snapshotDate string
+	byDomain     map[string]PqcEndpointResult
 }
 
 func loadIndexPayload(path string) (*indexPayload, error) {
@@ -62,34 +63,45 @@ func loadIndexPayload(path string) (*indexPayload, error) {
 		return nil, err
 	}
 
-	byDomain := make(map[string]PqcEndpointResult, 128)
+	byDomain := make(map[string]PqcEndpointResult, 300)
+	snapDate := ""
 	var snap SaasIndexSnapshot
 	if err := json.Unmarshal(raw, &snap); err == nil {
+		snapDate = snap.SnapshotDate
 		for _, ep := range snap.Endpoints {
 			byDomain[strings.ToLower(ep.Domain)] = ep
 		}
 	}
 
 	return &indexPayload{
-		raw:      raw,
-		gzipped:  gzBuf.Bytes(),
-		etag:     etag,
-		byDomain: byDomain,
+		raw:          raw,
+		gzipped:      gzBuf.Bytes(),
+		etag:         etag,
+		snapshotDate: snapDate,
+		byDomain:     byDomain,
 	}, nil
 }
 
 type ProbeServer struct {
-	indexPath     string
-	indexPayload  atomic.Pointer[indexPayload]
-	leads         *LeadStore
-	sem           chan struct{}
-	cache         *BoundedScanCache
-	flight        *SingleflightGroup[PqcEndpointResult]
-	scanLimiter   *SlidingWindowLimiter
-	freshCooldown *FreshCooldownTracker
-	ogCacheDir    string
-	origin        string
-	scanFn        func(ctx context.Context, spec TargetSpec, probeSsh bool, probeMx bool, mxStarttls bool) (PqcEndpointResult, error)
+	indexPath      string
+	changesPath    string
+	rssPath        string
+	historyDir     string
+	indexPayload   atomic.Pointer[indexPayload]
+	changesPayload atomic.Pointer[changesPayload]
+	leads          *LeadStore
+	keys           *Ed25519KeyManager
+	trustDir       string
+	sem            chan struct{}
+	cache          *BoundedScanCache
+	flight         *SingleflightGroup[PqcEndpointResult]
+	scanLimiter    *SlidingWindowLimiter
+	cascadeLimiter *SlidingWindowLimiter
+	trustLimiter   *SlidingWindowLimiter
+	freshCooldown  *FreshCooldownTracker
+	ogCacheDir     string
+	origin         string
+	scanFn         func(ctx context.Context, spec TargetSpec, probeSsh bool, probeMx bool, mxStarttls bool) (PqcEndpointResult, error)
 }
 
 func NewProbeServer(indexPath string) *ProbeServer {
@@ -97,25 +109,59 @@ func NewProbeServer(indexPath string) *ProbeServer {
 	if origin == "" {
 		origin = defaultPublicOrigin
 	}
+
+	dataDir := filepath.Dir(indexPath)
+	changesPath := strings.TrimSpace(os.Getenv("PQCHECK_CHANGES_PATH"))
+	if changesPath == "" && dataDir != "" && dataDir != "." {
+		changesPath = filepath.Join(dataDir, "changes.json")
+	}
+	rssPath := strings.TrimSpace(os.Getenv("PQCHECK_RSS_PATH"))
+	if rssPath == "" && dataDir != "" && dataDir != "." {
+		rssPath = filepath.Join(dataDir, "changes.rss")
+	}
+	historyDir := strings.TrimSpace(os.Getenv("PQCHECK_HISTORY_DIR"))
+	if historyDir == "" && dataDir != "" && dataDir != "." {
+		historyDir = filepath.Join(dataDir, "history")
+	}
+
+	km, err := NewEd25519KeyManager(resolveSigningKeyPath())
+	if err != nil {
+		log.Printf("WARN: persistent Ed25519 key load failed (%v); generating ephemeral keypair", err)
+		km, _ = NewEd25519KeyManager("")
+	}
+
 	srv := &ProbeServer{
-		indexPath: indexPath,
+		indexPath:   indexPath,
+		changesPath: changesPath,
+		rssPath:     rssPath,
+		historyDir:  historyDir,
 		leads: NewLeadStore(
 			os.Getenv("PQCHECK_LEADS_PATH"),
 			os.Getenv("PQCHECK_ADMIN_TOKEN"),
 			os.Getenv("PQCHECK_LEAD_WEBHOOK_URL"),
 		),
-		sem:           make(chan struct{}, maxConcurrentScans),
-		cache:         NewBoundedScanCache(maxCacheEntries, cacheTTL),
-		flight:        NewSingleflightGroup[PqcEndpointResult](),
-		scanLimiter:   NewSlidingWindowLimiter(scanRateLimitMax, scanRateLimitWindow),
-		freshCooldown: NewFreshCooldownTracker(freshRescanCooldown),
-		ogCacheDir:    resolveOGCacheDir(),
-		origin:        origin,
-		scanFn:        ScanEndpoint,
+		keys:           km,
+		trustDir:       resolveTrustDir(),
+		sem:            make(chan struct{}, maxConcurrentScans),
+		cache:          NewBoundedScanCache(maxCacheEntries, cacheTTL),
+		flight:         NewSingleflightGroup[PqcEndpointResult](),
+		scanLimiter:    NewSlidingWindowLimiter(scanRateLimitMax, scanRateLimitWindow),
+		cascadeLimiter: NewSlidingWindowLimiter(cascadeRateLimitMax, cascadeRateLimitWindow),
+		trustLimiter:   NewSlidingWindowLimiter(trustRateLimitMax, trustRateLimitWindow),
+		freshCooldown:  NewFreshCooldownTracker(freshRescanCooldown),
+		ogCacheDir:     resolveOGCacheDir(),
+		origin:         origin,
+		scanFn:         ScanEndpoint,
 	}
+
+	var loadedIdx *indexPayload
 	if idx, err := loadIndexPayload(indexPath); err == nil {
 		srv.indexPayload.Store(idx)
+		loadedIdx = idx
 	}
+	srv.changesPayload.Store(loadChangesPayload(changesPath, rssPath, loadedIdx, origin))
+	srv.SeedDemoTrustProfile()
+
 	return srv
 }
 
@@ -236,6 +282,17 @@ func (s *ProbeServer) Routes() http.Handler {
 	mux.HandleFunc("/api/badge", s.handleBadge)
 	mux.HandleFunc("/api/badge/", s.handleBadge)
 	mux.HandleFunc("/r/", s.handleRenderShare)
+
+	// Wave B: PQC Internet Pulse, Cascade Scanner & TrustPQC Verifiable Portal
+	mux.HandleFunc("/api/changes", s.handleChanges)
+	mux.HandleFunc("/api/changes.rss", s.handleChangesRSS)
+	mux.HandleFunc("/api/history", s.handleHistory)
+	mux.HandleFunc("/api/admin/reload-index", s.handleAdminReloadIndex)
+	mux.HandleFunc("/api/cascade", s.handleCascade)
+	mux.HandleFunc("/.well-known/pqcheck-jwks.json", s.handleJWKS)
+	mux.HandleFunc("/api/trust", s.handleTrustAPI)
+	mux.HandleFunc("/api/trust/", s.handleTrustAPI)
+	mux.HandleFunc("/trust/", s.handleRenderTrust)
 	return mux
 }
 
@@ -340,7 +397,6 @@ func (s *ProbeServer) runCoalescedScan(ctx context.Context, r *http.Request, dom
 	}
 
 	result, _, err := s.flight.Do(ctx, flightKey, func() (PqcEndpointResult, error) {
-		// Acquire bounded concurrency slot inside singleflight so coalesced waiters share 1 slot
 		select {
 		case s.sem <- struct{}{}:
 			defer func() { <-s.sem }()
@@ -348,7 +404,6 @@ func (s *ProbeServer) runCoalescedScan(ctx context.Context, r *http.Request, dom
 			return PqcEndpointResult{}, scanQueueFullError{}
 		}
 
-		// Detached timeout context so one client disconnect does not abort shared waiters
 		scanCtx, cancel := context.WithTimeout(context.Background(), defaultScanTimeout)
 		defer cancel()
 
@@ -380,8 +435,6 @@ func (s *ProbeServer) runCoalescedScan(ctx context.Context, r *http.Request, dom
 	return result, http.StatusOK, nil
 }
 
-// resolveEndpointForCard returns a cached index result, LRU scan result, or coalesced live scan
-// for OG PNG cards, SVG badges, and /r/:domain SSR pages.
 func (s *ProbeServer) resolveEndpointForCard(ctx context.Context, r *http.Request, domain string) (PqcEndpointResult, int, error) {
 	if idx, err := s.getIndexPayload(); err == nil {
 		if ep, ok := idx.byDomain[domain]; ok {
@@ -514,15 +567,36 @@ func BuildIndexSnapshot(endpoints []PqcEndpointResult, snapshotDate string) Saas
 	}
 }
 
-func runBatchScan(targetsPath, outPath string, workers int) error {
-	targets, err := LoadTargets(targetsPath)
+type batchScanOpts struct {
+	targetsPath   string
+	outPath       string
+	diffPrevPath  string
+	outChanges    string
+	outRSS        string
+	outHistoryDir string
+	workers       int
+}
+
+func runBatchScan(opts batchScanOpts) error {
+	targets, err := LoadTargets(opts.targetsPath)
 	if err != nil {
 		return err
 	}
-	log.Printf("Starting live PQCheck scan of %d endpoints with %d workers (targets=%s)...", len(targets), workers, targetsPath)
+	log.Printf("Starting live PQCheck scan of %d endpoints with %d workers (targets=%s)...", len(targets), opts.workers, opts.targetsPath)
+
+	// Load previous snapshot BEFORE overwriting opts.outPath in case diffPrevPath == outPath
+	var prevSnap *SaasIndexSnapshot
+	if strings.TrimSpace(opts.diffPrevPath) != "" {
+		if raw, err := os.ReadFile(opts.diffPrevPath); err == nil {
+			var p SaasIndexSnapshot
+			if jerr := json.Unmarshal(raw, &p); jerr == nil && len(p.Endpoints) > 0 {
+				prevSnap = &p
+			}
+		}
+	}
 
 	results := make([]PqcEndpointResult, len(targets))
-	sem := make(chan struct{}, workers)
+	sem := make(chan struct{}, opts.workers)
 	var wg sync.WaitGroup
 
 	for i, target := range targets {
@@ -533,6 +607,11 @@ func runBatchScan(targetsPath, outPath string, workers int) error {
 			defer func() { <-sem }()
 
 			res, err := ScanEndpoint(context.Background(), spec, spec.ProbeSsh, true, false)
+			for attempt := 0; err != nil && attempt < 2; attempt++ {
+				// Retry with progressive backoff to ride out stub DNS resolver rate limits
+				time.Sleep(time.Duration(attempt+1) * 1200 * time.Millisecond)
+				res, err = ScanEndpoint(context.Background(), spec, spec.ProbeSsh, true, false)
+			}
 			if err != nil {
 				results[idx] = PqcEndpointResult{
 					Domain:      spec.Domain,
@@ -581,7 +660,27 @@ func runBatchScan(targetsPath, outPath string, workers int) error {
 
 	wg.Wait()
 
-	// Sort cleanly: highest score first, then domain A-Z
+	// Second-pass recovery for any transient DNS/network failures or candidate middlebox drops
+	var retryIdxs []int
+	for i, r := range results {
+		if !r.Tls.Reachable || r.Tls.MiddleboxPqDrop {
+			retryIdxs = append(retryIdxs, i)
+		}
+	}
+	if len(retryIdxs) > 0 {
+		log.Printf("Running gentle recovery/confirmation pass for %d endpoints...", len(retryIdxs))
+		time.Sleep(2 * time.Second)
+		for _, idx := range retryIdxs {
+			spec := targets[idx]
+			time.Sleep(150 * time.Millisecond)
+			if res, err := ScanEndpoint(context.Background(), spec, spec.ProbeSsh, true, false); err == nil && res.Tls.Reachable {
+				results[idx] = res
+				log.Printf("  [RECOVERED] %-28s -> %-2s | %-16s | %-12s | %s",
+					res.Domain, res.Grade, res.Tls.NegotiatedGroup, res.Tls.LeafCertAlgorithm, res.Tls.EdgeProvider)
+			}
+		}
+	}
+
 	sort.SliceStable(results, func(i, j int) bool {
 		if results[i].Score != results[j].Score {
 			return results[i].Score > results[j].Score
@@ -592,23 +691,70 @@ func runBatchScan(targetsPath, outPath string, workers int) error {
 	snapshotDate := time.Now().UTC().Format("2006-01-02")
 	snapshot := BuildIndexSnapshot(results, snapshotDate)
 
-	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(opts.outPath), 0o755); err != nil {
 		return err
 	}
-	f, err := os.Create(outPath)
+	f, err := os.Create(opts.outPath)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-
 	enc := json.NewEncoder(f)
 	enc.SetEscapeHTML(false)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(snapshot); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
 		return err
 	}
 
-	log.Printf("Saved snapshot (%s) to %s", snapshotDate, outPath)
+	// Write lean daily history file if requested
+	if strings.TrimSpace(opts.outHistoryDir) != "" {
+		if histPath, herr := WriteHistorySnapshot(opts.outHistoryDir, snapshot); herr != nil {
+			return herr
+		} else {
+			log.Printf("Saved daily history snapshot to %s", histPath)
+		}
+	}
+
+	// Compute diff & write changes JSON / RSS XML if requested
+	if strings.TrimSpace(opts.outChanges) != "" || strings.TrimSpace(opts.outRSS) != "" {
+		reverify := func(domain string, probeSsh bool) (PqcEndpointResult, error) {
+			return ScanEndpoint(context.Background(), TargetSpec{Domain: domain}, probeSsh, false, false)
+		}
+		changes := ComputePulseDiff(prevSnap, snapshot, reverify)
+		if strings.TrimSpace(opts.outChanges) != "" {
+			if err := os.MkdirAll(filepath.Dir(opts.outChanges), 0o755); err != nil {
+				return err
+			}
+			rawCh, err := json.MarshalIndent(changes, "", "  ")
+			if err != nil {
+				return err
+			}
+			if err := os.WriteFile(opts.outChanges, append(rawCh, '\n'), 0o644); err != nil {
+				return err
+			}
+			log.Printf("Saved pulse changes to %s (upgraded=%d regressed=%d certRotated=%d sshSplitResolved=%d)",
+				opts.outChanges, len(changes.Upgraded), len(changes.Regressed), len(changes.CertRotated), len(changes.SshSplitResolved))
+		}
+		if strings.TrimSpace(opts.outRSS) != "" {
+			if err := os.MkdirAll(filepath.Dir(opts.outRSS), 0o755); err != nil {
+				return err
+			}
+			origin := strings.TrimSuffix(strings.TrimSpace(os.Getenv("PQCHECK_PUBLIC_ORIGIN")), "/")
+			if origin == "" {
+				origin = defaultPublicOrigin
+			}
+			rssBytes := RenderChangesRSS(changes, origin)
+			if err := os.WriteFile(opts.outRSS, rssBytes, 0o644); err != nil {
+				return err
+			}
+			log.Printf("Saved pulse RSS feed to %s", opts.outRSS)
+		}
+	}
+
+	log.Printf("Saved snapshot (%s) to %s", snapshotDate, opts.outPath)
 	log.Printf("SUMMARY: %d scanned (%d reachable) | Hybrid PQ: %d (%.1f%%) | Classical-only HNDL: %d (%.1f%%) | NSA 256-bit ECC leaf: %d (%.1f%%) | Grades: %v | SSH/HTTPS splits: %v",
 		snapshot.Summary.TotalScanned,
 		snapshot.Summary.ReachableCount,
@@ -628,14 +774,27 @@ func main() {
 	mode := flag.String("mode", "serve", "Mode: serve | scan-index")
 	targetsPath := flag.String("targets", "../data/targets.json", "Target list JSON path for scan-index mode")
 	out := flag.String("out", "../data/saas-index-2026-12-03.json", "Output path for scan-index mode")
-	workers := flag.Int("workers", 14, "Concurrent workers for scan-index mode")
+	diffPrev := flag.String("diff-prev", "", "Previous snapshot JSON to diff against (with anti-flap double verification)")
+	outChanges := flag.String("out-changes", "", "Output JSON path for PQC Internet Pulse changes feed")
+	outRSS := flag.String("out-rss", "", "Output RSS 2.0 XML path for PQC Internet Pulse feed")
+	outHistoryDir := flag.String("out-history-dir", "", "Output directory for lean YYYY-MM-DD.json daily history files")
+	workers := flag.Int("workers", 20, "Concurrent workers for scan-index mode")
 	flag.Parse()
 
 	if *mode == "scan-index" {
 		if envTargets := strings.TrimSpace(os.Getenv("PQCHECK_TARGETS_PATH")); envTargets != "" && *targetsPath == "../data/targets.json" {
 			*targetsPath = envTargets
 		}
-		if err := runBatchScan(*targetsPath, *out, *workers); err != nil {
+		err := runBatchScan(batchScanOpts{
+			targetsPath:   *targetsPath,
+			outPath:       *out,
+			diffPrevPath:  *diffPrev,
+			outChanges:    *outChanges,
+			outRSS:        *outRSS,
+			outHistoryDir: *outHistoryDir,
+			workers:       *workers,
+		})
+		if err != nil {
 			log.Fatalf("scan-index failed: %v", err)
 		}
 		return
@@ -660,13 +819,13 @@ func main() {
 		Addr:              ":" + port,
 		Handler:           srv.Routes(),
 		ReadHeaderTimeout: 5 * time.Second,
-		WriteTimeout:      15 * time.Second,
+		WriteTimeout:      30 * time.Second,
 		IdleTimeout:       60 * time.Second,
 	}
 
 	errCh := make(chan error, 1)
 	go func() {
-		log.Printf("PQCheck probe API (%s) listening on http://127.0.0.1:%s (index=%s, ogCache=%s)", EngineVersion, port, indexPath, srv.ogCacheDir)
+		log.Printf("PQCheck probe API (%s) listening on http://127.0.0.1:%s (index=%s, ogCache=%s, trustDir=%s)", EngineVersion, port, indexPath, srv.ogCacheDir, srv.trustDir)
 		if err := httpSrv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}

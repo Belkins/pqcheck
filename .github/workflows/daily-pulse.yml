@@ -1,0 +1,51 @@
+name: Daily PQC Internet Pulse
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-pqc-pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse-scan:
+    name: Daily 250+ Domain Live PQC Scan & Diff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - name: Run live PQC Internet Pulse scan, anti-flap diff & history export
+        working-directory: probe
+        env:
+          GODEBUG: netdns=go
+        run: |
+          go run . \
+            -mode=scan-index \
+            -targets=../data/targets.json \
+            -out=../data/saas-index-2026-12-03.json \
+            -diff-prev=../data/saas-index-2026-12-03.json \
+            -out-changes=../data/changes.json \
+            -out-rss=../data/changes.rss \
+            -out-history-dir=../data/history \
+            -workers=12
+
+      - name: Commit updated Pulse snapshot, changes & daily history
+        run: |
+          git config user.name "pqcheck-pulse[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/saas-index-2026-12-03.json data/changes.json data/changes.rss data/history/
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+            exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          git commit -m "chore(pulse): daily PQC Internet Pulse snapshot (${TODAY})"
+          git push origin main

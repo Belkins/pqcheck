@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-03T18:51:24Z",
+  "snapshotDate": "2026-12-03",
+  "totalTracked": 284,
+  "hybridPqCount": 237,
+  "hybridPqPercent": 83.5,
+  "strictACount": 2,
+  "upgraded": [],
+  "regressed": [],
+  "certRotated": [],
+  "sshSplitResolved": []
+}

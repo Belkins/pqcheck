@@ -11,9 +11,12 @@ FROM alpine:3.21
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=builder /out/pqcheck-probe /usr/local/bin/pqcheck-probe
-COPY data/saas-index-2026-12-03.json /app/data/saas-index-2026-12-03.json
+COPY data/ /app/data/
 ENV PORT=4322
 ENV PQCHECK_INDEX_PATH=/app/data/saas-index-2026-12-03.json
+ENV PQCHECK_CHANGES_PATH=/app/data/changes.json
+ENV PQCHECK_RSS_PATH=/app/data/changes.rss
+ENV PQCHECK_HISTORY_DIR=/app/data/history
 EXPOSE 4322
 USER nobody
 ENTRYPOINT ["/usr/local/bin/pqcheck-probe", "-mode=serve"]

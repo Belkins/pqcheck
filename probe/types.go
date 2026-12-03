@@ -1,6 +1,6 @@
 package main
 
-const EngineVersion = "pqcheck-go/1.1.0 (go1.26.2 crypto/tls X25519MLKEM768)"
+const EngineVersion = "pqcheck-go/2.0.0 (go1.26.2 crypto/tls X25519MLKEM768)"
 
 type RemediationSnippet struct {
 	ID         string `json:"id"`

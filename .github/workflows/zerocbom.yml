@@ -1,0 +1,24 @@
+name: ZeroCBOM Post-Quantum Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  zerocbom-scan:
+    name: ZeroCBOM Local Zero-Egress PQC Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ZeroCBOM v0.2.0 (pinned by full commit SHA)
+        uses: Belkins/zerocbom@a5a43708b1b0d17eb3039e502a98366122186fd3
+        with:
+          path: .
+          fail-on: none
+          upload-sarif: 'true'

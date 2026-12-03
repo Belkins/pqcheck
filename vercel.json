@@ -13,11 +13,19 @@
       "destination": "https://pqcheck-probe-production.up.railway.app/og/:file"
     },
     {
+      "source": "/trust/:slug",
+      "destination": "https://pqcheck-probe-production.up.railway.app/trust/:slug"
+    },
+    {
+      "source": "/.well-known/pqcheck-jwks.json",
+      "destination": "https://pqcheck-probe-production.up.railway.app/.well-known/pqcheck-jwks.json"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://pqcheck-probe-production.up.railway.app/api/:path*"
     },
     {
-      "source": "/((?!api/|r/|og/).*)",
+      "source": "/((?!api/|r/|og/|trust/|\\.well-known/).*)",
       "destination": "/index.html"
     }
   ]
