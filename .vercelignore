@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+Dockerfile.probe
+docker-compose.yml
+probe
+web/nginx.conf
+web/node_modules
+web/dist
+*.log
+.DS_Store

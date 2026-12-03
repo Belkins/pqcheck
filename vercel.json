@@ -1,4 +1,6 @@
 {
+  "framework": null,
+  "installCommand": "echo 'skip root install'",
   "buildCommand": "cd web && npm ci && PUBLIC_PROBE_API_URL=same-origin npm run build",
   "outputDirectory": "web/dist",
   "rewrites": [
