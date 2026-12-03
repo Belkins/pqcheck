@@ -59,15 +59,45 @@ go run . -mode=scan-index -out=../data/saas-index-2026-12-03.json -workers=14
 
 ---
 
-## Probe API Endpoints
+## Probe & Lead Intake API Endpoints
 
 | Method & Path | Description |
 | :--- | :--- |
 | `GET /api/health` | Engine liveness, version, and UTC timestamp |
 | `GET /api/index` | Serves `data/saas-index-2026-12-03.json` |
 | `GET /api/scan?domain=<host>&ssh=0\|1&mx=0\|1` | Live SSRF-safe TLS 1.3 + optional SSH (`:22`) & MX probe |
+| `POST /api/leads` | Validated, rate-limited lead & Sprint intake (`16KB` body cap, `5/10m` per-IP limit, honeypot protection, append-only `0600` JSONL + stdout log + optional webhook) |
+| `GET /api/leads` | Fail-closed admin export requiring `Authorization: Bearer <PQCHECK_ADMIN_TOKEN>` (returns `403` whenever unset or mismatched) |
 
 **SSRF Protections:** Every `/api/scan` call validates strict hostname syntax, resolves DNS before dialing, and blocks loopback (`127.0.0.0/8`, `::1`), RFC 1918 private networks (`10/8`, `172.16/12`, `192.168/16`), link-local / cloud metadata (`169.254/16`, `fe80::/10`), and ULA (`fc00::/7`) ranges with a 6-second timeout and concurrency semaphore.
+
+---
+
+## Environment Variables
+
+### Probe Backend (`probe/` — Railway / Fly.io / Docker)
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `PORT` | `4322` | HTTP listen port |
+| `PQCHECK_INDEX_PATH` | `../data/saas-index-2026-12-03.json` | Path to pre-scanned SaaS index JSON |
+| `PQCHECK_LEADS_PATH` | `/tmp/pqcheck-leads.jsonl` | Append-only `0600` JSONL file for `POST /api/leads` (structured summaries also emit to stdout for durable Railway logs) |
+| `PQCHECK_LEAD_WEBHOOK_URL` | *(unset)* | Optional Slack / Discord / Zapier / n8n webhook URL notified asynchronously (`4s` timeout) on every valid lead |
+| `PQCHECK_ADMIN_TOKEN` | *(unset — fail-closed `403`)* | Bearer token enabling `GET /api/leads` admin export |
+
+### Frontend (`web/` — Vercel / Cloudflare Pages / Vite)
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `PUBLIC_PROBE_API_URL` | `http://127.0.0.1:4322` | Base URL for `/api/*` calls; set to `same-origin` behind Vercel rewrites or NGINX |
+| `PUBLIC_STRIPE_DRIFT_URL` | *(unset)* | Optional Stripe Payment Link shown on Drift Monitoring cards & intake receipts |
+| `PUBLIC_STRIPE_SPRINT_URL` | *(unset)* | Optional Stripe Payment Link shown on 72-Hour PQC Sprint cards & intake receipts |
+
+---
+
+## Open-Source Companion: ZeroCBOM
+
+Pair PQCheck's external TLS/SSH probing with **[ZeroCBOM](https://github.com/Belkins/zerocbom)** for zero-egress local repository and IaC cryptography scanning (`--numbers-only` mode, CycloneDX 1.7 + SARIF 2.1.0 outputs, GitHub Action, and local stdio MCP server for Claude Code, Codex, and Antigravity).
 
 ---
 

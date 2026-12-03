@@ -1,8 +1,27 @@
-import { useState, type FormEvent } from 'react';
-import { Activity, ArrowRight, CheckCircle2, FileCode2, Shield } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import {
+  Activity,
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  FileCode2,
+  GitBranch,
+  Loader2,
+  Shield,
+  Terminal,
+  X,
+} from 'lucide-react';
+import {
+  STRIPE_DRIFT_URL,
+  STRIPE_SPRINT_URL,
+  submitLead,
+  type LeadPlan,
+} from '../lib/api';
 
 interface OfferCard {
   id: string;
+  defaultPlan: LeadPlan;
   badge: string;
   title: string;
   price: string;
@@ -11,12 +30,23 @@ interface OfferCard {
   bullets: string[];
   ctaLabel: string;
   mailtoSubject: string;
+  stripeUrl?: string;
   icon: 'monitor' | 'cbom' | 'sprint';
 }
+
+const PLAN_OPTIONS: Array<{ value: LeadPlan; label: string; stripeUrl?: string }> = [
+  { value: 'drift-pro', label: 'Drift Monitoring Pro ($39/mo)', stripeUrl: STRIPE_DRIFT_URL },
+  { value: 'drift-team', label: 'Drift Monitoring Team ($149/mo)', stripeUrl: STRIPE_DRIFT_URL },
+  { value: 'trustpqc', label: 'TrustPQC Early Access ($249/mo)' },
+  { value: 'zerocbom-cloud', label: 'ZeroCBOM Cloud + TrustPQC ($249/mo)' },
+  { value: 'sprint-4500', label: '72-Hour PQC Readiness Sprint ($4,500)', stripeUrl: STRIPE_SPRINT_URL },
+  { value: 'sprint-9500', label: 'Enterprise Multi-Repo PQC Sprint ($9,500)', stripeUrl: STRIPE_SPRINT_URL },
+];
 
 const OFFERS: OfferCard[] = [
   {
     id: 'drift-monitoring',
+    defaultPlan: 'drift-pro',
     badge: 'CONTINUOUS ALERTS',
     title: 'PQCheck Drift Monitoring',
     price: '$39',
@@ -28,12 +58,14 @@ const OFFERS: OfferCard[] = [
       'Instant diff alerts when an AWS ALB or CDN policy regresses',
       'Monthly PDF + CSV compliance ledger for security reviews',
     ],
-    ctaLabel: 'Join Drift Waitlist',
+    ctaLabel: 'Start Drift Monitoring',
     mailtoSubject: 'PQCheck Drift Monitoring ($39/$149 mo)',
+    stripeUrl: STRIPE_DRIFT_URL || undefined,
     icon: 'monitor',
   },
   {
     id: 'zerocbom-trustpqc',
+    defaultPlan: 'trustpqc',
     badge: 'EARLY ACCESS · CNSA 2.0',
     title: 'ZeroCBOM + TrustPQC',
     price: '$249',
@@ -41,7 +73,7 @@ const OFFERS: OfferCard[] = [
     description:
       'Zero-egress local repository CBOM CLI (scans source code locally, never uploads code) paired with a live PQC Trust Center page for Vanta and Drata SaaS security teams.',
     bullets: [
-      'CycloneDX 1.6 CBOM hunting P-256, Ed25519, RSA-2048, JWT/JWK, and WireGuard keys locally',
+      'CycloneDX 1.7 CBOM hunting P-256, Ed25519, RSA-2048, JWT/JWK, and WireGuard keys locally',
       'Hosted live PQC Trust Center answering NSA/CISA vendor questionnaires automatically',
       'Built for Q1 2027 CNSA 2.0 enterprise procurement reviews',
     ],
@@ -51,10 +83,11 @@ const OFFERS: OfferCard[] = [
   },
   {
     id: 'readiness-sprint',
+    defaultPlan: 'sprint-4500',
     badge: 'FIXED-FEE ADVISORY',
     title: '72-Hour PQC Readiness Sprint',
     price: '$4,500',
-    cadence: 'Fixed Fee',
+    cadence: 'Fixed Fee ($9,500 Multi-Repo)',
     description:
       'Rapid external + zero-egress internal cryptography audit delivered in 72 hours for CTOs and CISOs facing immediate board or enterprise buyer questions.',
     bullets: [
@@ -64,42 +97,168 @@ const OFFERS: OfferCard[] = [
     ],
     ctaLabel: 'Book 72-Hour Sprint',
     mailtoSubject: '72-Hour PQC Readiness Sprint ($4,500)',
+    stripeUrl: STRIPE_SPRINT_URL || undefined,
     icon: 'sprint',
   },
 ];
 
-export function ConversionSection() {
-  const [activeOffer, setActiveOffer] = useState<OfferCard | null>(null);
+export interface LeadModalRequest {
+  plan: LeadPlan;
+  domain?: string;
+  nonce: number;
+}
+
+interface ConversionSectionProps {
+  activeDomain?: string;
+  externalRequest?: LeadModalRequest | null;
+}
+
+export function ConversionSection({
+  activeDomain,
+  externalRequest,
+}: ConversionSectionProps) {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<LeadPlan>('drift-pro');
   const [email, setEmail] = useState('');
-  const [domain, setDomain] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [domain, setDomain] = useState(activeDomain || '');
+  const [company, setCompany] = useState('');
+  const [notes, setNotes] = useState('');
+  const [website, setWebsite] = useState(''); // hidden honeypot
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [offlineFallback, setOfflineFallback] = useState(false);
+  const [receipt, setReceipt] = useState<{ id: string; planLabel: string; createdAt?: string } | null>(
+    null
+  );
 
-  function handleOpen(offer: OfferCard) {
-    setActiveOffer(offer);
-    setSubmitted(false);
+  useEffect(() => {
+    if (activeDomain && !modalOpen) {
+      setDomain(activeDomain);
+    }
+  }, [activeDomain, modalOpen]);
+
+  useEffect(() => {
+    if (!externalRequest) return;
+    setSelectedPlan(externalRequest.plan);
+    setDomain(externalRequest.domain || activeDomain || '');
+    setReceipt(null);
+    setErrorMsg(null);
+    setOfflineFallback(false);
+    setModalOpen(true);
+  }, [externalRequest, activeDomain]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setModalOpen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalOpen]);
+
+  function openPlanModal(plan: LeadPlan) {
+    setSelectedPlan(plan);
+    setDomain(activeDomain || domain);
+    setReceipt(null);
+    setErrorMsg(null);
+    setOfflineFallback(false);
+    setModalOpen(true);
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!activeOffer || !email.trim()) return;
-    setSubmitted(true);
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    setOfflineFallback(false);
+
+    const res = await submitLead({
+      email: email.trim(),
+      plan: selectedPlan,
+      domain: domain.trim() || undefined,
+      company: company.trim() || undefined,
+      notes: notes.trim() || undefined,
+      website,
+    });
+    setSubmitting(false);
+
+    if (res.ok) {
+      const opt = PLAN_OPTIONS.find((o) => o.value === selectedPlan);
+      setReceipt({
+        id: res.id,
+        planLabel: res.planLabel || opt?.label || selectedPlan,
+        createdAt: res.createdAt,
+      });
+      return;
+    }
+
+    if (res.reason === 'offline') {
+      setOfflineFallback(true);
+      setErrorMsg(res.message);
+      return;
+    }
+
+    setErrorMsg(res.message);
   }
 
-  function buildMailto(offer: OfferCard): string {
+  function buildMailto(): string {
+    const opt = PLAN_OPTIONS.find((o) => o.value === selectedPlan);
+    const subject = `PQCheck Inquiry: ${opt?.label || selectedPlan}`;
     const body = [
-      `Plan: ${offer.title} (${offer.price} ${offer.cadence})`,
+      `Plan: ${opt?.label || selectedPlan}`,
       domain ? `Primary domain(s): ${domain}` : 'Primary domain(s): ',
+      company ? `Company: ${company}` : '',
       email ? `Work email: ${email}` : '',
+      notes ? `Notes: ${notes}` : '',
       '',
       'Please share onboarding details and next available slot.',
     ]
       .filter(Boolean)
       .join('\n');
-    return `mailto:security@pqcheck.dev?subject=${encodeURIComponent(offer.mailtoSubject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:security@pqcheck.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
+  const activeStripeUrl = PLAN_OPTIONS.find((o) => o.value === selectedPlan)?.stripeUrl || '';
+
   return (
-    <section id="readiness" className="scroll-mt-24 space-y-5">
+    <section id="readiness" className="scroll-mt-24 space-y-6">
+      {/* Open-Source Companion Callout: ZeroCBOM */}
+      <div className="rounded-xl border border-[var(--emerald-border)] bg-[var(--surface)] p-5 sm:p-6">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="max-w-3xl space-y-2">
+            <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--emerald)]">
+              <Terminal className="h-3.5 w-3.5" />
+              Open-Source Companion · Local Code &amp; IaC Scanner
+            </div>
+            <h2 className="font-display text-2xl font-bold text-[var(--fg)]">
+              Pair External Probing With ZeroCBOM Inside Your Repos
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--fg-secondary)]">
+              PQCheck inspects public TLS and SSH handshakes from the outside. Run{' '}
+              <strong className="text-[var(--fg)]">ZeroCBOM</strong> locally on your own hardware to scan
+              Terraform, NGINX, OpenSSH, WireGuard, Go, Node, and Python codebases with zero source-code egress
+              (<code className="font-mono-tech text-xs text-[var(--fg)]">--numbers-only</code>), emit{' '}
+              <strong className="text-[var(--fg)]">CycloneDX 1.7</strong> and{' '}
+              <strong className="text-[var(--fg)]">SARIF 2.1.0</strong> for GitHub Actions, or connect directly
+              as a local stdio MCP server inside Claude Code, Codex, and Antigravity.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <a
+              href="https://github.com/Belkins/zerocbom"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--emerald)] bg-[var(--emerald-soft)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-[#090B0C]"
+            >
+              <GitBranch className="h-4 w-4" />
+              ZeroCBOM on GitHub
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Commercial Offers Heading */}
       <div>
         <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
           Operationalize Ahead of Jan 1, 2027 CNSA 2.0
@@ -109,10 +268,11 @@ export function ConversionSection() {
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-[var(--fg-secondary)]">
           Start with the free grader above. When your team needs daily regression alerts, a zero-egress
-          CycloneDX CBOM, or a board-ready migration pack, pick the scope that fits.
+          CycloneDX CBOM + Trust Center, or a 72-hour board-ready sprint, pick the scope that fits.
         </p>
       </div>
 
+      {/* 3 Offer Cards */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {OFFERS.map((offer) => (
           <div
@@ -147,91 +307,270 @@ export function ConversionSection() {
               </ul>
             </div>
 
-            <div className="mt-6 flex items-center gap-2">
+            <div className="mt-6 flex flex-col gap-2">
               <button
                 type="button"
-                onClick={() => handleOpen(offer)}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--fg)] bg-[var(--fg)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
+                onClick={() => openPlanModal(offer.defaultPlan)}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--fg)] bg-[var(--fg)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
               >
                 {offer.ctaLabel}
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
+              {offer.stripeUrl && (
+                <a
+                  href={offer.stripeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-transparent px-4 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)]"
+                >
+                  Instant Checkout via Stripe
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Clean inline waitlist / inquiry panel */}
-      {activeOffer && (
-        <div className="rounded-xl border border-[var(--accent)]/50 bg-[var(--surface)] p-5 sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Request Onboarding
+      {/* Live Lead Intake Modal (POST /api/leads) */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lead-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalOpen(false);
+          }}
+        >
+          <div className="w-full max-w-lg rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-5 shadow-2xl sm:p-6">
+            <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-3.5">
+              <div>
+                <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--emerald)]">
+                  Direct Operator Intake
+                </div>
+                <h3 id="lead-modal-title" className="mt-1 text-lg font-bold text-[var(--fg)]">
+                  Request Onboarding or Reserve a Sprint Slot
+                </h3>
               </div>
-              <h3 className="mt-1 text-lg font-bold text-[var(--fg)]">
-                {activeOffer.title} · {activeOffer.price} {activeOffer.cadence}
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveOffer(null)}
-              className="font-mono-tech text-xs text-[var(--fg-muted)] hover:text-[var(--fg)]"
-            >
-              Close
-            </button>
-          </div>
-
-          {submitted ? (
-            <div className="mt-4 rounded-lg border border-[var(--emerald-border)] bg-[var(--emerald-soft)] p-4 text-sm">
-              <div className="font-semibold text-[var(--fg)]">
-                Request prepared for {email}
-              </div>
-              <p className="mt-1 text-[var(--fg-secondary)]">
-                This static build does not transmit form submissions to a third-party server. Click below to send
-                your prefilled request directly via email:
-              </p>
-              <a
-                href={buildMailto(activeOffer)}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--emerald)] px-3.5 py-2 font-mono-tech text-xs font-semibold text-[#0B0D0F]"
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close intake modal"
+                className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--fg-muted)] hover:text-[var(--fg)]"
               >
-                Open Email Draft to security@pqcheck.dev
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
+                <X className="h-4 w-4" />
+              </button>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Work email (e.g. sec@company.com)"
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
-              />
-              <input
-                type="text"
-                value={domain}
-                onChange={(e) => setDomain(e.target.value)}
-                placeholder="Primary domain (e.g. api.company.com)"
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
-              />
-              <div className="flex items-center gap-2">
-                <button
-                  type="submit"
-                  className="flex-1 rounded-lg bg-[var(--accent)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#0B0D0F] transition-opacity hover:opacity-90"
-                >
-                  Prepare Request
-                </button>
-                <a
-                  href={buildMailto(activeOffer)}
-                  className="rounded-lg border border-[var(--border-strong)] px-3 py-2.5 font-mono-tech text-xs text-[var(--fg-secondary)] hover:text-[var(--fg)]"
-                >
-                  Email Directly
-                </a>
+
+            {receipt ? (
+              <div className="mt-4 space-y-4">
+                <div className="rounded-lg border border-[var(--emerald-border)] bg-[var(--emerald-soft)] p-4">
+                  <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--emerald)]">
+                    <CheckCircle2 className="h-4 w-4" />
+                    Request Confirmed
+                  </div>
+                  <div className="mt-2 font-mono-tech text-sm font-bold text-[var(--fg)]">
+                    Receipt ID: {receipt.id}
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
+                    Logged for <strong className="text-[var(--fg)]">{receipt.planLabel}</strong>
+                    {domain ? (
+                      <>
+                        {' '}
+                        covering <code className="font-mono-tech text-xs text-[var(--fg)]">{domain}</code>
+                      </>
+                    ) : null}
+                    . Expect a direct engineering reply at{' '}
+                    <span className="font-mono-tech text-xs text-[var(--fg)]">{email}</span> within one
+                    business day.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  {activeStripeUrl && (
+                    <a
+                      href={activeStripeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--emerald)] px-4 py-2 font-mono-tech text-xs font-semibold text-[#090B0C]"
+                    >
+                      Continue to Stripe Checkout
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(false)}
+                    className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2 font-mono-tech text-xs font-medium text-[var(--fg)]"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
+                {/* Hidden anti-spam honeypot */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="pq-lead-website">Website</label>
+                  <input
+                    id="pq-lead-website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pq-lead-plan"
+                    className="block font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]"
+                  >
+                    Plan / Scope
+                  </label>
+                  <select
+                    id="pq-lead-plan"
+                    value={selectedPlan}
+                    onChange={(e) => setSelectedPlan(e.target.value as LeadPlan)}
+                    className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono-tech text-xs text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none"
+                  >
+                    {PLAN_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="pq-lead-email"
+                      className="block font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]"
+                    >
+                      Work Email *
+                    </label>
+                    <input
+                      id="pq-lead-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="secops@company.com"
+                      className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono-tech text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="pq-lead-domain"
+                      className="block font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]"
+                    >
+                      Primary Domain
+                    </label>
+                    <input
+                      id="pq-lead-domain"
+                      type="text"
+                      value={domain}
+                      onChange={(e) => setDomain(e.target.value)}
+                      placeholder="api.company.com"
+                      className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono-tech text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pq-lead-company"
+                    className="block font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]"
+                  >
+                    Company (Optional)
+                  </label>
+                  <input
+                    id="pq-lead-company"
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Acme Corp"
+                    className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono-tech text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pq-lead-notes"
+                    className="block font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]"
+                  >
+                    Endpoints / Timeline Notes (Optional)
+                  </label>
+                  <textarea
+                    id="pq-lead-notes"
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="e.g. 12 AWS ALBs + 2 git bastions ahead of Q1 CNSA 2.0 security review"
+                    className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono-tech text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+
+                {errorMsg && (
+                  <div className="flex items-start gap-2 rounded-lg border border-[var(--red-border)] bg-[var(--red-soft)] p-3 text-xs text-[var(--red)]">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <div className="space-y-2">
+                      <div>{errorMsg}</div>
+                      {offlineFallback && (
+                        <a
+                          href={buildMailto()}
+                          className="inline-flex items-center gap-1 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--fg)]"
+                        >
+                          Open Pre-Filled Email to security@pqcheck.dev
+                          <ArrowRight className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="font-mono-tech text-[11px] text-[var(--fg-muted)]">
+                    Direct intake via /api/leads · Zero third-party trackers
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {activeStripeUrl && (
+                      <a
+                        href={activeStripeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)]"
+                      >
+                        Stripe
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--emerald)] px-4 py-2 font-mono-tech text-xs font-bold text-[#090B0C] transition-opacity hover:opacity-90 disabled:opacity-60"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Submitting…
+                        </>
+                      ) : (
+                        <>
+                          Submit Request
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       )}
     </section>

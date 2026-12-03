@@ -16,6 +16,93 @@ const rawApiBase =
 export const PROBE_API_BASE =
   rawApiBase === 'same-origin' ? '' : rawApiBase.replace(/\/+$/, '');
 
+export const STRIPE_DRIFT_URL = (
+  import.meta.env.PUBLIC_STRIPE_DRIFT_URL ||
+  import.meta.env.VITE_STRIPE_DRIFT_URL ||
+  ''
+).trim();
+
+export const STRIPE_SPRINT_URL = (
+  import.meta.env.PUBLIC_STRIPE_SPRINT_URL ||
+  import.meta.env.VITE_STRIPE_SPRINT_URL ||
+  ''
+).trim();
+
+export type LeadPlan =
+  | 'drift-pro'
+  | 'drift-team'
+  | 'trustpqc'
+  | 'sprint-4500'
+  | 'sprint-9500'
+  | 'zerocbom-cloud';
+
+export interface LeadSubmissionPayload {
+  email: string;
+  plan: LeadPlan;
+  domain?: string;
+  company?: string;
+  notes?: string;
+  website?: string;
+}
+
+export type LeadSubmissionResult =
+  | {
+      ok: true;
+      id: string;
+      plan: string;
+      planLabel?: string;
+      createdAt?: string;
+    }
+  | {
+      ok: false;
+      reason: 'offline' | 'api-error';
+      message: string;
+    };
+
+export async function submitLead(payload: LeadSubmissionPayload): Promise<LeadSubmissionResult> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 9000);
+  try {
+    const res = await fetch(`${PROBE_API_BASE}/api/leads`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const text = await res.text();
+    let parsed: Record<string, unknown> = {};
+    try {
+      parsed = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+    } catch {
+      parsed = {};
+    }
+
+    if (!res.ok) {
+      return {
+        ok: false,
+        reason: 'api-error',
+        message: asStr(parsed.error ?? parsed.message, `Intake API returned HTTP ${res.status}.`),
+      };
+    }
+
+    return {
+      ok: true,
+      id: asStr(parsed.id, 'pq-received'),
+      plan: asStr(parsed.plan, payload.plan),
+      planLabel: asStr(parsed.planLabel) || undefined,
+      createdAt: asStr(parsed.createdAt) || undefined,
+    };
+  } catch {
+    return {
+      ok: false,
+      reason: 'offline',
+      message: 'Live intake API is currently unreachable (offline Snapshot Mode).',
+    };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 function asStr(v: unknown, fallback = ''): string {
   return typeof v === 'string' ? v : fallback;
 }

@@ -19,12 +19,14 @@ import {
   downloadPngFile,
   downloadSvgFile,
 } from '../lib/scorecardSvg';
+import type { LeadPlan } from '../lib/api';
 import type { Grade, PqcResult } from '../lib/types';
 import { FixPanel } from './FixPanel';
 
 interface ScorecardViewProps {
   result: PqcResult;
   onRescanWithSsh?: (domain: string) => void;
+  onRequestOffer?: (plan: LeadPlan, domain: string) => void;
 }
 
 export function gradeBadgeClasses(grade: Grade): string {
@@ -43,7 +45,7 @@ export function gradeBadgeClasses(grade: Grade): string {
   }
 }
 
-export function ScorecardView({ result, onRescanWithSsh }: ScorecardViewProps) {
+export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: ScorecardViewProps) {
   const [copiedX, setCopiedX] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [showSvgPreview, setShowSvgPreview] = useState(false);
@@ -442,6 +444,34 @@ export function ScorecardView({ result, onRescanWithSsh }: ScorecardViewProps) {
           </div>
         )}
       </div>
+
+      {/* Contextual Operator Action Bar */}
+      {onRequestOffer && (
+        <div className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 sm:flex-row sm:items-center">
+          <div className="text-sm text-[var(--fg-secondary)]">
+            <strong className="text-[var(--fg)]">Own {result.domain}?</strong>{' '}
+            {result.hybridPqKex
+              ? 'Watch for silent AWS ALB / CDN regressions or run a zero-egress local CBOM pass across your repos.'
+              : 'Close HNDL exposure fast with daily drift alerts or a 72-hour readiness sprint.'}
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onRequestOffer('drift-pro', result.domain)}
+              className="rounded-lg border border-[var(--emerald-border)] bg-[var(--emerald-soft)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-[#090B0C]"
+            >
+              Monitor {result.domain} ($39/mo)
+            </button>
+            <button
+              type="button"
+              onClick={() => onRequestOffer('sprint-4500', result.domain)}
+              className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
+            >
+              72-Hr Sprint ($4,500)
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Tailored 10-Min Fix Panel */}
       <FixPanel result={result} />

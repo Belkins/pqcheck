@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, Loader2, Search, Terminal } from 'lucide-react';
 import { AntiPanicSection } from './components/AntiPanicSection';
-import { ConversionSection } from './components/ConversionSection';
+import { ConversionSection, type LeadModalRequest } from './components/ConversionSection';
 import { Header } from './components/Header';
 import { SaasIndexTable } from './components/SaasIndexTable';
 import { ScorecardView } from './components/ScorecardView';
@@ -11,6 +11,7 @@ import {
   cleanDomainInput,
   fetchLiveIndex,
   runLiveScan,
+  type LeadPlan,
 } from './lib/api';
 import { loadBundledIndex } from './lib/indexLoader';
 import { QUICK_TRY_DOMAINS, type PqcResult, type SaasIndexData } from './lib/types';
@@ -24,6 +25,7 @@ export default function App() {
   const [probeSsh, setProbeSsh] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const [leadRequest, setLeadRequest] = useState<LeadModalRequest | null>(null);
   const [activeResult, setActiveResult] = useState<PqcResult | null>(() => {
     const bundled = loadBundledIndex();
     const params = new URLSearchParams(window.location.search);
@@ -261,6 +263,9 @@ export default function App() {
               <ScorecardView
                 result={activeResult}
                 onRescanWithSsh={(dom) => void executeScan(dom, true)}
+                onRequestOffer={(plan: LeadPlan, dom: string) =>
+                  setLeadRequest({ plan, domain: dom, nonce: Date.now() })
+                }
               />
             )}
           </div>
@@ -277,7 +282,10 @@ export default function App() {
         />
 
         {/* Conversion & Flywheel Offers */}
-        <ConversionSection />
+        <ConversionSection
+          activeDomain={activeResult?.domain}
+          externalRequest={leadRequest}
+        />
       </main>
 
       {/* Clean Standalone Footer */}

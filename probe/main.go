@@ -30,6 +30,7 @@ type cacheEntry struct {
 
 type ProbeServer struct {
 	indexPath string
+	leads     *LeadStore
 	sem       chan struct{}
 	mu        sync.RWMutex
 	cache     map[string]cacheEntry
@@ -38,8 +39,13 @@ type ProbeServer struct {
 func NewProbeServer(indexPath string) *ProbeServer {
 	return &ProbeServer{
 		indexPath: indexPath,
-		sem:       make(chan struct{}, maxConcurrentScans),
-		cache:     make(map[string]cacheEntry),
+		leads: NewLeadStore(
+			os.Getenv("PQCHECK_LEADS_PATH"),
+			os.Getenv("PQCHECK_ADMIN_TOKEN"),
+			os.Getenv("PQCHECK_LEAD_WEBHOOK_URL"),
+		),
+		sem:   make(chan struct{}, maxConcurrentScans),
+		cache: make(map[string]cacheEntry),
 	}
 }
 
@@ -114,10 +120,13 @@ func ScanEndpoint(ctx context.Context, spec TargetSpec, probeSsh bool, probeMx b
 func writeJSON(w http.ResponseWriter, status int, payload any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
-	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.WriteHeader(status)
+	if payload == nil {
+		return
+	}
 	enc := json.NewEncoder(w)
 	enc.SetEscapeHTML(false)
 	_ = enc.Encode(payload)
@@ -128,6 +137,7 @@ func (s *ProbeServer) Routes() http.Handler {
 	mux.HandleFunc("/api/health", s.handleHealth)
 	mux.HandleFunc("/api/index", s.handleIndex)
 	mux.HandleFunc("/api/scan", s.handleScan)
+	mux.HandleFunc("/api/leads", s.handleLeads)
 	return mux
 }
 
