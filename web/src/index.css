@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-elevated: #EFECE5;
+  --surface-code: #121417;
+  --border: #DDD9CE;
+  --border-strong: #C4BEB0;
+  --fg: #121316;
+  --fg-secondary: #43464E;
+  --fg-muted: #6C707A;
+  --accent: #0284C7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.11);
+  --emerald-border: rgba(5, 150, 105, 0.32);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --amber-border: rgba(217, 119, 6, 0.34);
+  --red: #DC2626;
+  --red-soft: rgba(220, 38, 38, 0.1);
+  --red-border: rgba(220, 38, 38, 0.3);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #0E0F11;
+  --surface: #15171A;
+  --surface-elevated: #1C1F24;
+  --surface-code: #0A0B0D;
+  --border: #262930;
+  --border-strong: #373B44;
+  --fg: #F3F1EC;
+  --fg-secondary: #B7B3A8;
+  --fg-muted: #827F76;
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --emerald: #10B981;
+  --emerald-soft: rgba(16, 185, 129, 0.12);
+  --emerald-border: rgba(16, 185, 129, 0.34);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.13);
+  --amber-border: rgba(245, 158, 11, 0.36);
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.12);
+  --red-border: rgba(248, 113, 113, 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  .font-display {
+    font-family: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for code & tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}

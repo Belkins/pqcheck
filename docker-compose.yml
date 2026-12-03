@@ -1,0 +1,31 @@
+services:
+  probe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: probe
+    environment:
+      PORT: "4322"
+      PQCHECK_INDEX_PATH: "/app/data/saas-index-2026-12-03.json"
+    ports:
+      - "4322:4322"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4322/api/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+      args:
+        PUBLIC_PROBE_API_URL: "same-origin"
+    depends_on:
+      probe:
+        condition: service_healthy
+    ports:
+      - "4321:80"
+    restart: unless-stopped

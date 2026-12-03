@@ -1,0 +1,14 @@
+{
+  "buildCommand": "cd web && npm ci && PUBLIC_PROBE_API_URL=same-origin npm run build",
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://pqcheck-probe-production.up.railway.app/api/:path*"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

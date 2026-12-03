@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+web/dist/
+probe/pqcheck-probe
+
+# Environment & platform metadata
+.env
+.env.*
+.vercel/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
