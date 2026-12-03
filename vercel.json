@@ -5,11 +5,19 @@
   "outputDirectory": "web/dist",
   "rewrites": [
     {
+      "source": "/r/:domain",
+      "destination": "https://pqcheck-probe-production.up.railway.app/r/:domain"
+    },
+    {
+      "source": "/og/:file",
+      "destination": "https://pqcheck-probe-production.up.railway.app/og/:file"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://pqcheck-probe-production.up.railway.app/api/:path*"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|r/|og/).*)",
       "destination": "/index.html"
     }
   ]

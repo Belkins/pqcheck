@@ -106,7 +106,7 @@ func ProbeMx(ctx context.Context, domain string, attemptStarttls bool) MxProbeRe
 		res.Note = "SMTP banner timed out."
 		return res
 	}
-	_, _ = conn.Write([]byte("EHLO pqcheck.dev\r\n"))
+	_, _ = conn.Write([]byte("EHLO pqcheck.vercel.app\r\n"))
 	ehlo, err := readResp()
 	if err != nil {
 		res.Note = "SMTP EHLO failed."

@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Award,
   Check,
   CheckCircle2,
+  ClipboardList,
   Copy,
   Download,
+  FileText,
   Image as ImageIcon,
   KeyRound,
   Link2,
@@ -13,13 +16,17 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
+import type { LeadPlan } from '../lib/api';
 import {
+  buildBadgeMarkdown,
   buildScorecardSvg,
+  buildSlackJiraBrief,
   buildXPostText,
   downloadPngFile,
   downloadSvgFile,
+  getBadgeSvgUrl,
+  getShareReportUrl,
 } from '../lib/scorecardSvg';
-import type { LeadPlan } from '../lib/api';
 import type { Grade, PqcResult } from '../lib/types';
 import { FixPanel } from './FixPanel';
 
@@ -27,6 +34,7 @@ interface ScorecardViewProps {
   result: PqcResult;
   onRescanWithSsh?: (domain: string) => void;
   onRequestOffer?: (plan: LeadPlan, domain: string) => void;
+  onCompareDomain?: (domain: string) => void;
 }
 
 export function gradeBadgeClasses(grade: Grade): string {
@@ -45,10 +53,17 @@ export function gradeBadgeClasses(grade: Grade): string {
   }
 }
 
-export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: ScorecardViewProps) {
-  const [copiedX, setCopiedX] = useState(false);
-  const [copiedLink, setCopiedLink] = useState(false);
+export function ScorecardView({
+  result,
+  onRescanWithSsh,
+  onRequestOffer,
+  onCompareDomain,
+}: ScorecardViewProps) {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [showSvgPreview, setShowSvgPreview] = useState(false);
+  const [showBadgeBox, setShowBadgeBox] = useState(false);
+  const [badgeImgFailed, setBadgeImgFailed] = useState(false);
+  const [printPromptVisible, setPrintPromptVisible] = useState(false);
   const [pngBusy, setPngBusy] = useState(false);
 
   const svgDataUri = useMemo(() => {
@@ -56,25 +71,16 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildScorecardSvg(result))}`;
   }, [result, showSvgPreview]);
 
-  async function handleCopyX() {
-    try {
-      await navigator.clipboard.writeText(buildXPostText(result));
-      setCopiedX(true);
-      window.setTimeout(() => setCopiedX(false), 1800);
-    } catch {
-      // ignore
-    }
-  }
+  const badgeMarkdown = useMemo(() => buildBadgeMarkdown(result.domain), [result.domain]);
+  const badgeSvgUrl = useMemo(() => getBadgeSvgUrl(result.domain), [result.domain]);
 
-  async function handleCopyLink() {
+  async function copyValue(key: string, value: string) {
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('domain', result.domain);
-      await navigator.clipboard.writeText(url.toString());
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 1800);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1800);
     } catch {
-      // ignore
+      // ignore clipboard errors in restricted contexts
     }
   }
 
@@ -85,6 +91,11 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
     } finally {
       setPngBusy(false);
     }
+  }
+
+  function handleExportBoardPdf() {
+    setPrintPromptVisible(true);
+    window.print();
   }
 
   const hasHttpsSshSplit =
@@ -123,6 +134,12 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
                 >
                   {result.source === 'live' ? 'LIVE DIAL' : 'DEC 3 SNAPSHOT'}
                 </span>
+                {result.middleboxPqDrop && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--amber-border)] bg-[var(--amber-soft)] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--amber)]">
+                    <AlertTriangle className="h-3 w-3" />
+                    Middlebox PQ Drop
+                  </span>
+                )}
                 {result.category && result.category !== 'General' && (
                   <span className="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono-tech text-[11px] text-[var(--fg-muted)]">
                     {result.category}
@@ -145,8 +162,35 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
             </div>
           </div>
 
-          {/* Export / Share Buttons */}
+          {/* Dark-Social & Export Action Strip */}
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void copyValue('slack', buildSlackJiraBrief(result))}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--emerald-border)] bg-[var(--emerald-soft)] px-3 py-2 font-mono-tech text-xs font-semibold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-[#090B0C]"
+            >
+              {copiedKey === 'slack' ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  Copied Brief
+                </>
+              ) : (
+                <>
+                  <ClipboardList className="h-3.5 w-3.5" />
+                  Copy for Slack / Jira
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportBoardPdf}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Board Report (PDF)
+            </button>
+
             <button
               type="button"
               onClick={() => downloadSvgFile(result)}
@@ -155,6 +199,7 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
               <Download className="h-3.5 w-3.5" />
               SVG
             </button>
+
             <button
               type="button"
               disabled={pngBusy}
@@ -162,42 +207,55 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] disabled:opacity-60"
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              {pngBusy ? 'Rendering…' : 'PNG 1200×630'}
+              {pngBusy ? 'Rendering…' : 'PNG'}
             </button>
+
             <button
               type="button"
-              onClick={handleCopyX}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
+              onClick={() => void copyValue('xpost', buildXPostText(result))}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
             >
-              {copiedX ? (
+              {copiedKey === 'xpost' ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[var(--emerald)]" />
-                  Copied Post
+                  Copied X Post
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  Copy X Post
+                  X Post
                 </>
               )}
             </button>
+
             <button
               type="button"
-              onClick={handleCopyLink}
+              onClick={() => void copyValue('link', getShareReportUrl(result.domain))}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              title="Copies /r/<domain> share link with live 1200x630 Open Graph scorecard unfurl"
             >
-              {copiedLink ? (
+              {copiedKey === 'link' ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[var(--emerald)]" />
-                  Copied Link
+                  Copied /r/ Link
                 </>
               ) : (
                 <>
                   <Link2 className="h-3.5 w-3.5" />
-                  Link
+                  Share Link
                 </>
               )}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowBadgeBox((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+            >
+              <Award className="h-3.5 w-3.5" />
+              {showBadgeBox ? 'Hide Badge' : 'README Badge'}
+            </button>
+
             <button
               type="button"
               onClick={() => setShowSvgPreview((v) => !v)}
@@ -205,8 +263,104 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
             >
               {showSvgPreview ? 'Hide Card' : 'Preview Card'}
             </button>
+
+            {onCompareDomain && (
+              <button
+                type="button"
+                onClick={() => onCompareDomain(result.domain)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)]"
+              >
+                Compare VS…
+              </button>
+            )}
           </div>
         </div>
+
+        {/* Optional Post-PDF Export Lead Prompt */}
+        {printPromptVisible && onRequestOffer && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 py-2.5 text-xs">
+            <span className="text-[var(--fg)]">
+              Sharing this 2-page board brief internally? Get notified if{' '}
+              <code className="font-mono-tech font-semibold">{result.domain}</code> drifts or book a 72-hr Sprint
+              before Jan 1.
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onRequestOffer('drift-pro', result.domain)}
+                className="rounded border border-[var(--accent)] bg-[var(--surface)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--fg)]"
+              >
+                Email Me Updates / Monitor
+              </button>
+              <button
+                type="button"
+                onClick={() => onRequestOffer('sprint-4500', result.domain)}
+                className="rounded bg-[var(--emerald)] px-2.5 py-1 font-mono-tech text-[11px] font-bold text-[#090B0C]"
+              >
+                Book 72-Hr Sprint
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrintPromptVisible(false)}
+                className="font-mono-tech text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Embeddable README Badge Copy Box */}
+        {showBadgeBox && (
+          <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]/50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+                  Live README / Trust-Page Badge
+                </span>
+                {!badgeImgFailed ? (
+                  <img
+                    src={badgeSvgUrl}
+                    alt={`PQCheck badge for ${result.domain}`}
+                    className="h-5"
+                    onError={() => setBadgeImgFailed(true)}
+                  />
+                ) : (
+                  <span className="inline-flex overflow-hidden rounded font-mono-tech text-[11px] font-semibold">
+                    <span className="bg-[#1F2329] px-2 py-0.5 text-[#E5E7EB]">PQCheck</span>
+                    <span
+                      className={`px-2 py-0.5 text-[#090B0C] ${
+                        result.hybridPqKex ? 'bg-[#10B981]' : 'bg-[#F87171]'
+                      }`}
+                    >
+                      {result.grade} · {result.hybridPqKex ? 'X25519MLKEM768' : 'Classical'}
+                    </span>
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => void copyValue('badge', badgeMarkdown)}
+                className="inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[var(--fg)] hover:border-[var(--accent)]"
+              >
+                {copiedKey === 'badge' ? (
+                  <>
+                    <Check className="h-3 w-3 text-[var(--emerald)]" />
+                    Copied Markdown
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" />
+                    Copy Markdown
+                  </>
+                )}
+              </button>
+            </div>
+            <pre className="mt-2.5 overflow-x-auto rounded bg-[var(--surface-code)] p-2.5 font-mono-tech text-xs text-[#E8E6E0]">
+              <code>{badgeMarkdown}</code>
+            </pre>
+          </div>
+        )}
 
         {/* Optional Shareable SVG Preview */}
         {showSvgPreview && svgDataUri && (
@@ -219,9 +373,24 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
           </div>
         )}
 
+        {/* Middlebox PQ Drop Warning */}
+        {result.middleboxPqDrop && (
+          <div className="mt-4 flex items-start gap-3 rounded-lg border border-[var(--amber-border)] bg-[var(--amber-soft)] p-3.5 text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" />
+            <div>
+              <span className="font-semibold text-[var(--fg)]">Middlebox PQ Drop Detected:</span>{' '}
+              <span className="text-[var(--fg-secondary)]">
+                The initial TLS 1.3 handshake offering <code className="font-mono-tech text-xs">X25519MLKEM768</code>{' '}
+                failed or timed out, while classical fallback succeeded. This typically indicates a legacy firewall,
+                load balancer, or MTU/fragmentation rule choking on the larger hybrid ML-KEM ClientHello (~1.2 KB).
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* HTTPS vs SSH Split Callout */}
         {hasHttpsSshSplit && (
-          <div className="mt-5 flex items-start gap-3 rounded-lg border border-[var(--amber-border)] bg-[var(--amber-soft)] p-3.5 text-sm">
+          <div className="mt-4 flex items-start gap-3 rounded-lg border border-[var(--amber-border)] bg-[var(--amber-soft)] p-3.5 text-sm">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" />
             <div>
               <span className="font-semibold text-[var(--fg)]">Protocol Split Detected (HTTPS vs. SSH):</span>{' '}
@@ -257,7 +426,7 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
                 ? ` · ${result.hybridPqStandard}`
                 : ''}
             </div>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {result.hybridPqKex ? (
                 <span className="inline-flex items-center gap-1 rounded border border-[var(--emerald-border)] bg-[var(--emerald-soft)] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--emerald)]">
                   <CheckCircle2 className="h-3 w-3" />
@@ -272,7 +441,7 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
             </div>
           </div>
 
-          {/* 2. Leaf Cert (Dec 2 NSA Inversion) */}
+          {/* 2. Leaf Cert (Dec 2 NSA Inversion + RSA 2048 Legacy Interim + Chain) */}
           <div className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]/45 p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
@@ -280,7 +449,9 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
               </span>
               <KeyRound
                 className={`h-4 w-4 ${
-                  result.leafNsa256EccFlag ? 'text-[var(--amber)]' : 'text-[var(--emerald)]'
+                  result.leafNsa256EccFlag || result.leafRsa2048Legacy
+                    ? 'text-[var(--amber)]'
+                    : 'text-[var(--emerald)]'
                 }`}
               />
             </div>
@@ -293,6 +464,15 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
             <div className="mt-1 truncate font-mono-tech text-xs text-[var(--fg-secondary)]" title={result.leafIssuer}>
               Issuer: {result.leafIssuer || 'Unknown'}
             </div>
+            {result.chainAlgorithms.length > 1 && (
+              <div
+                className="mt-1 truncate font-mono-tech text-[11px] text-[var(--fg-muted)]"
+                title={`Certificate chain: ${result.chainAlgorithms.join(' -> ')}`}
+              >
+                Chain: {result.chainAlgorithms.join(' → ')}
+                {result.intermediateNsa256EccFlag ? ' (256-bit CA)' : ''}
+              </div>
+            )}
             <div className="mt-3">
               {result.leafNsa256EccFlag ? (
                 <span
@@ -301,6 +481,14 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
                 >
                   <AlertTriangle className="h-3 w-3" />
                   Dec 2 NSA 256-bit ECC Flag
+                </span>
+              ) : result.leafRsa2048Legacy ? (
+                <span
+                  className="inline-flex items-center gap-1 rounded border border-[var(--amber-border)] bg-[var(--amber-soft)] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--amber)]"
+                  title="RSA 2048 is accepted as a legacy stopgap in NSA guidance, but below strict CNSA 2.0 RSA-3072 / P-384 targets (capped at Grade A-)."
+                >
+                  <AlertTriangle className="h-3 w-3" />
+                  RSA 2048 · Legacy Interim (A-)
                 </span>
               ) : result.reachable ? (
                 <span className="inline-flex items-center gap-1 rounded border border-[var(--emerald-border)] bg-[var(--emerald-soft)] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--emerald)]">
@@ -452,7 +640,7 @@ export function ScorecardView({ result, onRescanWithSsh, onRequestOffer }: Score
             <strong className="text-[var(--fg)]">Own {result.domain}?</strong>{' '}
             {result.hybridPqKex
               ? 'Watch for silent AWS ALB / CDN regressions or run a zero-egress local CBOM pass across your repos.'
-              : 'Close HNDL exposure fast with daily drift alerts or a 72-hour readiness sprint.'}
+              : 'Close HNDL exposure fast with daily drift alerts or reserve a 72-hour sprint ($1,500 card deposit).'}
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button

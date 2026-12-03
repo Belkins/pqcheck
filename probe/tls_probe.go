@@ -61,7 +61,9 @@ func curveInfo(id tls.CurveID) (name string, isHybrid bool, standard string) {
 }
 
 // ClassifyCertPublicKey inspects an X.509 certificate's public key and classifies it
-// against the Dec 2, 2026 NSA advisory inventory rules.
+// against the Dec 2, 2026 NSA advisory & CNSA 2.0 interim inventory rules.
+// Strict interimSafe requires RSA >= 3072, ECDSA P-384/P-521, or ML-DSA;
+// RSA 2048 is classified separately as legacy interim (capped at Grade A-).
 func ClassifyCertPublicKey(cert *x509.Certificate) (alg string, bits int, nsa256EccFlag bool, interimSafe bool) {
 	if cert == nil {
 		return "Unknown", 0, false, false
@@ -83,7 +85,7 @@ func ClassifyCertPublicKey(cert *x509.Certificate) (alg string, bits int, nsa256
 		}
 	case *rsa.PublicKey:
 		b := pub.N.BitLen()
-		return fmt.Sprintf("RSA %d", b), b, false, b >= 2048
+		return fmt.Sprintf("RSA %d", b), b, false, b >= 3072
 	case ed25519.PublicKey:
 		return "Ed25519", 256, true, false
 	default:
@@ -92,6 +94,32 @@ func ClassifyCertPublicKey(cert *x509.Certificate) (alg string, bits int, nsa256
 			return algName, 0, false, true
 		}
 		return algName, 0, false, false
+	}
+}
+
+// IsLegacyRsa2048 returns true when the classified certificate is RSA 2048
+// (below strict CNSA 2.0 RSA-3072 interim threshold, but not a 256-bit ECC key).
+func IsLegacyRsa2048(alg string, bits int) bool {
+	if strings.HasPrefix(alg, "RSA ") && bits >= 2048 && bits < 3072 {
+		return true
+	}
+	return alg == "RSA 2048"
+}
+
+func classifyMiddleboxError(err error) string {
+	if err == nil {
+		return ""
+	}
+	s := strings.ToLower(err.Error())
+	switch {
+	case strings.Contains(s, "timeout") || strings.Contains(s, "deadline exceeded"):
+		return "PQ ClientHello timed out (likely middlebox TCP fragmentation drop)"
+	case strings.Contains(s, "reset by peer") || strings.Contains(s, "eof"):
+		return "PQ ClientHello reset/closed by peer or inline firewall"
+	case strings.Contains(s, "alert") || strings.Contains(s, "handshake") || strings.Contains(s, "decode"):
+		return "PQ ClientHello rejected during TLS handshake (middlebox intolerance)"
+	default:
+		return "PQ ClientHello failed while classical ClientHello succeeded"
 	}
 }
 
@@ -205,6 +233,8 @@ func ProbeTls(ctx context.Context, domain string, ip netip.Addr) TlsProbeResult 
 			res.LatencyMs = time.Since(start).Milliseconds()
 			return res
 		}
+		res.MiddleboxPqDrop = true
+		res.MiddleboxPqError = classifyMiddleboxError(err)
 		conn = conn2
 	}
 	defer conn.Close()
@@ -227,13 +257,17 @@ func ProbeTls(ctx context.Context, domain string, ip netip.Addr) TlsProbeResult 
 		res.LeafCertKeyBits = bits
 		res.LeafNsa256EccFlag = eccFlag
 		res.LeafNsaInterimSafe = interimSafe
+		res.LeafRsa2048Legacy = IsLegacyRsa2048(alg, bits)
 		res.LeafCertIssuer = formatIssuer(leaf)
 		res.LeafCertNotAfter = leaf.NotAfter.UTC().Format(time.RFC3339)
 
 		chainAlgs := make([]string, 0, len(cs.PeerCertificates))
-		for _, c := range cs.PeerCertificates {
-			ca, _, _, _ := ClassifyCertPublicKey(c)
+		for idx, c := range cs.PeerCertificates {
+			ca, _, cEccFlag, _ := ClassifyCertPublicKey(c)
 			chainAlgs = append(chainAlgs, ca)
+			if idx > 0 && cEccFlag {
+				res.IntermediateNsa256EccFlag = true
+			}
 		}
 		res.ChainAlgorithms = chainAlgs
 	}

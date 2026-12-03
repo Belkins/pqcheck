@@ -1,15 +1,46 @@
 package main
 
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+)
+
 type TargetSpec struct {
-	Domain      string
-	DisplayName string
-	Category    string
-	ProbeSsh    bool
+	Domain      string `json:"domain"`
+	DisplayName string `json:"displayName"`
+	Category    string `json:"category"`
+	ProbeSsh    bool   `json:"probeSsh"`
 }
 
-// CuratedTopSaasTargets holds 115 high-profile B2B SaaS, AI Labs, DevTools,
+// LoadTargets reads externalized scan targets from JSON (e.g. ../data/targets.json),
+// falling back to the built-in CuratedTopSaasTargets when path is empty or absent.
+func LoadTargets(path string) ([]TargetSpec, error) {
+	p := strings.TrimSpace(path)
+	if p == "" {
+		return CuratedTopSaasTargets, nil
+	}
+	raw, err := os.ReadFile(p)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return CuratedTopSaasTargets, nil
+		}
+		return nil, fmt.Errorf("read targets file %s: %w", p, err)
+	}
+	var loaded []TargetSpec
+	if err := json.Unmarshal(raw, &loaded); err != nil {
+		return nil, fmt.Errorf("parse targets JSON %s: %w", p, err)
+	}
+	if len(loaded) == 0 {
+		return nil, fmt.Errorf("targets file %s contained 0 targets", p)
+	}
+	return loaded, nil
+}
+
+// CuratedTopSaasTargets holds 114 high-profile B2B SaaS, AI Labs, DevTools,
 // Cloud & CDN, Auth & Identity, Payments & FinTech, Security & GRC, and
-// Productivity endpoints scanned live on 2026-12-03.
+// Productivity endpoints (mirrored in ../data/targets.json for Wave B expansion).
 var CuratedTopSaasTargets = []TargetSpec{
 	// AI Labs (18)
 	{Domain: "openai.com", DisplayName: "OpenAI", Category: "AI Labs"},

@@ -171,6 +171,21 @@ export function normalizeEndpoint(raw: Record<string, unknown>, source: 'live' |
   const leafNsaInterimSafe =
     typeof tls.leafNsaInterimSafe === 'boolean' ? tls.leafNsaInterimSafe : undefined;
 
+  const leafRsa2048Legacy = asBool(
+    tls.leafRsa2048Legacy ?? raw.leafRsa2048Legacy,
+    !leafNsa256EccFlag &&
+      (/rsa\s*2048/i.test(leafKeyAlgorithm) ||
+        (/rsa/i.test(leafKeyAlgorithm) && leafKeyBits === 2048))
+  );
+
+  const intermediateNsa256EccFlag = asBool(
+    tls.intermediateNsa256EccFlag ?? raw.intermediateNsa256EccFlag,
+    false
+  );
+  const middleboxPqDrop = asBool(tls.middleboxPqDrop ?? raw.middleboxPqDrop, false);
+  const middleboxPqError = asStr(tls.middleboxPqError ?? raw.middleboxPqError) || undefined;
+  const chainAlgorithms = asStrArr(tls.chainAlgorithms ?? raw.chainAlgorithms);
+
   const tlsVersion = asStr(tls.tlsVersion ?? raw.tlsVersion, 'Unknown');
   const cipherSuite = asStr(tls.cipherSuite ?? raw.cipherSuite, '');
   const detectedEdge = asStr(
@@ -298,13 +313,18 @@ export function normalizeEndpoint(raw: Record<string, unknown>, source: 'live' |
     keyExchangeGroup,
     hybridPqKex,
     hybridPqStandard: hybridPqStandard || undefined,
+    middleboxPqDrop,
+    middleboxPqError,
     hstsPresent,
     leafKeyAlgorithm,
     leafKeyBits,
     leafNsa256EccFlag,
     leafNsaInterimSafe,
+    leafRsa2048Legacy,
+    intermediateNsa256EccFlag,
     leafIssuer,
     leafNotAfter: leafNotAfter || undefined,
+    chainAlgorithms,
     detectedEdge,
     serverHeader: serverHeader || undefined,
     latencyMs: asNum(tls.latencyMs ?? raw.latencyMs),

@@ -87,3 +87,38 @@ html.dark {
   background: var(--border-strong);
   border-radius: 4px;
 }
+
+/* Print-ready 2-page Executive Board Report styles */
+.print-board-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.55in;
+  }
+
+  html,
+  html.dark,
+  body {
+    background: #FFFFFF !important;
+    color: #111317 !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-board-report {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+}

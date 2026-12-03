@@ -1,6 +1,6 @@
 package main
 
-const EngineVersion = "pqcheck-go/1.0.0 (go1.26.2 crypto/tls X25519MLKEM768)"
+const EngineVersion = "pqcheck-go/1.1.0 (go1.26.2 crypto/tls X25519MLKEM768)"
 
 type RemediationSnippet struct {
 	ID         string `json:"id"`
@@ -13,25 +13,29 @@ type RemediationSnippet struct {
 }
 
 type TlsProbeResult struct {
-	Reachable          bool     `json:"reachable"`
-	Error              string   `json:"error,omitempty"`
-	TlsVersion         string   `json:"tlsVersion"`
-	CipherSuite        string   `json:"cipherSuite"`
-	NegotiatedGroup    string   `json:"negotiatedGroup"`
-	HybridPqSupported  bool     `json:"hybridPqSupported"`
-	HybridPqStandard   string   `json:"hybridPqStandard"`
-	Alpn               string   `json:"alpn,omitempty"`
-	LeafCertAlgorithm  string   `json:"leafCertAlgorithm"`
-	LeafCertKeyBits    int      `json:"leafCertKeyBits"`
-	LeafNsa256EccFlag  bool     `json:"leafNsa256EccFlag"`
-	LeafNsaInterimSafe bool     `json:"leafNsaInterimSafe"`
-	LeafCertIssuer     string   `json:"leafCertIssuer"`
-	LeafCertNotAfter   string   `json:"leafCertNotAfter,omitempty"`
-	ChainAlgorithms    []string `json:"chainAlgorithms"`
-	EdgeProvider       string   `json:"edgeProvider"`
-	ServerHeader       string   `json:"serverHeader,omitempty"`
-	HstsPresent        bool     `json:"hstsPresent"`
-	LatencyMs          int64    `json:"latencyMs"`
+	Reachable                 bool     `json:"reachable"`
+	Error                     string   `json:"error,omitempty"`
+	TlsVersion                string   `json:"tlsVersion"`
+	CipherSuite               string   `json:"cipherSuite"`
+	NegotiatedGroup           string   `json:"negotiatedGroup"`
+	HybridPqSupported         bool     `json:"hybridPqSupported"`
+	HybridPqStandard          string   `json:"hybridPqStandard"`
+	Alpn                      string   `json:"alpn,omitempty"`
+	LeafCertAlgorithm         string   `json:"leafCertAlgorithm"`
+	LeafCertKeyBits           int      `json:"leafCertKeyBits"`
+	LeafNsa256EccFlag         bool     `json:"leafNsa256EccFlag"`
+	LeafNsaInterimSafe        bool     `json:"leafNsaInterimSafe"`
+	LeafRsa2048Legacy         bool     `json:"leafRsa2048Legacy"`
+	LeafCertIssuer            string   `json:"leafCertIssuer"`
+	LeafCertNotAfter          string   `json:"leafCertNotAfter,omitempty"`
+	ChainAlgorithms           []string `json:"chainAlgorithms"`
+	IntermediateNsa256EccFlag bool     `json:"intermediateNsa256EccFlag"`
+	MiddleboxPqDrop           bool     `json:"middleboxPqDrop"`
+	MiddleboxPqError          string   `json:"middleboxPqError,omitempty"`
+	EdgeProvider              string   `json:"edgeProvider"`
+	ServerHeader              string   `json:"serverHeader,omitempty"`
+	HstsPresent               bool     `json:"hstsPresent"`
+	LatencyMs                 int64    `json:"latencyMs"`
 }
 
 type SshProbeResult struct {

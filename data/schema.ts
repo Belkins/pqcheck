@@ -64,13 +64,31 @@ export interface TlsProbeResult {
    */
   leafNsa256EccFlag: boolean;
   /**
-   * True when the leaf certificate uses an NSA Dec 2 interim-permitted
-   * parameter (RSA 3072+, legacy RSA 2048, ECDSA P-384, ECDSA P-521) or ML-DSA.
+   * True when the leaf certificate meets strict CNSA 2.0 / Dec 2 NSA interim
+   * parameters (RSA >= 3072, ECDSA P-384, ECDSA P-521, or ML-DSA).
    */
   leafNsaInterimSafe: boolean;
+  /**
+   * True when the leaf certificate uses legacy RSA 2048 (acceptable short-term
+   * WebPKI interim stopgap, but below strict CNSA 2.0 RSA-3072 -> capped at A-).
+   */
+  leafRsa2048Legacy?: boolean;
   leafCertIssuer: string;
   leafCertNotAfter?: string;
   chainAlgorithms: string[];
+  /**
+   * True when any intermediate certificate in chainAlgorithms[1:] uses a
+   * Dec 2 NSA-flagged 256-bit elliptic curve (ECDSA P-256 / Ed25519).
+   */
+  intermediateNsa256EccFlag?: boolean;
+  /**
+   * True when the initial TLS 1.3 ClientHello offering hybrid PQ groups
+   * (X25519MLKEM768) failed or timed out while a smaller classical-only
+   * ClientHello succeeded — indicating an inline middlebox/WAF dropping
+   * fragmented ~1.5 KB PQ ClientHello packets.
+   */
+  middleboxPqDrop?: boolean;
+  middleboxPqError?: string;
   edgeProvider: EdgeProvider;
   serverHeader?: string;
   hstsPresent: boolean;

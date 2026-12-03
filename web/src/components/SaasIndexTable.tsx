@@ -375,7 +375,11 @@ export function SaasIndexTable({
                         </div>
                         <div className="mt-0.5 text-[11px] text-[var(--fg-muted)]">
                           {ep.tlsVersion}
-                          {!ep.hybridPqKex && ep.reachable ? ' · HNDL exposed' : ''}
+                          {ep.middleboxPqDrop
+                            ? ' · Middlebox PQ drop'
+                            : !ep.hybridPqKex && ep.reachable
+                              ? ' · HNDL exposed'
+                              : ''}
                         </div>
                       </td>
 
@@ -384,6 +388,10 @@ export function SaasIndexTable({
                         {ep.leafNsa256EccFlag ? (
                           <span className="mt-0.5 inline-block text-[11px] font-medium text-[var(--amber)]">
                             NSA 256-bit ECC flag
+                          </span>
+                        ) : ep.leafRsa2048Legacy ? (
+                          <span className="mt-0.5 inline-block text-[11px] font-medium text-[var(--amber)]">
+                            RSA 2048 legacy interim
                           </span>
                         ) : ep.reachable ? (
                           <span className="mt-0.5 inline-block text-[11px] text-[var(--emerald)]">

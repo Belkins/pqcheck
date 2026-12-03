@@ -66,13 +66,18 @@ export interface PqcResult {
   keyExchangeGroup: string;
   hybridPqKex: boolean;
   hybridPqStandard?: string;
+  middleboxPqDrop?: boolean;
+  middleboxPqError?: string;
   hstsPresent?: boolean;
   leafKeyAlgorithm: string;
   leafKeyBits?: number;
   leafNsa256EccFlag: boolean;
   leafNsaInterimSafe?: boolean;
+  leafRsa2048Legacy: boolean;
+  intermediateNsa256EccFlag?: boolean;
   leafIssuer: string;
   leafNotAfter?: string;
+  chainAlgorithms: string[];
   detectedEdge: string;
   serverHeader?: string;
   latencyMs?: number;
@@ -135,4 +140,11 @@ export const QUICK_TRY_DOMAINS: Array<{ domain: string; label: string; ssh?: boo
   { domain: 'cloudflare.com', label: 'cloudflare.com' },
   { domain: 'stripe.com', label: 'stripe.com' },
   { domain: 'vanta.com', label: 'vanta.com' },
+];
+
+export const COMPARE_PRESETS: Array<{ a: string; b: string; label: string }> = [
+  { a: 'github.com', b: 'gitlab.com', label: 'github.com vs gitlab.com' },
+  { a: 'stripe.com', b: 'adyen.com', label: 'stripe.com vs adyen.com' },
+  { a: 'openai.com', b: 'anthropic.com', label: 'openai.com vs anthropic.com' },
+  { a: 'twilio.com', b: 'cloudflare.com', label: 'twilio.com vs cloudflare.com' },
 ];

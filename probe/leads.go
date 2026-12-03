@@ -14,6 +14,7 @@ import (
 	"net"
 	"net/http"
 	"net/mail"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -24,6 +25,8 @@ import (
 const (
 	defaultLeadsPath      = "/tmp/pqcheck-leads.jsonl"
 	maxLeadBodyBytes      = 16 << 10 // 16 KiB
+	maxLeadsTailBytes     = 2 << 20  // 2 MiB bounded tail read on GET /api/leads
+	maxLeadsReturnCount   = 1000     // Max records returned per GET /api/leads
 	leadRateLimitMax      = 5
 	leadRateLimitWindow   = 10 * time.Minute
 	leadWebhookTimeout    = 4 * time.Second
@@ -34,6 +37,8 @@ var allowedLeadPlans = map[string]string{
 	"drift-pro":      "Drift Monitoring Pro ($39/mo)",
 	"drift-team":     "Drift Monitoring Team ($149/mo)",
 	"trustpqc":       "TrustPQC Early Access ($249/mo)",
+	"sprint-deposit": "72-Hour PQC Sprint Priority Deposit ($1,500)",
+	"sprint-1500":    "72-Hour PQC Sprint Priority Deposit ($1,500)",
 	"sprint-4500":    "72-Hour PQC Readiness Sprint ($4,500)",
 	"sprint-9500":    "Enterprise Multi-Repo PQC Sprint ($9,500)",
 	"zerocbom-cloud": "ZeroCBOM Cloud + TrustPQC ($249/mo)",
@@ -163,15 +168,63 @@ func generateLeadID(now time.Time) string {
 	return fmt.Sprintf("pq-%s-%s", now.UTC().Format("20060102"), hex.EncodeToString(b[:]))
 }
 
+var cgnatPrefix = netip.MustParsePrefix("100.64.0.0/10")
+
+func isInternalProxyIP(addr netip.Addr) bool {
+	u := addr.Unmap()
+	return !u.IsValid() ||
+		u.IsLoopback() ||
+		u.IsPrivate() ||
+		u.IsLinkLocalUnicast() ||
+		u.IsLinkLocalMulticast() ||
+		u.IsUnspecified() ||
+		cgnatPrefix.Contains(u)
+}
+
+func rightmostExternalIP(headerVal string) string {
+	parts := strings.Split(headerVal, ",")
+	fallback := ""
+	for i := len(parts) - 1; i >= 0; i-- {
+		raw := strings.TrimSpace(parts[i])
+		if raw == "" {
+			continue
+		}
+		if host, _, err := net.SplitHostPort(raw); err == nil && host != "" {
+			raw = host
+		}
+		addr, err := netip.ParseAddr(strings.Trim(raw, "[]"))
+		if err != nil {
+			continue
+		}
+		u := addr.Unmap()
+		if fallback == "" {
+			fallback = u.String()
+		}
+		if !isInternalProxyIP(u) {
+			return u.String()
+		}
+	}
+	return fallback
+}
+
+// extractClientIP extracts the client IP safely without trusting attacker-spoofable
+// leftmost X-Forwarded-For values: prefers X-Vercel-Forwarded-For, then the rightmost
+// non-private hop in X-Forwarded-For, then X-Real-IP, then RemoteAddr.
 func extractClientIP(r *http.Request) string {
+	if xvff := r.Header.Get("X-Vercel-Forwarded-For"); xvff != "" {
+		if ip := rightmostExternalIP(xvff); ip != "" {
+			return ip
+		}
+	}
 	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
-		first := strings.TrimSpace(strings.Split(xff, ",")[0])
-		if first != "" {
-			return first
+		if ip := rightmostExternalIP(xff); ip != "" {
+			return ip
 		}
 	}
 	if xri := strings.TrimSpace(r.Header.Get("X-Real-IP")); xri != "" {
-		return xri
+		if ip := rightmostExternalIP(xri); ip != "" {
+			return ip
+		}
 	}
 	host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr))
 	if err == nil && host != "" {
@@ -257,16 +310,43 @@ func (ls *LeadStore) readRecords() ([]LeadRecord, error) {
 	ls.fileMu.Lock()
 	defer ls.fileMu.Unlock()
 
-	raw, err := os.ReadFile(ls.leadsPath)
+	f, err := os.Open(ls.leadsPath)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			return []LeadRecord{}, nil
 		}
 		return nil, err
 	}
+	defer f.Close()
+
+	st, err := f.Stat()
+	if err != nil {
+		return nil, err
+	}
+
+	seeked := false
+	if st.Size() > maxLeadsTailBytes {
+		if _, err := f.Seek(st.Size()-maxLeadsTailBytes, io.SeekStart); err != nil {
+			return nil, err
+		}
+		seeked = true
+	}
+
+	raw, err := io.ReadAll(io.LimitReader(f, maxLeadsTailBytes+1))
+	if err != nil {
+		return nil, err
+	}
+	if seeked {
+		// Discard potentially truncated first line after seeking into the middle of the file.
+		if nl := bytes.IndexByte(raw, '\n'); nl >= 0 {
+			raw = raw[nl+1:]
+		} else {
+			return []LeadRecord{}, nil
+		}
+	}
 
 	lines := strings.Split(string(raw), "\n")
-	records := make([]LeadRecord, 0, len(lines))
+	records := make([]LeadRecord, 0, min(len(lines), maxLeadsReturnCount))
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
 		if trimmed == "" {
@@ -276,6 +356,9 @@ func (ls *LeadStore) readRecords() ([]LeadRecord, error) {
 		if err := json.Unmarshal([]byte(trimmed), &rec); err == nil {
 			records = append(records, rec)
 		}
+	}
+	if len(records) > maxLeadsReturnCount {
+		records = records[len(records)-maxLeadsReturnCount:]
 	}
 	return records, nil
 }
@@ -395,7 +478,7 @@ func (s *ProbeServer) handleCreateLead(w http.ResponseWriter, r *http.Request) {
 	plan := strings.ToLower(strings.TrimSpace(sub.Plan))
 	if _, ok := allowedLeadPlans[plan]; !ok {
 		writeJSON(w, http.StatusBadRequest, map[string]string{
-			"error": "unsupported plan; expected one of drift-pro, drift-team, trustpqc, sprint-4500, sprint-9500, zerocbom-cloud",
+			"error": "unsupported plan; expected one of drift-pro, drift-team, trustpqc, sprint-deposit, sprint-1500, sprint-4500, sprint-9500, zerocbom-cloud",
 		})
 		return
 	}
@@ -416,7 +499,7 @@ func (s *ProbeServer) handleCreateLead(w http.ResponseWriter, r *http.Request) {
 	if err := s.leads.appendRecord(rec); err != nil {
 		log.Printf("LEAD_PERSIST_ERR id=%s err=%v", rec.ID, err)
 		writeJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "unable to record request; please try again or email security@pqcheck.dev",
+			"error": "unable to record request; please try again shortly",
 		})
 		return
 	}

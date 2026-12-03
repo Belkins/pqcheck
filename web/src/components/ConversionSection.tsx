@@ -3,7 +3,9 @@ import {
   Activity,
   AlertCircle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   FileCode2,
   GitBranch,
@@ -19,9 +21,11 @@ import {
   type LeadPlan,
 } from '../lib/api';
 
+type UiPlanChoice = LeadPlan | 'sprint-deposit-1500';
+
 interface OfferCard {
   id: string;
-  defaultPlan: LeadPlan;
+  defaultChoice: UiPlanChoice;
   badge: string;
   title: string;
   price: string;
@@ -29,24 +33,65 @@ interface OfferCard {
   description: string;
   bullets: string[];
   ctaLabel: string;
-  mailtoSubject: string;
+  secondaryCta?: { label: string; choice: UiPlanChoice };
   stripeUrl?: string;
   icon: 'monitor' | 'cbom' | 'sprint';
 }
 
-const PLAN_OPTIONS: Array<{ value: LeadPlan; label: string; stripeUrl?: string }> = [
-  { value: 'drift-pro', label: 'Drift Monitoring Pro ($39/mo)', stripeUrl: STRIPE_DRIFT_URL },
-  { value: 'drift-team', label: 'Drift Monitoring Team ($149/mo)', stripeUrl: STRIPE_DRIFT_URL },
-  { value: 'trustpqc', label: 'TrustPQC Early Access ($249/mo)' },
-  { value: 'zerocbom-cloud', label: 'ZeroCBOM Cloud + TrustPQC ($249/mo)' },
-  { value: 'sprint-4500', label: '72-Hour PQC Readiness Sprint ($4,500)', stripeUrl: STRIPE_SPRINT_URL },
-  { value: 'sprint-9500', label: 'Enterprise Multi-Repo PQC Sprint ($9,500)', stripeUrl: STRIPE_SPRINT_URL },
+const PLAN_OPTIONS: Array<{
+  value: UiPlanChoice;
+  backendPlan: LeadPlan;
+  label: string;
+  notePrefix?: string;
+  stripeUrl?: string;
+}> = [
+  {
+    value: 'drift-pro',
+    backendPlan: 'drift-pro',
+    label: 'Drift Monitoring Pro ($39/mo)',
+    stripeUrl: STRIPE_DRIFT_URL,
+  },
+  {
+    value: 'drift-team',
+    backendPlan: 'drift-team',
+    label: 'Drift Monitoring Team ($149/mo)',
+    stripeUrl: STRIPE_DRIFT_URL,
+  },
+  {
+    value: 'trustpqc',
+    backendPlan: 'trustpqc',
+    label: 'TrustPQC Early Access ($249/mo)',
+  },
+  {
+    value: 'zerocbom-cloud',
+    backendPlan: 'zerocbom-cloud',
+    label: 'ZeroCBOM Cloud + TrustPQC ($249/mo)',
+  },
+  {
+    value: 'sprint-deposit-1500',
+    backendPlan: 'sprint-4500',
+    label: '$1,500 Priority Sprint Slot Deposit (toward $4,500 Core / $9,500 Enterprise)',
+    notePrefix: '[Priority $1,500 Deposit requested] ',
+    stripeUrl: STRIPE_SPRINT_URL,
+  },
+  {
+    value: 'sprint-4500',
+    backendPlan: 'sprint-4500',
+    label: '72-Hour PQC Readiness Sprint ($4,500 Core)',
+    stripeUrl: STRIPE_SPRINT_URL,
+  },
+  {
+    value: 'sprint-9500',
+    backendPlan: 'sprint-9500',
+    label: 'Enterprise Multi-Repo PQC Sprint ($9,500)',
+    stripeUrl: STRIPE_SPRINT_URL,
+  },
 ];
 
 const OFFERS: OfferCard[] = [
   {
     id: 'drift-monitoring',
-    defaultPlan: 'drift-pro',
+    defaultChoice: 'drift-pro',
     badge: 'CONTINUOUS ALERTS',
     title: 'PQCheck Drift Monitoring',
     price: '$39',
@@ -59,13 +104,12 @@ const OFFERS: OfferCard[] = [
       'Monthly PDF + CSV compliance ledger for security reviews',
     ],
     ctaLabel: 'Start Drift Monitoring',
-    mailtoSubject: 'PQCheck Drift Monitoring ($39/$149 mo)',
     stripeUrl: STRIPE_DRIFT_URL || undefined,
     icon: 'monitor',
   },
   {
     id: 'zerocbom-trustpqc',
-    defaultPlan: 'trustpqc',
+    defaultChoice: 'trustpqc',
     badge: 'EARLY ACCESS · CNSA 2.0',
     title: 'ZeroCBOM + TrustPQC',
     price: '$249',
@@ -78,25 +122,27 @@ const OFFERS: OfferCard[] = [
       'Built for Q1 2027 CNSA 2.0 enterprise procurement reviews',
     ],
     ctaLabel: 'Request Early Access',
-    mailtoSubject: 'ZeroCBOM + TrustPQC Early Access ($249/mo)',
     icon: 'cbom',
   },
   {
     id: 'readiness-sprint',
-    defaultPlan: 'sprint-4500',
+    defaultChoice: 'sprint-4500',
     badge: 'FIXED-FEE ADVISORY',
     title: '72-Hour PQC Readiness Sprint',
     price: '$4,500',
-    cadence: 'Fixed Fee ($9,500 Multi-Repo)',
+    cadence: 'Core · $9,500 Multi-Repo',
     description:
       'Rapid external + zero-egress internal cryptography audit delivered in 72 hours for CTOs and CISOs facing immediate board or enterprise buyer questions.',
     bullets: [
-      'Full external TLS, API, SSH, VPN, and MX cryptographic surface scan',
-      'Zero-egress local repo CBOM pass + 5-to-15-year HNDL data-shelf-life map',
+      'Full external TLS, API, SSH, VPN, and MX surface scan + local ZeroCBOM repo pass',
       'Executive Board Memo + prioritized 30/60/90-day Jira/Linear engineering ticket pack',
+      'Reserve immediately with a $1,500 priority card deposit (under $2,500 PO threshold, 100% credited)',
     ],
-    ctaLabel: 'Book 72-Hour Sprint',
-    mailtoSubject: '72-Hour PQC Readiness Sprint ($4,500)',
+    ctaLabel: 'Book 72-Hour Sprint ($4,500)',
+    secondaryCta: {
+      label: 'Reserve Slot ($1,500 Card Deposit)',
+      choice: 'sprint-deposit-1500',
+    },
     stripeUrl: STRIPE_SPRINT_URL || undefined,
     icon: 'sprint',
   },
@@ -118,7 +164,7 @@ export function ConversionSection({
   externalRequest,
 }: ConversionSectionProps) {
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<LeadPlan>('drift-pro');
+  const [selectedChoice, setSelectedChoice] = useState<UiPlanChoice>('drift-pro');
   const [email, setEmail] = useState('');
   const [domain, setDomain] = useState(activeDomain || '');
   const [company, setCompany] = useState('');
@@ -127,6 +173,7 @@ export function ConversionSection({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [offlineFallback, setOfflineFallback] = useState(false);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [receipt, setReceipt] = useState<{ id: string; planLabel: string; createdAt?: string } | null>(
     null
   );
@@ -139,7 +186,7 @@ export function ConversionSection({
 
   useEffect(() => {
     if (!externalRequest) return;
-    setSelectedPlan(externalRequest.plan);
+    setSelectedChoice(externalRequest.plan);
     setDomain(externalRequest.domain || activeDomain || '');
     setReceipt(null);
     setErrorMsg(null);
@@ -156,13 +203,39 @@ export function ConversionSection({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [modalOpen]);
 
-  function openPlanModal(plan: LeadPlan) {
-    setSelectedPlan(plan);
+  function openPlanModal(choice: UiPlanChoice) {
+    setSelectedChoice(choice);
     setDomain(activeDomain || domain);
     setReceipt(null);
     setErrorMsg(null);
     setOfflineFallback(false);
     setModalOpen(true);
+  }
+
+  const activeOption =
+    PLAN_OPTIONS.find((o) => o.value === selectedChoice) ?? PLAN_OPTIONS[0];
+
+  function buildCopyableInquirySummary(): string {
+    return [
+      `PQCheck Onboarding Request`,
+      `Plan: ${activeOption.label}`,
+      `Work email: ${email.trim() || '(not entered)'}`,
+      `Primary domain: ${domain.trim() || '(not entered)'}`,
+      company.trim() ? `Company: ${company.trim()}` : '',
+      notes.trim() ? `Notes: ${notes.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  async function handleCopyInquirySummary() {
+    try {
+      await navigator.clipboard.writeText(buildCopyableInquirySummary());
+      setCopiedSummary(true);
+      window.setTimeout(() => setCopiedSummary(false), 1800);
+    } catch {
+      // ignore
+    }
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -172,21 +245,24 @@ export function ConversionSection({
     setErrorMsg(null);
     setOfflineFallback(false);
 
+    const prefixedNotes = activeOption.notePrefix
+      ? `${activeOption.notePrefix}${notes.trim()}`
+      : notes.trim();
+
     const res = await submitLead({
       email: email.trim(),
-      plan: selectedPlan,
+      plan: activeOption.backendPlan,
       domain: domain.trim() || undefined,
       company: company.trim() || undefined,
-      notes: notes.trim() || undefined,
+      notes: prefixedNotes || undefined,
       website,
     });
     setSubmitting(false);
 
     if (res.ok) {
-      const opt = PLAN_OPTIONS.find((o) => o.value === selectedPlan);
       setReceipt({
         id: res.id,
-        planLabel: res.planLabel || opt?.label || selectedPlan,
+        planLabel: activeOption.label || res.planLabel || activeOption.backendPlan,
         createdAt: res.createdAt,
       });
       return;
@@ -201,24 +277,7 @@ export function ConversionSection({
     setErrorMsg(res.message);
   }
 
-  function buildMailto(): string {
-    const opt = PLAN_OPTIONS.find((o) => o.value === selectedPlan);
-    const subject = `PQCheck Inquiry: ${opt?.label || selectedPlan}`;
-    const body = [
-      `Plan: ${opt?.label || selectedPlan}`,
-      domain ? `Primary domain(s): ${domain}` : 'Primary domain(s): ',
-      company ? `Company: ${company}` : '',
-      email ? `Work email: ${email}` : '',
-      notes ? `Notes: ${notes}` : '',
-      '',
-      'Please share onboarding details and next available slot.',
-    ]
-      .filter(Boolean)
-      .join('\n');
-    return `mailto:security@pqcheck.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }
-
-  const activeStripeUrl = PLAN_OPTIONS.find((o) => o.value === selectedPlan)?.stripeUrl || '';
+  const activeStripeUrl = activeOption.stripeUrl || '';
 
   return (
     <section id="readiness" className="scroll-mt-24 space-y-6">
@@ -310,12 +369,21 @@ export function ConversionSection({
             <div className="mt-6 flex flex-col gap-2">
               <button
                 type="button"
-                onClick={() => openPlanModal(offer.defaultPlan)}
+                onClick={() => openPlanModal(offer.defaultChoice)}
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--fg)] bg-[var(--fg)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
               >
                 {offer.ctaLabel}
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
+              {offer.secondaryCta && (
+                <button
+                  type="button"
+                  onClick={() => openPlanModal(offer.secondaryCta!.choice)}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--amber-border)] bg-[var(--amber-soft)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--amber)] transition-colors hover:border-[var(--amber)]"
+                >
+                  {offer.secondaryCta.label}
+                </button>
+              )}
               {offer.stripeUrl && (
                 <a
                   href={offer.stripeUrl}
@@ -433,8 +501,8 @@ export function ConversionSection({
                   </label>
                   <select
                     id="pq-lead-plan"
-                    value={selectedPlan}
-                    onChange={(e) => setSelectedPlan(e.target.value as LeadPlan)}
+                    value={selectedChoice}
+                    onChange={(e) => setSelectedChoice(e.target.value as UiPlanChoice)}
                     className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono-tech text-xs text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none"
                   >
                     {PLAN_OPTIONS.map((opt) => (
@@ -518,16 +586,36 @@ export function ConversionSection({
                 {errorMsg && (
                   <div className="flex items-start gap-2 rounded-lg border border-[var(--red-border)] bg-[var(--red-soft)] p-3 text-xs text-[var(--red)]">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <div className="space-y-2">
+                    <div className="min-w-0 flex-1 space-y-2">
                       <div>{errorMsg}</div>
                       {offlineFallback && (
-                        <a
-                          href={buildMailto()}
-                          className="inline-flex items-center gap-1 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--fg)]"
-                        >
-                          Open Pre-Filled Email to security@pqcheck.dev
-                          <ArrowRight className="h-3 w-3" />
-                        </a>
+                        <div className="space-y-2 rounded border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--fg)]">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+                              Offline Inquiry Summary (Copy &amp; Retry When Online)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => void handleCopyInquirySummary()}
+                              className="inline-flex items-center gap-1 rounded border border-[var(--border-strong)] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--fg)]"
+                            >
+                              {copiedSummary ? (
+                                <>
+                                  <Check className="h-3 w-3 text-[var(--emerald)]" />
+                                  Copied
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3 w-3" />
+                                  Copy Summary
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <pre className="overflow-x-auto whitespace-pre-wrap font-mono-tech text-[11px] text-[var(--fg-secondary)]">
+                            {buildCopyableInquirySummary()}
+                          </pre>
+                        </div>
                       )}
                     </div>
                   </div>
