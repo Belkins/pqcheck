@@ -266,7 +266,7 @@ func (s *ProbeServer) handleCascade(w http.ResponseWriter, r *http.Request) {
 		VendorNudgeTemplates: []VendorNudgeTemplate{},
 	}
 
-	origin := s.publicOrigin()
+	origin := s.publicOriginForRequest(r)
 	weakestRank := 99
 
 	for _, ep := range results {

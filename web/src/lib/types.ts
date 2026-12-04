@@ -143,7 +143,21 @@ export const QUICK_TRY_DOMAINS: Array<{ domain: string; label: string; ssh?: boo
   { domain: 'vanta.com', label: 'vanta.com' },
 ];
 
-export type AppTab = 'grader' | 'cascade' | 'trust';
+export type AppTab = 'grader' | 'pulse' | 'cascade' | 'trust';
+
+export interface DomainHistoryPoint {
+  date: string;
+  grade: string;
+  score: number;
+  hybridPqSupported: boolean;
+  negotiatedGroup: string;
+  leafCertAlgorithm: string;
+}
+
+export interface DomainHistoryResponse {
+  domain: string;
+  points: DomainHistoryPoint[];
+}
 
 export interface PulseEvent {
   domain: string;

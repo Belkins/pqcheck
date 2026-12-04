@@ -1,6 +1,7 @@
 import type {
   BackendRemediation,
   CascadeResponse,
+  DomainHistoryResponse,
   Grade,
   MxProbeResult,
   PqcResult,
@@ -554,6 +555,24 @@ function normalizePulseList(raw: unknown): PulseEvent[] {
     .filter((item): item is PulseEvent => item !== null);
 }
 
+export function normalizePulseChanges(rawInput: unknown): PulseChangesData | null {
+  if (!rawInput || typeof rawInput !== 'object') return null;
+  const raw = rawInput as Record<string, unknown>;
+  return {
+    generatedAt: asStr(raw.generatedAt, new Date().toISOString()),
+    previousDate: asStr(raw.previousDate) || undefined,
+    currentDate: asStr(raw.snapshotDate ?? raw.currentDate) || undefined,
+    totalTracked: asNum(raw.totalTracked),
+    hybridPqCount: asNum(raw.hybridPqCount),
+    hybridPqPercent: asNum(raw.hybridPqPercent),
+    strictACount: asNum(raw.strictACount),
+    upgraded: normalizePulseList(raw.upgraded),
+    regressed: normalizePulseList(raw.regressed),
+    certRotated: normalizePulseList(raw.certRotated),
+    sshSplitResolved: normalizePulseList(raw.sshSplitResolved),
+  };
+}
+
 export async function fetchPulseChanges(): Promise<PulseChangesData | null> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 5000);
@@ -561,18 +580,40 @@ export async function fetchPulseChanges(): Promise<PulseChangesData | null> {
     const res = await fetch(`${PROBE_API_BASE}/api/changes`, { signal: controller.signal });
     if (!res.ok) return null;
     const raw = (await res.json()) as Record<string, unknown>;
+    return normalizePulseChanges(raw);
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+export async function fetchDomainHistory(domain: string): Promise<DomainHistoryResponse | null> {
+  const cleaned = cleanDomainInput(domain);
+  if (!cleaned) return null;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 6000);
+  try {
+    const res = await fetch(`${PROBE_API_BASE}/api/history?domain=${encodeURIComponent(cleaned)}`, {
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const raw = (await res.json()) as Record<string, unknown>;
+    const rawPoints = Array.isArray(raw.points) ? raw.points : [];
+    const points = rawPoints
+      .filter((pt): pt is Record<string, unknown> => Boolean(pt && typeof pt === 'object'))
+      .map((pt) => ({
+        date: asStr(pt.date),
+        grade: asStr(pt.grade, '?'),
+        score: asNum(pt.score) ?? 0,
+        hybridPqSupported: Boolean(pt.hybridPqSupported),
+        negotiatedGroup: asStr(pt.negotiatedGroup, 'Unknown'),
+        leafCertAlgorithm: asStr(pt.leafCertAlgorithm, 'Unknown'),
+      }))
+      .filter((pt) => Boolean(pt.date));
     return {
-      generatedAt: asStr(raw.generatedAt, new Date().toISOString()),
-      previousDate: asStr(raw.previousDate) || undefined,
-      currentDate: asStr(raw.snapshotDate ?? raw.currentDate) || undefined,
-      totalTracked: asNum(raw.totalTracked),
-      hybridPqCount: asNum(raw.hybridPqCount),
-      hybridPqPercent: asNum(raw.hybridPqPercent),
-      strictACount: asNum(raw.strictACount),
-      upgraded: normalizePulseList(raw.upgraded),
-      regressed: normalizePulseList(raw.regressed),
-      certRotated: normalizePulseList(raw.certRotated),
-      sshSplitResolved: normalizePulseList(raw.sshSplitResolved),
+      domain: asStr(raw.domain, cleaned),
+      points,
     };
   } catch {
     return null;

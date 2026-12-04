@@ -527,3 +527,129 @@ func TestTrustPQC_RejectDuplicateSlugOverwriteAndConcurrentRace(t *testing.T) {
 			createdCount.Load(), conflictCount.Load(), racers-1)
 	}
 }
+
+func TestMultiDomainDynamicOriginAllowlist(t *testing.T) {
+	srv, _ := newWaveBTestServer(t, "test-secret")
+	h := srv.Routes()
+
+	// 1. Allowed personal subdomain via X-Forwarded-Host
+	req := httptest.NewRequest(http.MethodGet, "/r/proton.me", nil)
+	req.Header.Set("X-Forwarded-Host", "pqcheck.vladyslavpodoliako.com")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), `content="https://pqcheck.vladyslavpodoliako.com/og/proton.me.png"`) {
+		t.Fatalf("expected allowlisted personal origin in OG image, got: %s", rec.Body.String())
+	}
+
+	// 2. Allowed belkins.app subdomain via RSS
+	req2 := httptest.NewRequest(http.MethodGet, "/api/changes.rss", nil)
+	req2.Header.Set("X-Forwarded-Host", "pqcheck.belkins.app")
+	rec2 := httptest.NewRecorder()
+	h.ServeHTTP(rec2, req2)
+	if rec2.Code != http.StatusOK || !strings.Contains(rec2.Body.String(), "https://pqcheck.belkins.app") {
+		t.Fatalf("expected allowlisted belkins.app origin in RSS, status=%d body=%s", rec2.Code, rec2.Body.String())
+	}
+
+	// 3. Spoofed Host/X-Forwarded-Host MUST fall back to default safe origin
+	req3 := httptest.NewRequest(http.MethodGet, "/r/proton.me", nil)
+	req3.Header.Set("X-Forwarded-Host", "evil.attacker.example")
+	rec3 := httptest.NewRecorder()
+	h.ServeHTTP(rec3, req3)
+	if strings.Contains(rec3.Body.String(), "evil.attacker.example") {
+		t.Fatalf("spoofed X-Forwarded-Host leaked into OG HTML")
+	}
+	if !strings.Contains(rec3.Body.String(), `content="https://pqcheck.vercel.app/og/proton.me.png"`) {
+		t.Fatalf("expected default fallback origin on spoofed host")
+	}
+}
+
+func TestAdminReloadIndex_JSONPushAndPersistAcrossRestart(t *testing.T) {
+	pulseDir := t.TempDir()
+	t.Setenv("PQCHECK_PULSE_STATE_DIR", pulseDir)
+	srv, _ := newWaveBTestServer(t, "push-secret-token")
+	h := srv.Routes()
+
+	// Reject path-traversal date in historyDay
+	badPayload := `{
+		"index": {"schemaVersion":"1.0.0","generatedAt":"2026-12-05T06:15:00Z","snapshotDate":"2026-12-05","endpoints":[{"domain":"proton.me","grade":"A","score":98,"tls":{"reachable":true,"hybridPqSupported":true,"negotiatedGroup":"X25519MLKEM768"}}]},
+		"historyDay": {"snapshotDate":"../../etc/passwd","endpoints":{}}
+	}`
+	reqBad := httptest.NewRequest(http.MethodPost, "/api/admin/reload-index", strings.NewReader(badPayload))
+	reqBad.Header.Set("Authorization", "Bearer push-secret-token")
+	recBad := httptest.NewRecorder()
+	h.ServeHTTP(recBad, reqBad)
+	if recBad.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 on bad historyDay date, got %d: %s", recBad.Code, recBad.Body.String())
+	}
+
+	// Push valid full Pulse payload
+	goodPayload := `{
+		"index": {
+			"schemaVersion":"1.0.0",
+			"generatedAt":"2026-12-05T06:15:00Z",
+			"snapshotDate":"2026-12-05",
+			"endpoints":[
+				{"domain":"bitbucket.org","grade":"A-","score":92,"tls":{"reachable":true,"hybridPqSupported":true,"negotiatedGroup":"X25519MLKEM768","leafCertAlgorithm":"ECDSA P-256"}}
+			]
+		},
+		"changes": {
+			"schemaVersion":"1.0.0",
+			"generatedAt":"2026-12-05T06:15:00Z",
+			"snapshotDate":"2026-12-05",
+			"previousDate":"2026-12-04",
+			"totalTracked":1,
+			"hybridPqCount":1,
+			"hybridPqPercent":100,
+			"strictACount":0,
+			"upgraded":[{"domain":"bitbucket.org","eventType":"upgraded","previousGrade":"D","currentGrade":"A-","summary":"bitbucket.org upgraded"}],
+			"regressed":[],
+			"certRotated":[],
+			"sshSplitResolved":[]
+		},
+		"historyDay": {
+			"snapshotDate":"2026-12-05",
+			"generatedAt":"2026-12-05T06:15:00Z",
+			"endpoints":{
+				"bitbucket.org":{"date":"2026-12-05","grade":"A-","score":92,"hybridPqSupported":true,"negotiatedGroup":"X25519MLKEM768","leafCertAlgorithm":"ECDSA P-256"}
+			}
+		}
+	}`
+	reqOk := httptest.NewRequest(http.MethodPost, "/api/admin/reload-index", strings.NewReader(goodPayload))
+	reqOk.Header.Set("Authorization", "Bearer push-secret-token")
+	recOk := httptest.NewRecorder()
+	h.ServeHTTP(recOk, reqOk)
+	if recOk.Code != http.StatusOK {
+		t.Fatalf("expected 200 on push reload, got %d: %s", recOk.Code, recOk.Body.String())
+	}
+	if !strings.Contains(recOk.Body.String(), `"mode":"push"`) || !strings.Contains(recOk.Body.String(), `"persisted":true`) {
+		t.Fatalf("unexpected push reload body: %s", recOk.Body.String())
+	}
+
+	// Verify /api/changes serves the pushed 2026-12-05 diff immediately
+	reqCh := httptest.NewRequest(http.MethodGet, "/api/changes", nil)
+	recCh := httptest.NewRecorder()
+	h.ServeHTTP(recCh, reqCh)
+	if recCh.Code != http.StatusOK || !strings.Contains(recCh.Body.String(), `"snapshotDate":"2026-12-05"`) {
+		t.Fatalf("expected pushed changes in RAM, got %d: %s", recCh.Code, recCh.Body.String())
+	}
+
+	// Verify /api/history merges persisted pulseStateDir/history
+	reqHist := httptest.NewRequest(http.MethodGet, "/api/history?domain=bitbucket.org", nil)
+	recHist := httptest.NewRecorder()
+	h.ServeHTTP(recHist, reqHist)
+	if recHist.Code != http.StatusOK || !strings.Contains(recHist.Body.String(), `"2026-12-05"`) {
+		t.Fatalf("expected pushed history day, got %d: %s", recHist.Code, recHist.Body.String())
+	}
+
+	// Simulate container restart pointing at same pulseStateDir
+	restarted := NewProbeServer(srv.indexPath)
+	reqAfter := httptest.NewRequest(http.MethodGet, "/api/changes", nil)
+	recAfter := httptest.NewRecorder()
+	restarted.Routes().ServeHTTP(recAfter, reqAfter)
+	if recAfter.Code != http.StatusOK || !strings.Contains(recAfter.Body.String(), `"snapshotDate":"2026-12-05"`) {
+		t.Fatalf("expected persisted pulse after restart, got %d: %s", recAfter.Code, recAfter.Body.String())
+	}
+}

@@ -6,13 +6,41 @@ import (
 	"encoding/json"
 	"encoding/xml"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
 )
+
+var pulseDateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+
+const maxAdminPulseBodyBytes = 8 << 20 // 8 MiB max for full Top-284+ Pulse push
+
+type AdminPulsePushPayload struct {
+	Index      json.RawMessage `json:"index,omitempty"`
+	Changes    json.RawMessage `json:"changes,omitempty"`
+	Rss        string          `json:"rss,omitempty"`
+	HistoryDay json.RawMessage `json:"historyDay,omitempty"`
+}
+
+func writeFileAtomic(destPath string, data []byte, perm os.FileMode) error {
+	if err := os.MkdirAll(filepath.Dir(destPath), 0o755); err != nil {
+		return err
+	}
+	tmpPath := fmt.Sprintf("%s.tmp.%d", destPath, time.Now().UnixNano())
+	if err := os.WriteFile(tmpPath, data, perm); err != nil {
+		return err
+	}
+	if err := os.Rename(tmpPath, destPath); err != nil {
+		_ = os.Remove(tmpPath)
+		return err
+	}
+	return nil
+}
 
 type PulseChangeEvent struct {
 	Domain        string `json:"domain"`
@@ -449,7 +477,7 @@ func (s *ProbeServer) getChangesPayload() *changesPayload {
 		return p
 	}
 	idx, _ := s.getIndexPayload()
-	p := loadChangesPayload(s.changesPath, s.rssPath, idx, s.publicOrigin())
+	p := s.loadBestChangesFromDisk(idx, s.publicOrigin())
 	s.changesPayload.Store(p)
 	return p
 }
@@ -484,13 +512,18 @@ func (s *ProbeServer) handleChangesRSS(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p := s.getChangesPayload()
+	reqOrigin := s.publicOriginForRequest(r)
+	rssOut := p.rss
+	if reqOrigin != s.publicOrigin() {
+		rssOut = RenderChangesRSS(p.snapshot, reqOrigin)
+	}
 	w.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Cache-Control", "public, max-age=300")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.WriteHeader(http.StatusOK)
 	if r.Method == http.MethodGet {
-		_, _ = w.Write(p.rss)
+		_, _ = w.Write(rssOut)
 	}
 }
 
@@ -512,14 +545,21 @@ func (s *ProbeServer) handleHistory(w http.ResponseWriter, r *http.Request) {
 
 	pointsByDate := make(map[string]DomainHistoryPoint)
 
-	// 1. Read persisted daily history snapshots from historyDir
+	// 1. Read persisted daily history snapshots from baked historyDir and live pulseStateDir/history
+	historyDirs := make([]string, 0, 2)
 	if s.historyDir != "" {
-		if entries, err := os.ReadDir(s.historyDir); err == nil {
+		historyDirs = append(historyDirs, s.historyDir)
+	}
+	if s.pulseStateDir != "" {
+		historyDirs = append(historyDirs, filepath.Join(s.pulseStateDir, "history"))
+	}
+	for _, dir := range historyDirs {
+		if entries, err := os.ReadDir(dir); err == nil {
 			for _, ent := range entries {
 				if ent.IsDir() || !strings.HasSuffix(ent.Name(), ".json") {
 					continue
 				}
-				raw, rerr := os.ReadFile(filepath.Join(s.historyDir, ent.Name()))
+				raw, rerr := os.ReadFile(filepath.Join(dir, ent.Name()))
 				if rerr != nil {
 					continue
 				}
@@ -602,7 +642,123 @@ func (s *ProbeServer) handleAdminReloadIndex(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	idx, err := loadIndexPayload(s.indexPath)
+	var bodyBytes []byte
+	if r.Body != nil {
+		limited := io.LimitReader(r.Body, maxAdminPulseBodyBytes+1)
+		rawBody, err := io.ReadAll(limited)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "failed to read request body"})
+			return
+		}
+		if len(rawBody) > maxAdminPulseBodyBytes {
+			writeJSON(w, http.StatusRequestEntityTooLarge, map[string]string{"error": "pulse reload payload exceeds 8MB limit"})
+			return
+		}
+		bodyBytes = bytes.TrimSpace(rawBody)
+	}
+
+	// Mode 1: Authenticated JSON push from daily-pulse.yml (persists to /data/pulse + hot-swaps RAM)
+	if len(bodyBytes) > 0 {
+		var push AdminPulsePushPayload
+		if err := json.Unmarshal(bodyBytes, &push); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid pulse reload JSON body"})
+			return
+		}
+		if len(push.Index) == 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "index field is required when pushing a pulse snapshot"})
+			return
+		}
+		var parsedIdx SaasIndexSnapshot
+		if err := json.Unmarshal(push.Index, &parsedIdx); err != nil || len(parsedIdx.Endpoints) == 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "index must be a valid SaasIndexSnapshot with at least 1 endpoint"})
+			return
+		}
+		newIdx, err := buildIndexPayload(push.Index)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": fmt.Sprintf("failed to build index payload: %v", err)})
+			return
+		}
+
+		var newCh *changesPayload
+		if len(push.Changes) > 0 {
+			var parsedCh PulseChangesSnapshot
+			if err := json.Unmarshal(push.Changes, &parsedCh); err != nil || parsedCh.SchemaVersion == "" {
+				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "changes must be a valid PulseChangesSnapshot"})
+				return
+			}
+			rssBytes := []byte(strings.TrimSpace(push.Rss))
+			if len(rssBytes) == 0 {
+				rssBytes = RenderChangesRSS(parsedCh, s.publicOrigin())
+			}
+			newCh = &changesPayload{
+				raw:      push.Changes,
+				rss:      rssBytes,
+				snapshot: parsedCh,
+			}
+		} else {
+			base := ComputePulseDiff(nil, parsedIdx, nil)
+			rawCh, _ := json.MarshalIndent(base, "", "  ")
+			newCh = &changesPayload{
+				raw:      rawCh,
+				rss:      RenderChangesRSS(base, s.publicOrigin()),
+				snapshot: base,
+			}
+		}
+
+		var parsedDay *HistoryDaySnapshot
+		if len(push.HistoryDay) > 0 {
+			var day HistoryDaySnapshot
+			if err := json.Unmarshal(push.HistoryDay, &day); err != nil || !pulseDateRe.MatchString(day.SnapshotDate) {
+				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "historyDay must be a valid HistoryDaySnapshot with YYYY-MM-DD snapshotDate"})
+				return
+			}
+			parsedDay = &day
+		}
+
+		persisted := false
+		if s.pulseStateDir != "" {
+			if err := writeFileAtomic(filepath.Join(s.pulseStateDir, "saas-index.json"), push.Index, 0o644); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": fmt.Sprintf("failed to persist index: %v", err)})
+				return
+			}
+			if err := writeFileAtomic(filepath.Join(s.pulseStateDir, "changes.json"), newCh.raw, 0o644); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": fmt.Sprintf("failed to persist changes: %v", err)})
+				return
+			}
+			if err := writeFileAtomic(filepath.Join(s.pulseStateDir, "changes.rss"), newCh.rss, 0o644); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": fmt.Sprintf("failed to persist rss: %v", err)})
+				return
+			}
+			if parsedDay != nil {
+				dayFile := filepath.Join(s.pulseStateDir, "history", parsedDay.SnapshotDate+".json")
+				if err := writeFileAtomic(dayFile, push.HistoryDay, 0o644); err != nil {
+					writeJSON(w, http.StatusInternalServerError, map[string]string{"error": fmt.Sprintf("failed to persist history day: %v", err)})
+					return
+				}
+			}
+			persisted = true
+		}
+
+		s.indexPayload.Store(newIdx)
+		s.changesPayload.Store(newCh)
+
+		w.Header().Set("Cache-Control", "no-store")
+		writeJSON(w, http.StatusOK, map[string]any{
+			"ok":           true,
+			"mode":         "push",
+			"persisted":    persisted,
+			"etag":         newIdx.etag,
+			"domainsCount": len(newIdx.byDomain),
+			"snapshotDate": newIdx.snapshotDate,
+			"upgraded":     len(newCh.snapshot.Upgraded),
+			"regressed":    len(newCh.snapshot.Regressed),
+			"reloadedAt":   time.Now().UTC().Format(time.RFC3339),
+		})
+		return
+	}
+
+	// Mode 2: Disk reload (empty body)
+	idx, err := s.loadBestIndexFromDisk()
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{
 			"error": fmt.Sprintf("failed to reload index: %v", err),
@@ -611,12 +767,13 @@ func (s *ProbeServer) handleAdminReloadIndex(w http.ResponseWriter, r *http.Requ
 	}
 	s.indexPayload.Store(idx)
 
-	ch := loadChangesPayload(s.changesPath, s.rssPath, idx, s.publicOrigin())
+	ch := s.loadBestChangesFromDisk(idx, s.publicOrigin())
 	s.changesPayload.Store(ch)
 
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok":           true,
+		"mode":         "disk",
 		"etag":         idx.etag,
 		"domainsCount": len(idx.byDomain),
 		"snapshotDate": idx.snapshotDate,

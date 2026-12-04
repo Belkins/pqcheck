@@ -116,7 +116,7 @@ func (s *ProbeServer) handleRenderShare(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	doc := RenderSharePageHTML(res, s.publicOrigin())
+	doc := RenderSharePageHTML(res, s.publicOriginForRequest(r))
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=600, s-maxage=600")
 	w.Header().Set("X-Content-Type-Options", "nosniff")

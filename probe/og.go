@@ -396,10 +396,10 @@ func RenderScorecardPNG(res PqcEndpointResult, publicOrigin string) ([]byte, err
 	return buf.Bytes(), nil
 }
 
-func ogCacheFilename(res PqcEndpointResult) string {
+func ogCacheFilename(res PqcEndpointResult, origin string) string {
 	sshSplit := res.Ssh != nil && res.Ssh.Reachable && res.Ssh.HybridPqKex != nil && !res.Tls.HybridPqSupported
-	sig := fmt.Sprintf("%s|%s|%d|%s|%s|%s|%t|%t|%t|%t|%s",
-		res.Domain, res.Grade, res.Score, res.Tls.TlsVersion, res.Tls.NegotiatedGroup,
+	sig := fmt.Sprintf("%s|%s|%s|%d|%s|%s|%s|%t|%t|%t|%t|%s",
+		origin, res.Domain, res.Grade, res.Score, res.Tls.TlsVersion, res.Tls.NegotiatedGroup,
 		res.Tls.LeafCertAlgorithm, res.Tls.LeafNsa256EccFlag, res.Tls.LeafNsaInterimSafe,
 		res.Tls.MiddleboxPqDrop, sshSplit, res.Tls.EdgeProvider,
 	)
@@ -416,7 +416,7 @@ func ogCacheFilename(res PqcEndpointResult) string {
 func (s *ProbeServer) getOrRenderOGPNG(res PqcEndpointResult, origin string) ([]byte, error) {
 	cacheDir := s.ogCacheDir
 	if cacheDir != "" {
-		fname := ogCacheFilename(res)
+		fname := ogCacheFilename(res, origin)
 		fpath := filepath.Join(cacheDir, fname)
 		if info, err := os.Stat(fpath); err == nil && time.Since(info.ModTime()) < ogCacheTTL {
 			if raw, rerr := os.ReadFile(fpath); rerr == nil && len(raw) > 0 {
@@ -469,7 +469,7 @@ func (s *ProbeServer) handleOG(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	pngBytes, err := s.getOrRenderOGPNG(res, s.publicOrigin())
+	pngBytes, err := s.getOrRenderOGPNG(res, s.publicOriginForRequest(r))
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "failed to render OG image"})
 		return

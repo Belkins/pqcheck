@@ -586,7 +586,7 @@ func BuildNsaCisaQuestionnaire(company string, endpoints []PqcEndpointResult, cb
 	}
 }
 
-func (s *ProbeServer) buildSignedTrustProfile(slug, company string, endpoints []PqcEndpointResult, cbom map[string]any, cbomSha string) (TrustProfile, error) {
+func (s *ProbeServer) buildSignedTrustProfile(slug, company string, endpoints []PqcEndpointResult, cbom map[string]any, cbomSha string, origin string) (TrustProfile, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
 	domains := make([]string, 0, len(endpoints))
 	canonEps := make([]trustCanonicalEndpoint, 0, len(endpoints))
@@ -637,7 +637,10 @@ func (s *ProbeServer) buildSignedTrustProfile(slug, company string, endpoints []
 		return TrustProfile{}, err
 	}
 
-	jwksURL := s.publicOrigin() + "/.well-known/pqcheck-jwks.json"
+	if origin == "" {
+		origin = s.publicOrigin()
+	}
+	jwksURL := strings.TrimSuffix(origin, "/") + "/.well-known/pqcheck-jwks.json"
 	att := s.keys.SignCanonical(canonBytes, jwksURL)
 
 	profile := TrustProfile{
@@ -790,6 +793,7 @@ func (s *ProbeServer) SeedDemoTrustProfile() {
 		[]PqcEndpointResult{ep},
 		demoCbom,
 		hex.EncodeToString(cbomSum[:]),
+		s.publicOrigin(),
 	)
 	if err != nil {
 		log.Printf("DEMO_TRUST_SEED_ERR err=%v", err)
@@ -949,7 +953,8 @@ func (s *ProbeServer) handleCreateTrust(w http.ResponseWriter, r *http.Request) 
 	}
 	wg.Wait()
 
-	profile, err := s.buildSignedTrustProfile(slug, company, endpoints, cbomObj, cbomSha)
+	origin := s.publicOriginForRequest(r)
+	profile, err := s.buildSignedTrustProfile(slug, company, endpoints, cbomObj, cbomSha, origin)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "failed to build signed trust attestation"})
 		return
@@ -963,7 +968,6 @@ func (s *ProbeServer) handleCreateTrust(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	origin := s.publicOrigin()
 	writeJSON(w, http.StatusCreated, map[string]any{
 		"ok":            true,
 		"slug":          profile.Slug,
@@ -1074,7 +1078,7 @@ func (s *ProbeServer) handleRenderTrust(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	doc := RenderTrustShareHTML(profile, s.publicOrigin())
+	doc := RenderTrustShareHTML(profile, s.publicOriginForRequest(r))
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=300, s-maxage=300")
 	w.Header().Set("X-Content-Type-Options", "nosniff")

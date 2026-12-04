@@ -1,4 +1,4 @@
-import { Layers, Moon, Search, ShieldCheck, Sun } from 'lucide-react';
+import { Activity, Layers, Moon, Search, ShieldCheck, Sun } from 'lucide-react';
 import type { AppTab } from '../lib/types';
 
 interface HeaderProps {
@@ -10,7 +10,8 @@ interface HeaderProps {
 }
 
 const NAV_TABS: Array<{ id: AppTab; label: string; shortLabel: string }> = [
-  { id: 'grader', label: 'Grader & Pulse', shortLabel: 'Grader' },
+  { id: 'grader', label: 'Grader & Index', shortLabel: 'Grader' },
+  { id: 'pulse', label: 'Daily Pulse', shortLabel: 'Pulse' },
   { id: 'cascade', label: 'Sub-Processor Cascade', shortLabel: 'Cascade' },
   { id: 'trust', label: 'TrustPQC Portal', shortLabel: 'TrustPQC' },
 ];
@@ -71,6 +72,7 @@ export function Header({ activeTab, onSelectTab, apiOnline, dark, onToggleTheme 
                 }`}
               >
                 {tab.id === 'grader' && <Search className="hidden h-3.5 w-3.5 sm:inline" />}
+                {tab.id === 'pulse' && <Activity className="hidden h-3.5 w-3.5 sm:inline" />}
                 {tab.id === 'cascade' && <Layers className="hidden h-3.5 w-3.5 sm:inline" />}
                 {tab.id === 'trust' && <ShieldCheck className="hidden h-3.5 w-3.5 sm:inline" />}
                 <span className="hidden md:inline">{tab.label}</span>

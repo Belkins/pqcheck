@@ -38,15 +38,11 @@ type indexPayload struct {
 	gzipped      []byte
 	etag         string
 	snapshotDate string
+	generatedAt  string
 	byDomain     map[string]PqcEndpointResult
 }
 
-func loadIndexPayload(path string) (*indexPayload, error) {
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-
+func buildIndexPayload(raw []byte) (*indexPayload, error) {
 	sum := sha256.Sum256(raw)
 	etag := fmt.Sprintf(`"%s"`, hex.EncodeToString(sum[:8]))
 
@@ -65,9 +61,11 @@ func loadIndexPayload(path string) (*indexPayload, error) {
 
 	byDomain := make(map[string]PqcEndpointResult, 300)
 	snapDate := ""
+	genAt := ""
 	var snap SaasIndexSnapshot
 	if err := json.Unmarshal(raw, &snap); err == nil {
 		snapDate = snap.SnapshotDate
+		genAt = snap.GeneratedAt
 		for _, ep := range snap.Endpoints {
 			byDomain[strings.ToLower(ep.Domain)] = ep
 		}
@@ -78,8 +76,53 @@ func loadIndexPayload(path string) (*indexPayload, error) {
 		gzipped:      gzBuf.Bytes(),
 		etag:         etag,
 		snapshotDate: snapDate,
+		generatedAt:  genAt,
 		byDomain:     byDomain,
 	}, nil
+}
+
+func loadIndexPayload(path string) (*indexPayload, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return buildIndexPayload(raw)
+}
+
+func resolvePulseStateDir() string {
+	if explicit := strings.TrimSpace(os.Getenv("PQCHECK_PULSE_STATE_DIR")); explicit != "" {
+		if err := os.MkdirAll(explicit, 0o755); err == nil {
+			return explicit
+		}
+		return ""
+	}
+	if info, err := os.Stat("/data"); err == nil && info.IsDir() {
+		dir := "/data/pulse"
+		if err := os.MkdirAll(dir, 0o755); err == nil {
+			return dir
+		}
+	}
+	return ""
+}
+
+var allowedPublicHosts = map[string]bool{
+	"pqcheck.vladyslavpodoliako.com": true,
+	"pqcheck.belkins.app":            true,
+	"pqcheck.vercel.app":             true,
+}
+
+func extractAllowedHost(raw string) string {
+	for _, part := range strings.Split(raw, ",") {
+		h := strings.ToLower(strings.TrimSpace(part))
+		if idx := strings.IndexByte(h, ':'); idx > 0 {
+			h = h[:idx]
+		}
+		h = strings.TrimSuffix(h, ".")
+		if allowedPublicHosts[h] {
+			return h
+		}
+	}
+	return ""
 }
 
 type ProbeServer struct {
@@ -87,6 +130,7 @@ type ProbeServer struct {
 	changesPath    string
 	rssPath        string
 	historyDir     string
+	pulseStateDir  string
 	indexPayload   atomic.Pointer[indexPayload]
 	changesPayload atomic.Pointer[changesPayload]
 	leads          *LeadStore
@@ -131,10 +175,11 @@ func NewProbeServer(indexPath string) *ProbeServer {
 	}
 
 	srv := &ProbeServer{
-		indexPath:   indexPath,
-		changesPath: changesPath,
-		rssPath:     rssPath,
-		historyDir:  historyDir,
+		indexPath:     indexPath,
+		changesPath:   changesPath,
+		rssPath:       rssPath,
+		historyDir:    historyDir,
+		pulseStateDir: resolvePulseStateDir(),
 		leads: NewLeadStore(
 			os.Getenv("PQCHECK_LEADS_PATH"),
 			os.Getenv("PQCHECK_ADMIN_TOKEN"),
@@ -155,11 +200,11 @@ func NewProbeServer(indexPath string) *ProbeServer {
 	}
 
 	var loadedIdx *indexPayload
-	if idx, err := loadIndexPayload(indexPath); err == nil {
+	if idx, err := srv.loadBestIndexFromDisk(); err == nil {
 		srv.indexPayload.Store(idx)
 		loadedIdx = idx
 	}
-	srv.changesPayload.Store(loadChangesPayload(changesPath, rssPath, loadedIdx, origin))
+	srv.changesPayload.Store(srv.loadBestChangesFromDisk(loadedIdx, origin))
 	srv.SeedDemoTrustProfile()
 
 	return srv
@@ -172,15 +217,54 @@ func (s *ProbeServer) publicOrigin() string {
 	return defaultPublicOrigin
 }
 
+func (s *ProbeServer) publicOriginForRequest(r *http.Request) string {
+	if r != nil {
+		if h := extractAllowedHost(r.Header.Get("X-Forwarded-Host")); h != "" {
+			return "https://" + h
+		}
+		if h := extractAllowedHost(r.Host); h != "" {
+			return "https://" + h
+		}
+	}
+	return s.publicOrigin()
+}
+
 func (s *ProbeServer) StartBackground(ctx context.Context) {
 	s.cache.StartJanitor(ctx, cacheJanitorInterval)
+}
+
+func (s *ProbeServer) loadBestIndexFromDisk() (*indexPayload, error) {
+	baseIdx, baseErr := loadIndexPayload(s.indexPath)
+	if s.pulseStateDir != "" {
+		if stateIdx, err := loadIndexPayload(filepath.Join(s.pulseStateDir, "saas-index.json")); err == nil && len(stateIdx.byDomain) > 0 {
+			if baseErr != nil || stateIdx.generatedAt >= baseIdx.generatedAt {
+				return stateIdx, nil
+			}
+		}
+	}
+	return baseIdx, baseErr
+}
+
+func (s *ProbeServer) loadBestChangesFromDisk(idx *indexPayload, origin string) *changesPayload {
+	baseCh := loadChangesPayload(s.changesPath, s.rssPath, idx, origin)
+	if s.pulseStateDir != "" {
+		stateChangesPath := filepath.Join(s.pulseStateDir, "changes.json")
+		stateRssPath := filepath.Join(s.pulseStateDir, "changes.rss")
+		if _, err := os.Stat(stateChangesPath); err == nil {
+			stateCh := loadChangesPayload(stateChangesPath, stateRssPath, idx, origin)
+			if baseCh == nil || stateCh.snapshot.GeneratedAt >= baseCh.snapshot.GeneratedAt {
+				return stateCh
+			}
+		}
+	}
+	return baseCh
 }
 
 func (s *ProbeServer) getIndexPayload() (*indexPayload, error) {
 	if p := s.indexPayload.Load(); p != nil {
 		return p, nil
 	}
-	p, err := loadIndexPayload(s.indexPath)
+	p, err := s.loadBestIndexFromDisk()
 	if err != nil {
 		return nil, err
 	}

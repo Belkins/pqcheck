@@ -6,9 +6,15 @@ interface PulseBannerProps {
   pulse: PulseChangesData | null;
   totalTracked: number;
   onSelectDomain?: (domain: string) => void;
+  onOpenPulse?: () => void;
 }
 
-export function PulseBanner({ pulse, totalTracked, onSelectDomain }: PulseBannerProps) {
+export function PulseBanner({
+  pulse,
+  totalTracked,
+  onSelectDomain,
+  onOpenPulse,
+}: PulseBannerProps) {
   const rssHref = `${PROBE_API_BASE}/api/changes.rss`;
   const upgraded = pulse?.upgraded ?? [];
   const regressed = pulse?.regressed ?? [];
@@ -31,15 +37,26 @@ export function PulseBanner({ pulse, totalTracked, onSelectDomain }: PulseBanner
           </span>
         </div>
 
-        <a
-          href={rssHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--amber)]"
-        >
-          <Rss className="h-3.5 w-3.5 text-[var(--amber)]" />
-          RSS Feed (/api/changes.rss)
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          {onOpenPulse && (
+            <button
+              type="button"
+              onClick={onOpenPulse}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--emerald-border)] bg-[var(--emerald-soft)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--emerald)] transition-opacity hover:opacity-90"
+            >
+              Pulse Timeline &amp; History →
+            </button>
+          )}
+          <a
+            href={rssHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--amber)]"
+          >
+            <Rss className="h-3.5 w-3.5 text-[var(--amber)]" />
+            RSS Feed
+          </a>
+        </div>
       </div>
 
       {totalEvents === 0 ? (

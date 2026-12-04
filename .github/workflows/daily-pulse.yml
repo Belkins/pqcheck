@@ -49,3 +49,34 @@ jobs:
           TODAY=$(date -u +%Y-%m-%d)
           git commit -m "chore(pulse): daily PQC Internet Pulse snapshot (${TODAY})"
           git push origin main
+
+      - name: Hot-reload live Railway probe API (when PQCHECK_ADMIN_TOKEN secret is set)
+        env:
+          PQCHECK_ADMIN_TOKEN: ${{ secrets.PQCHECK_ADMIN_TOKEN }}
+          PQCHECK_PROBE_URL: https://pqcheck-probe-production.up.railway.app
+        run: |
+          if [ -z "${PQCHECK_ADMIN_TOKEN:-}" ]; then
+            echo "PQCHECK_ADMIN_TOKEN secret not configured; skipping live Railway hot-reload."
+            exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          TODAY="$TODAY" node -e '
+            const fs = require("fs");
+            const today = process.env.TODAY;
+            const payload = {
+              index: JSON.parse(fs.readFileSync("data/saas-index-2026-12-03.json", "utf8")),
+              changes: JSON.parse(fs.readFileSync("data/changes.json", "utf8")),
+              rss: fs.readFileSync("data/changes.rss", "utf8"),
+            };
+            const histPath = `data/history/${today}.json`;
+            if (fs.existsSync(histPath)) {
+              payload.historyDay = JSON.parse(fs.readFileSync(histPath, "utf8"));
+            }
+            fs.writeFileSync("/tmp/pulse-push.json", JSON.stringify(payload));
+          '
+          curl --fail-with-body -sS -X POST "${PQCHECK_PROBE_URL}/api/admin/reload-index" \
+            -H "Authorization: Bearer ${PQCHECK_ADMIN_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data-binary @/tmp/pulse-push.json
+          echo ""
+          rm -f /tmp/pulse-push.json

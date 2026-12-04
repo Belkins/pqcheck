@@ -7,6 +7,7 @@ import { CompareView } from './components/CompareView';
 import { ConversionSection, type LeadModalRequest } from './components/ConversionSection';
 import { Header } from './components/Header';
 import { PulseBanner } from './components/PulseBanner';
+import { PulseView } from './components/PulseView';
 import { SaasIndexTable } from './components/SaasIndexTable';
 import { ScorecardView } from './components/ScorecardView';
 import { TrustPqcView } from './components/TrustPqcView';
@@ -20,7 +21,7 @@ import {
   runLiveScan,
   type LeadPlan,
 } from './lib/api';
-import { loadBundledIndex } from './lib/indexLoader';
+import { loadBundledIndex, loadBundledPulse } from './lib/indexLoader';
 import {
   QUICK_TRY_DOMAINS,
   type AppTab,
@@ -49,12 +50,16 @@ function parseCompareQuery(): [string, string] | null {
 function parseInitialTabAndTrust(): { tab: AppTab; trustSlug: string | null } {
   if (typeof window === 'undefined') return { tab: 'grader', trustSlug: null };
   const params = new URLSearchParams(window.location.search);
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
   const trustParam = params.get('trust')?.trim().toLowerCase() || null;
   const viewParam = params.get('view')?.trim().toLowerCase() || null;
   if (trustParam || viewParam === 'trust') {
     return { tab: 'trust', trustSlug: trustParam };
   }
-  if (viewParam === 'cascade') {
+  if (viewParam === 'pulse' || path === '/pulse') {
+    return { tab: 'pulse', trustSlug: null };
+  }
+  if (viewParam === 'cascade' || path === '/cascade') {
     return { tab: 'cascade', trustSlug: null };
   }
   return { tab: 'grader', trustSlug: null };
@@ -70,7 +75,7 @@ export default function App() {
   const [initialTrustSlug, setInitialTrustSlug] = useState<string | null>(initialRoute.trustSlug);
   const [apiOnline, setApiOnline] = useState<boolean | null>(null);
   const [dataset, setDataset] = useState<SaasIndexData>(initialBundled);
-  const [pulse, setPulse] = useState<PulseChangesData | null>(null);
+  const [pulse, setPulse] = useState<PulseChangesData | null>(() => loadBundledPulse());
   const [mode, setMode] = useState<'single' | 'compare'>(initialCompare ? 'compare' : 'single');
 
   const [domainInput, setDomainInput] = useState('');
@@ -176,9 +181,17 @@ export default function App() {
     setPrintTarget(nextTab === 'cascade' ? 'cascade' : nextTab === 'trust' ? 'trust' : 'single');
 
     const url = new URL(window.location.href);
+    if (url.pathname === '/pulse' || url.pathname === '/cascade') {
+      url.pathname = '/';
+    }
     if (nextTab === 'grader') {
       url.searchParams.delete('view');
       url.searchParams.delete('trust');
+    } else if (nextTab === 'pulse') {
+      url.searchParams.delete('domain');
+      url.searchParams.delete('compare');
+      url.searchParams.delete('trust');
+      url.searchParams.set('view', 'pulse');
     } else if (nextTab === 'cascade') {
       url.searchParams.delete('domain');
       url.searchParams.delete('compare');
@@ -544,6 +557,7 @@ export default function App() {
                       void executeScan(dom, false);
                     }
                   }}
+                  onOpenPulse={() => handleSelectTab('pulse')}
                 />
                 <SaasIndexTable
                   dataset={dataset}
@@ -552,6 +566,15 @@ export default function App() {
                 />
               </div>
             </>
+          )}
+
+          {activeTab === 'pulse' && (
+            <PulseView
+              pulse={pulse}
+              dataset={dataset}
+              onInspectDomain={handleSelectIndexRow}
+              onScanDomain={(dom) => void executeScan(dom, false)}
+            />
           )}
 
           {activeTab === 'cascade' && (
