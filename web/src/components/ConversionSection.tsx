@@ -11,7 +11,6 @@ import {
   GitBranch,
   Loader2,
   Shield,
-  Terminal,
   X,
 } from 'lucide-react';
 import {
@@ -280,83 +279,82 @@ export function ConversionSection({
   const activeStripeUrl = activeOption.stripeUrl || '';
 
   return (
-    <section id="readiness" className="scroll-mt-24 space-y-6">
-      {/* Open-Source Companion Callout: ZeroCBOM */}
-      <div className="rounded-xl border border-[var(--emerald-border)] bg-[var(--surface)] p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="max-w-3xl space-y-2">
-            <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--emerald)]">
-              <Terminal className="h-3.5 w-3.5" />
-              Open-Source Companion · Local Code &amp; IaC Scanner
-            </div>
-            <h2 className="font-display text-2xl font-bold text-[var(--fg)]">
-              Pair External Probing With ZeroCBOM Inside Your Repos
+    <section id="readiness" className="scroll-mt-24 space-y-12">
+      {/* Open-Source Companion: ZeroCBOM */}
+      <div className="apple-card rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-medium text-[var(--fg-muted)]">
+              Open-Source Companion · Zero Network Egress
+            </p>
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--fg)]">
+              Scan inside your private repos with ZeroCBOM.
             </h2>
             <p className="text-sm leading-relaxed text-[var(--fg-secondary)]">
-              PQCheck inspects public TLS and SSH handshakes from the outside. Run{' '}
-              <strong className="text-[var(--fg)]">ZeroCBOM</strong> locally on your own hardware to scan
-              Terraform, NGINX, OpenSSH, WireGuard, Go, Node, and Python codebases with zero source-code egress
-              (<code className="font-mono-tech text-xs text-[var(--fg)]">--numbers-only</code>), emit{' '}
-              <strong className="text-[var(--fg)]">CycloneDX 1.7</strong> and{' '}
-              <strong className="text-[var(--fg)]">SARIF 2.1.0</strong> for GitHub Actions, or connect directly
-              as a local stdio MCP server inside Claude Code, Codex, and Antigravity.
+              PQCheck checks your public endpoints from the outside. Install{' '}
+              <strong className="font-medium text-[var(--fg)]">ZeroCBOM</strong> locally to audit
+              Terraform, NGINX, Kubernetes, Dockerfiles, and source code with zero code leaving your
+              machine.
             </p>
+            <code className="mt-2 inline-block rounded-lg bg-[var(--surface-elevated)] px-3 py-1.5 font-mono-tech text-xs text-[var(--fg)]">
+              brew install Belkins/tap/zerocbom
+            </code>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             <a
               href="https://github.com/Belkins/zerocbom"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--emerald)] bg-[var(--emerald-soft)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-[#090B0C]"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-5 py-2.5 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
             >
-              <GitBranch className="h-4 w-4" />
-              ZeroCBOM on GitHub
-              <ExternalLink className="h-3.5 w-3.5" />
+              <GitBranch className="h-3.5 w-3.5" />
+              View on GitHub
+              <ExternalLink className="h-3 w-3" />
             </a>
           </div>
         </div>
       </div>
 
       {/* Commercial Offers Heading */}
-      <div>
-        <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-          Operationalize Ahead of Jan 1, 2027 CNSA 2.0
-        </div>
-        <h2 className="font-display mt-1 text-2xl font-bold text-[var(--fg)] sm:text-3xl">
-          Keep Endpoints From Drifting &amp; Ship a Real CBOM
+      <div className="max-w-2xl">
+        <p className="text-xs font-medium text-[var(--fg-muted)]">Need help fixing it?</p>
+        <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-3xl">
+          Start free. Upgrade when you want monitoring or a 72-hour fix.
         </h2>
-        <p className="mt-1 max-w-2xl text-sm text-[var(--fg-secondary)]">
-          Start with the free grader above. When your team needs daily regression alerts, a zero-egress
-          CycloneDX CBOM + Trust Center, or a 72-hour board-ready sprint, pick the scope that fits.
-        </p>
       </div>
 
-      {/* 3 Offer Cards */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {/* 3 Calm Apple Cards */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {OFFERS.map((offer) => (
           <div
             key={offer.id}
-            className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--border-strong)]"
+            className="apple-card flex flex-col justify-between rounded-3xl p-6 transition-all hover:border-[var(--border-strong)]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
-                  {offer.badge}
+                <span className="text-xs font-medium text-[var(--fg-muted)]">
+                  {offer.badge.toLowerCase().replace(/^\w/, (c) => c.toUpperCase())}
                 </span>
                 {offer.icon === 'monitor' && <Activity className="h-4 w-4 text-[var(--emerald)]" />}
                 {offer.icon === 'cbom' && <FileCode2 className="h-4 w-4 text-[var(--accent)]" />}
                 {offer.icon === 'sprint' && <Shield className="h-4 w-4 text-[var(--amber)]" />}
               </div>
 
-              <h3 className="mt-2.5 text-lg font-bold text-[var(--fg)]">{offer.title}</h3>
+              <h3 className="mt-3 text-lg font-semibold tracking-tight text-[var(--fg)]">
+                {offer.title}
+              </h3>
               <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="font-mono-tech text-3xl font-bold text-[var(--fg)]">{offer.price}</span>
-                <span className="font-mono-tech text-xs text-[var(--fg-muted)]">{offer.cadence}</span>
+                <span className="font-mono-tech text-3xl font-semibold tracking-tight text-[var(--fg)]">
+                  {offer.price}
+                </span>
+                <span className="text-xs text-[var(--fg-muted)]">{offer.cadence}</span>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)]">{offer.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)]">
+                {offer.description}
+              </p>
 
-              <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-4 text-xs leading-relaxed text-[var(--fg-secondary)]">
+              <ul className="mt-5 space-y-2.5 border-t border-[var(--border)] pt-5 text-xs leading-relaxed text-[var(--fg-secondary)]">
                 {offer.bullets.map((b, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--emerald)]" />
@@ -370,7 +368,7 @@ export function ConversionSection({
               <button
                 type="button"
                 onClick={() => openPlanModal(offer.defaultChoice)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--fg)] bg-[var(--fg)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--fg)] px-4 py-2.5 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90 active:scale-[0.98]"
               >
                 {offer.ctaLabel}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -379,7 +377,7 @@ export function ConversionSection({
                 <button
                   type="button"
                   onClick={() => openPlanModal(offer.secondaryCta!.choice)}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--amber-border)] bg-[var(--amber-soft)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--amber)] transition-colors hover:border-[var(--amber)]"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80"
                 >
                   {offer.secondaryCta.label}
                 </button>
@@ -389,7 +387,7 @@ export function ConversionSection({
                   href={offer.stripeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-transparent px-4 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)]"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg)]"
                 >
                   Instant Checkout via Stripe
                   <ExternalLink className="h-3.5 w-3.5" />

@@ -99,83 +99,69 @@ export function SaasIndexTable({
   const { summary } = dataset;
 
   return (
-    <section id="saas-index" className="scroll-mt-24 space-y-5">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <section id="saas-index" className="scroll-mt-24 space-y-6">
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Live-Measured Public Benchmark · Snapshot {dataset.generatedAt.slice(0, 10)}
-          </div>
-          <h2 className="font-display mt-1 text-2xl font-bold text-[var(--fg)] sm:text-3xl">
-            Top {summary.totalScanned || '100+'} B2B SaaS &amp; AI APIs PQC Index
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-3xl">
+            Top {summary.totalScanned || '284'} domains, measured live.
           </h2>
-          <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-            Primary TLS 1.3 and SSH handshakes measured directly against public endpoints. Click any row to load
-            its full scorecard and edge-matched fixes.
+          <p className="mt-1.5 text-sm text-[var(--fg-secondary)]">
+            Real TLS 1.3 and SSH handshakes updated daily ({dataset.generatedAt.slice(0, 10)}). Click any row to inspect or grab the fix.
           </p>
         </div>
       </div>
 
-      {/* KPI Strip */}
-      <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
-            Endpoints Scanned
-          </div>
-          <div className="mt-1.5 font-mono-tech text-3xl font-bold text-[var(--fg)]">
+      {/* Calm Minimal KPI Strip */}
+      <div className="grid grid-cols-2 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <div className="p-5">
+          <div className="text-xs font-medium text-[var(--fg-muted)]">Scanned live</div>
+          <div className="mt-1 font-mono-tech text-3xl font-semibold tracking-tight text-[var(--fg)]">
             {summary.totalScanned}
           </div>
-          <div className="mt-1 font-mono-tech text-xs text-[var(--fg-muted)]">
-            {summary.reachableCount} reachable on :443
+          <div className="mt-1 text-xs text-[var(--fg-muted)]">
+            {summary.reachableCount} reachable
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--emerald-border)] bg-[var(--surface)] p-4">
-          <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--emerald)]">
-            Hybrid PQ Live (ML-KEM)
-          </div>
-          <div className="mt-1.5 font-mono-tech text-3xl font-bold text-[var(--emerald)]">
+        <div className="p-5">
+          <div className="text-xs font-medium text-[var(--fg-muted)]">Protected (Hybrid PQ)</div>
+          <div className="mt-1 font-mono-tech text-3xl font-semibold tracking-tight text-[var(--emerald)]">
             {summary.hybridPqPct.toFixed(1)}%
           </div>
-          <div className="mt-1 font-mono-tech text-xs text-[var(--fg-muted)]">
-            {summary.hybridPqCount} of {summary.reachableCount} · {summary.hndlExposedCount} HNDL exposed
+          <div className="mt-1 text-xs text-[var(--fg-muted)]">
+            {summary.hybridPqCount} safe · {summary.hndlExposedCount} exposed
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--amber-border)] bg-[var(--surface)] p-4">
-          <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--amber)]">
-            Dec 2 NSA 256-Bit ECC Leaf
-          </div>
-          <div className="mt-1.5 font-mono-tech text-3xl font-bold text-[var(--amber)]">
+        <div className="p-5">
+          <div className="text-xs font-medium text-[var(--fg-muted)]">256-bit ECC certs</div>
+          <div className="mt-1 font-mono-tech text-3xl font-semibold tracking-tight text-[var(--fg)]">
             {summary.nsa256EccFlagPct.toFixed(1)}%
           </div>
-          <div className="mt-1 font-mono-tech text-xs text-[var(--fg-muted)]">
-            {summary.nsa256EccFlagCount} of {summary.reachableCount} use P-256 / Ed25519
+          <div className="mt-1 text-xs text-[var(--fg-muted)]">
+            {summary.nsa256EccFlagCount} using P-256 / Ed25519
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
-            SSH (:22) Hybrid &amp; Splits
-          </div>
-          <div className="mt-1.5 font-mono-tech text-3xl font-bold text-[var(--fg)]">
+        <div className="p-5">
+          <div className="text-xs font-medium text-[var(--fg-muted)]">Git SSH hybrid</div>
+          <div className="mt-1 font-mono-tech text-3xl font-semibold tracking-tight text-[var(--fg)]">
             {summary.sshHybridPqCount}/{summary.sshProbedCount}
           </div>
-          <div className="mt-1 font-mono-tech text-xs text-[var(--fg-muted)]">
-            {summary.sshSplitCount} HTTPS vs. SSH split
+          <div className="mt-1 text-xs text-[var(--fg-muted)]">
+            {summary.sshSplitCount} SSH/HTTPS split
             {summary.sshHttpsSplitDomains.length > 0
-              ? `: ${summary.sshHttpsSplitDomains.join(', ')}`
+              ? ` (${summary.sshHttpsSplitDomains.join(', ')})`
               : ''}
           </div>
         </div>
       </div>
 
-      {/* Live Notable Splits & Grade-F Spotlight */}
+      {/* Clean Spotlight Row */}
       {dataset.endpoints.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs">
-          <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
-            Notable live findings:
-          </span>
-          {['github.com', 'stripe.com', 'twilio.com', 'bitbucket.org', 'api.openai.com', 'gitlab.com']
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-[var(--fg-muted)]">Jump to:</span>
+          {['github.com', 'stripe.com', 'proton.me', 'bitbucket.org', 'api.openai.com', 'mastercard.com']
             .map((dom) => dataset.endpoints.find((e) => e.domain === dom))
             .filter((e): e is PqcResult => Boolean(e))
             .map((ep) => (
@@ -183,12 +169,10 @@ export function SaasIndexTable({
                 key={ep.domain}
                 type="button"
                 onClick={() => onSelectEndpoint(ep)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)]/70 px-2.5 py-1 font-mono-tech text-[11px] text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3 py-1 font-mono-tech text-xs text-[var(--fg)] transition-opacity hover:opacity-80"
               >
                 <span>{ep.domain}</span>
-                <span
-                  className={`rounded border px-1 py-0 text-[10px] font-bold ${gradeBadgeClasses(ep.grade)}`}
-                >
+                <span className={`rounded-full px-1.5 py-0 text-[10px] font-semibold ${gradeBadgeClasses(ep.grade)}`}>
                   {ep.grade}
                 </span>
               </button>
@@ -197,7 +181,7 @@ export function SaasIndexTable({
       )}
 
       {/* Controls Container */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
         {/* Category Pills */}
         <div className="flex flex-wrap gap-1.5">
           {categories.map((cat) => {
@@ -207,10 +191,10 @@ export function SaasIndexTable({
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-lg border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--fg)]'
-                    : 'border-[var(--border)] bg-transparent text-[var(--fg-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]'
+                    ? 'bg-[var(--fg)] text-[var(--bg)]'
+                    : 'bg-[var(--surface-elevated)] text-[var(--fg-secondary)] hover:text-[var(--fg)]'
                 }`}
               >
                 {cat}

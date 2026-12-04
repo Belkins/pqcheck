@@ -2,69 +2,76 @@
 
 :root {
   color-scheme: light;
-  --bg: #F6F5F1;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-elevated: #EFECE5;
-  --surface-code: #121417;
-  --border: #DDD9CE;
-  --border-strong: #C4BEB0;
-  --fg: #121316;
-  --fg-secondary: #43464E;
-  --fg-muted: #6C707A;
-  --accent: #0284C7;
-  --accent-soft: rgba(2, 132, 199, 0.12);
-  --emerald: #059669;
-  --emerald-soft: rgba(5, 150, 105, 0.11);
-  --emerald-border: rgba(5, 150, 105, 0.32);
-  --amber: #D97706;
-  --amber-soft: rgba(217, 119, 6, 0.11);
-  --amber-border: rgba(217, 119, 6, 0.34);
-  --red: #DC2626;
-  --red-soft: rgba(220, 38, 38, 0.1);
-  --red-border: rgba(220, 38, 38, 0.3);
+  --surface-elevated: #F5F5F7;
+  --surface-code: #1D1D1F;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #86868B;
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.1);
+  --emerald: #1D7A46;
+  --emerald-soft: #ECF7F0;
+  --emerald-border: rgba(29, 122, 70, 0.22);
+  --amber: #A65608;
+  --amber-soft: #FEF6EB;
+  --amber-border: rgba(166, 86, 8, 0.22);
+  --red: #C42B2B;
+  --red-soft: #FDEEEE;
+  --red-border: rgba(196, 43, 43, 0.22);
 }
 
 html.dark {
   color-scheme: dark;
-  --bg: #0E0F11;
-  --surface: #15171A;
-  --surface-elevated: #1C1F24;
-  --surface-code: #0A0B0D;
-  --border: #262930;
-  --border-strong: #373B44;
-  --fg: #F3F1EC;
-  --fg-secondary: #B7B3A8;
-  --fg-muted: #827F76;
-  --accent: #38BDF8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --emerald: #10B981;
-  --emerald-soft: rgba(16, 185, 129, 0.12);
-  --emerald-border: rgba(16, 185, 129, 0.34);
-  --amber: #F59E0B;
-  --amber-soft: rgba(245, 158, 11, 0.13);
-  --amber-border: rgba(245, 158, 11, 0.36);
-  --red: #F87171;
-  --red-soft: rgba(248, 113, 113, 0.12);
-  --red-border: rgba(248, 113, 113, 0.34);
+  --bg: #000000;
+  --surface: #161617;
+  --surface-elevated: #1D1D1F;
+  --surface-code: #0D0D0F;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --fg: #F5F5F7;
+  --fg-secondary: #A1A1A6;
+  --fg-muted: #86868B;
+  --accent: #2997FF;
+  --accent-soft: rgba(41, 151, 255, 0.15);
+  --emerald: #30D158;
+  --emerald-soft: rgba(48, 209, 88, 0.13);
+  --emerald-border: rgba(48, 209, 88, 0.28);
+  --amber: #FF9F0A;
+  --amber-soft: rgba(255, 159, 10, 0.14);
+  --amber-border: rgba(255, 159, 10, 0.3);
+  --red: #FF453A;
+  --red-soft: rgba(255, 69, 58, 0.14);
+  --red-border: rgba(255, 69, 58, 0.3);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     overflow-x: clip;
+    background: var(--bg);
+    color: var(--fg);
   }
 
   .font-display {
-    font-family: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   .font-mono-tech {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-variant-numeric: tabular-nums;
   }
 }
@@ -73,7 +80,16 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars for code & tables */
+.apple-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.03);
+}
+
+html.dark .apple-card {
+  box-shadow: none;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -85,10 +101,10 @@ html.dark {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 4px;
+  border-radius: 9999px;
 }
 
-/* Print-ready 2-page Executive Board Report styles */
+/* Print-ready Executive Board Report styles */
 .print-board-report {
   display: none;
 }
@@ -103,7 +119,7 @@ html.dark {
   html.dark,
   body {
     background: #FFFFFF !important;
-    color: #111317 !important;
+    color: #1D1D1F !important;
     color-scheme: light !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;

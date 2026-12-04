@@ -70,7 +70,7 @@ export default function App() {
   const initialRoute = parseInitialTabAndTrust();
   const initialBundled = loadBundledIndex();
 
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>(initialRoute.tab);
   const [initialTrustSlug, setInitialTrustSlug] = useState<string | null>(initialRoute.trustSlug);
   const [apiOnline, setApiOnline] = useState<boolean | null>(null);
@@ -372,67 +372,39 @@ export default function App() {
           onToggleTheme={() => setDark((d) => !d)}
         />
 
-        <main className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <main className="mx-auto max-w-5xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
           {activeTab === 'grader' && (
             <>
-              {/* Hero + Interactive Grader / Head-to-Head Compare */}
-              <section id="grader" className="scroll-mt-24 space-y-6">
-                <div className="max-w-3xl">
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--fg-secondary)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--amber)]" />
-                    <span>NSA / CISA / ONCD DEC 2, 2026 ADVISORY</span>
-                    <span className="text-[var(--fg-muted)]">·</span>
-                    <span>CNSA 2.0 ACQUISITION CLIFF: JAN 1, 2027</span>
-                  </div>
+              {/* Apple-Style Centered Spotlight Hero + Live Grader */}
+              <section id="grader" className="scroll-mt-24 space-y-10">
+                <div className="mx-auto max-w-2xl text-center">
+                  <p className="text-xs font-medium tracking-wide text-[var(--fg-muted)]">
+                    Live Post-Quantum Security Check
+                  </p>
 
-                  <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-[var(--fg)] sm:text-5xl sm:leading-[1.08]">
-                    Post-Quantum TLS &amp; SSH Grader Built for the Dec 2 NSA Inversion.
+                  <h1 className="font-display mt-3 text-4xl font-semibold tracking-[-0.035em] text-[var(--fg)] sm:text-6xl sm:leading-[1.06]">
+                    Is your domain quantum-ready?
                   </h1>
 
-                  <p className="mt-3.5 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
-                    Measure live RFC 10024{' '}
-                    <code className="font-mono-tech text-sm text-[var(--fg)]">X25519MLKEM768</code>{' '}
-                    key exchange, surface the Dec 2 NSA{' '}
-                    <code className="font-mono-tech text-sm text-[var(--fg)]">P-256 / Ed25519</code>{' '}
-                    leaf-certificate flag that legacy SSL checkers miss, probe SSH{' '}
-                    <code className="font-mono-tech text-sm text-[var(--fg)]">:22</code>, and copy
-                    edge-matched 10-minute fixes.
+                  <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
+                    Enter any domain for a live encryption grade, plain-English verdict, and copy-paste fix in two seconds.
                   </p>
                 </div>
 
-                {/* Single Grader vs Compare Mode Switcher */}
-                <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 font-mono-tech text-xs">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMode('single');
-                      setPrintTarget('single');
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 font-medium transition-colors ${
-                      mode === 'single'
-                        ? 'bg-[var(--fg)] text-[var(--bg)]'
-                        : 'text-[var(--fg-secondary)] hover:text-[var(--fg)]'
-                    }`}
-                  >
-                    <Search className="h-3.5 w-3.5" />
-                    Single Domain Grader
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode('compare')}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 font-medium transition-colors ${
-                      mode === 'compare'
-                        ? 'bg-[var(--fg)] text-[var(--bg)]'
-                        : 'text-[var(--fg-secondary)] hover:text-[var(--fg)]'
-                    }`}
-                  >
-                    <ArrowLeftRight className="h-3.5 w-3.5" />
-                    Head-to-Head Compare
-                  </button>
-                </div>
-
                 {mode === 'compare' ? (
-                  <div ref={scorecardRef} className="scroll-mt-24">
+                  <div ref={scorecardRef} className="scroll-mt-24 space-y-4">
+                    <div className="flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode('single');
+                          setPrintTarget('single');
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-4 py-1.5 text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg)]"
+                      >
+                        ← Back to single domain check
+                      </button>
+                    </div>
                     <CompareView
                       left={compareLeft}
                       right={compareRight}
@@ -446,71 +418,82 @@ export default function App() {
                   </div>
                 ) : (
                   <>
-                    {/* Scan Input Box */}
-                    <form
-                      onSubmit={handleFormSubmit}
-                      className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-4 shadow-sm sm:p-5"
-                    >
-                      <div className="flex flex-col gap-3 md:flex-row md:items-center">
+                    {/* Clean Spotlight Search Bar */}
+                    <div className="mx-auto max-w-2xl">
+                      <form
+                        onSubmit={handleFormSubmit}
+                        className="apple-card flex flex-col gap-2 rounded-2xl p-2 transition-all focus-within:border-[var(--accent)] focus-within:ring-4 focus-within:ring-[var(--accent-soft)] sm:flex-row sm:items-center"
+                      >
                         <div className="relative flex-1">
                           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--fg-muted)]" />
                           <input
                             type="text"
                             value={domainInput}
                             onChange={(e) => setDomainInput(e.target.value)}
-                            placeholder="Enter any public domain (e.g. stripe.com, github.com, api.openai.com)"
+                            placeholder="stripe.com, github.com, yourdomain.com"
                             aria-label="Domain to scan"
-                            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] py-3 pl-10 pr-4 font-mono-tech text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
+                            className="w-full bg-transparent py-3 pl-10 pr-3 font-mono-tech text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none"
                           />
                         </div>
-
-                        <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] select-none">
-                          <input
-                            type="checkbox"
-                            checked={probeSsh}
-                            onChange={(e) => setProbeSsh(e.target.checked)}
-                            className="h-4 w-4 rounded accent-[var(--emerald)]"
-                          />
-                          <Terminal className="h-3.5 w-3.5 text-[var(--fg-muted)]" />
-                          <span>Probe SSH (:22)</span>
-                        </label>
 
                         <button
                           type="submit"
                           disabled={scanning}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--emerald)] px-5 py-3 font-mono-tech text-sm font-bold text-[#090B0C] transition-opacity hover:opacity-90 disabled:opacity-60"
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--fg)] px-6 py-3 text-sm font-medium text-[var(--bg)] transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                         >
                           {scanning ? (
                             <>
                               <Loader2 className="h-4 w-4 animate-spin" />
-                              Probing…
+                              Checking…
                             </>
                           ) : (
-                            'Run Live Probe'
+                            'Check'
                           )}
                         </button>
-                      </div>
+                      </form>
 
-                      {/* Quick-Try Chips */}
-                      <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                        <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
-                          Quick try:
-                        </span>
-                        {QUICK_TRY_DOMAINS.map((item) => (
+                      {/* Quiet Quick-Try & Inline Controls */}
+                      <div className="mt-4 flex flex-col items-center gap-2.5 text-xs text-[var(--fg-muted)]">
+                        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+                          <span>Try:</span>
+                          {QUICK_TRY_DOMAINS.slice(0, 4).map((item) => (
+                            <button
+                              key={item.domain}
+                              type="button"
+                              onClick={() => void executeScan(item.domain, Boolean(item.ssh))}
+                              className="font-mono-tech text-[var(--fg-secondary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
+                            >
+                              {item.domain}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--fg-secondary)] select-none hover:text-[var(--fg)]">
+                            <input
+                              type="checkbox"
+                              checked={probeSsh}
+                              onChange={(e) => setProbeSsh(e.target.checked)}
+                              className="h-3.5 w-3.5 rounded accent-[var(--accent)]"
+                            />
+                            <Terminal className="h-3 w-3" />
+                            <span>Include SSH (:22)</span>
+                          </label>
+
                           <button
-                            key={item.domain}
                             type="button"
-                            onClick={() => void executeScan(item.domain, Boolean(item.ssh))}
-                            className="rounded-md border border-[var(--border)] bg-[var(--surface-elevated)]/70 px-2.5 py-1 font-mono-tech text-xs text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)]"
+                            onClick={() => setMode('compare')}
+                            className="inline-flex items-center gap-1 font-medium text-[var(--accent)] transition-opacity hover:opacity-75"
                           >
-                            {item.label}
+                            <ArrowLeftRight className="h-3 w-3" />
+                            Compare two domains
                           </button>
-                        ))}
+                        </div>
                       </div>
 
                       {notice && (
                         <div
-                          className={`mt-3.5 flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs ${
+                          className={`mt-4 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${
                             notice.kind === 'error'
                               ? 'border-[var(--red-border)] bg-[var(--red-soft)] text-[var(--red)]'
                               : 'border-[var(--amber-border)] bg-[var(--amber-soft)] text-[var(--amber)]'
@@ -520,10 +503,10 @@ export default function App() {
                           <span>{notice.text}</span>
                         </div>
                       )}
-                    </form>
+                    </div>
 
                     {/* Active Scorecard Result */}
-                    <div ref={scorecardRef} className="scroll-mt-24">
+                    <div ref={scorecardRef} className="mx-auto max-w-4xl scroll-mt-24">
                       {activeResult && (
                         <ScorecardView
                           result={activeResult}
@@ -539,11 +522,8 @@ export default function App() {
                 )}
               </section>
 
-              {/* Anti-Panic Box */}
-              <AntiPanicSection />
-
-              {/* PQC Internet Pulse Ticker + Top 250+ SaaS PQC Index */}
-              <div className="space-y-5">
+              {/* Quiet Daily Pulse Strip + Top 284 Index */}
+              <div className="space-y-8">
                 <PulseBanner
                   pulse={pulse}
                   totalTracked={dataset.summary.totalScanned}
@@ -565,6 +545,9 @@ export default function App() {
                   onSelectEndpoint={handleSelectIndexRow}
                 />
               </div>
+
+              {/* Plain-English Reality Check */}
+              <AntiPanicSection />
             </>
           )}
 
@@ -619,22 +602,13 @@ export default function App() {
           />
         </main>
 
-        {/* Clean Standalone Footer */}
-        <footer className="mt-16 border-t border-[var(--border)] bg-[var(--surface)]/50">
-          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-8 text-xs text-[var(--fg-muted)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-            <div className="space-y-1">
-              <div className="font-mono-tech font-semibold text-[var(--fg-secondary)]">
-                PQCheck · Live RFC 10024 TLS, SSH &amp; TrustPQC Post-Quantum Inspector
-              </div>
-              <p>
-                Grading rubric reflects the Dec 2, 2026 NSA/CISA/ONCD PQC advisory and IETF RFC
-                10024 (X25519MLKEM768). Point-in-time handshake telemetry, not a formal compliance
-                certification.
-              </p>
-            </div>
-            <div className="font-mono-tech text-[11px] text-[var(--fg-muted)]">
-              Zero private-IP dialing (SSRF-blocked) · Standard TLS 1.3 &amp; SSH KEXINIT probes only
-            </div>
+        {/* Minimal Apple Footer */}
+        <footer className="mt-24 border-t border-[var(--border)] bg-[var(--surface-elevated)]/60">
+          <div className="mx-auto flex max-w-5xl flex-col justify-between gap-3 px-4 py-8 text-xs text-[var(--fg-muted)] sm:flex-row sm:items-center sm:px-6">
+            <p>
+              <strong className="font-medium text-[var(--fg-secondary)]">PQCheck</strong> · Live RFC 10024 TLS, SSH &amp; TrustPQC inspection. Point-in-time telemetry, not formal certification.
+            </p>
+            <p>Public endpoints only · SSRF-protected</p>
           </div>
         </footer>
       </div>

@@ -60,6 +60,7 @@ export function ScorecardView({
   onCompareDomain,
 }: ScorecardViewProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showMoreActions, setShowMoreActions] = useState(false);
   const [showSvgPreview, setShowSvgPreview] = useState(false);
   const [showBadgeBox, setShowBadgeBox] = useState(false);
   const [badgeImgFailed, setBadgeImgFailed] = useState(false);
@@ -103,76 +104,103 @@ export function ScorecardView({
     result.hybridPqKex !== Boolean(result.ssh?.hybridPqKex);
 
   return (
-    <div className="space-y-5">
-      {/* Main Grade Header Card */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
-          <div className="flex items-start gap-4">
+    <div className="space-y-6">
+      {/* Main Apple Verdict Card */}
+      <div className="apple-card rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+          <div className="flex items-start gap-4 sm:gap-5">
             <div
-              className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl border-2 font-mono-tech ${gradeBadgeClasses(result.grade)}`}
+              className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border font-mono-tech sm:h-18 sm:w-18 ${gradeBadgeClasses(result.grade)}`}
             >
-              <span className="text-[10px] font-semibold uppercase tracking-widest opacity-80">
-                GRADE
-              </span>
-              <span className="text-4xl font-bold leading-none">{result.grade}</span>
+              <span className="text-3xl font-bold leading-none sm:text-4xl">{result.grade}</span>
               {typeof result.score === 'number' && (
-                <span className="mt-0.5 text-[10px] opacity-80">{result.score}/100</span>
+                <span className="mt-1 text-[10px] font-medium opacity-75">{result.score}/100</span>
               )}
             </div>
 
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="break-all font-mono-tech text-2xl font-bold text-[var(--fg)] sm:text-3xl">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="break-all font-mono-tech text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-3xl">
                   {result.domain}
                 </h2>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold ${
-                    result.source === 'live'
-                      ? 'border-[var(--emerald-border)] bg-[var(--emerald-soft)] text-[var(--emerald)]'
-                      : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--fg-secondary)]'
-                  }`}
-                >
-                  {result.source === 'live' ? 'LIVE DIAL' : 'DEC 3 SNAPSHOT'}
+                <span className="rounded-full bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--fg-secondary)]">
+                  {result.source === 'live' ? 'Live check' : 'Verified snapshot'}
                 </span>
                 {result.middleboxPqDrop && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--amber-border)] bg-[var(--amber-soft)] px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--amber)]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--amber)]">
                     <AlertTriangle className="h-3 w-3" />
                     Middlebox PQ Drop
                   </span>
                 )}
-                {result.category && result.category !== 'General' && (
-                  <span className="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono-tech text-[11px] text-[var(--fg-muted)]">
-                    {result.category}
-                  </span>
-                )}
               </div>
 
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--fg-secondary)]">
+              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-[var(--fg-secondary)]">
                 {result.gradeReason}
               </p>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech text-xs text-[var(--fg-muted)]">
-                <span>Measured: {result.scannedAt.replace('T', ' ').slice(0, 19)} UTC</span>
-                {typeof result.latencyMs === 'number' && <span>Handshake: {result.latencyMs}ms</span>}
-                {result.cipherSuite && <span>Cipher: {result.cipherSuite}</span>}
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--fg-muted)]">
+                <span>Checked {result.scannedAt.replace('T', ' ').slice(0, 16)} UTC</span>
+                {typeof result.latencyMs === 'number' && <span>{result.latencyMs} ms</span>}
                 {typeof result.hstsPresent === 'boolean' && (
-                  <span>HSTS: {result.hstsPresent ? 'Present' : 'Absent'}</span>
+                  <span>HSTS {result.hstsPresent ? 'On' : 'Off'}</span>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Dark-Social & Export Action Strip */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* 3 Calm Primary Actions + Expandable More Tray */}
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void copyValue('link', getShareReportUrl(result.domain))}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-4 py-2 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90 active:scale-[0.98]"
+              title="Copies /r/<domain> share link with live scorecard preview"
+            >
+              {copiedKey === 'link' ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  Link copied
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  Share
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportBoardPdf}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-elevated)]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Export PDF
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowMoreActions((v) => !v)}
+              aria-expanded={showMoreActions}
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg)]"
+            >
+              {showMoreActions ? 'Less' : 'More ▾'}
+            </button>
+          </div>
+        </div>
+
+        {/* Progressive-Disclosure Export & Share Tray */}
+        {showMoreActions && (
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
             <button
               type="button"
               onClick={() => void copyValue('slack', buildSlackJiraBrief(result))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--emerald-border)] bg-[var(--emerald-soft)] px-3 py-2 font-mono-tech text-xs font-semibold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-[#090B0C]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80"
             >
               {copiedKey === 'slack' ? (
                 <>
-                  <Check className="h-3.5 w-3.5" />
-                  Copied Brief
+                  <Check className="h-3.5 w-3.5 text-[var(--emerald)]" />
+                  Copied Slack/Jira brief
                 </>
               ) : (
                 <>
@@ -184,65 +212,18 @@ export function ScorecardView({
 
             <button
               type="button"
-              onClick={handleExportBoardPdf}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              Board Report (PDF)
-            </button>
-
-            <button
-              type="button"
-              onClick={() => downloadSvgFile(result)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              SVG
-            </button>
-
-            <button
-              type="button"
-              disabled={pngBusy}
-              onClick={handleDownloadPng}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] disabled:opacity-60"
-            >
-              <ImageIcon className="h-3.5 w-3.5" />
-              {pngBusy ? 'Rendering…' : 'PNG'}
-            </button>
-
-            <button
-              type="button"
               onClick={() => void copyValue('xpost', buildXPostText(result))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80"
             >
               {copiedKey === 'xpost' ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[var(--emerald)]" />
-                  Copied X Post
+                  Copied X post
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  X Post
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => void copyValue('link', getShareReportUrl(result.domain))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
-              title="Copies /r/<domain> share link with live 1200x630 Open Graph scorecard unfurl"
-            >
-              {copiedKey === 'link' ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[var(--emerald)]" />
-                  Copied /r/ Link
-                </>
-              ) : (
-                <>
-                  <Link2 className="h-3.5 w-3.5" />
-                  Share Link
+                  Copy X post
                 </>
               )}
             </button>
@@ -250,31 +231,50 @@ export function ScorecardView({
             <button
               type="button"
               onClick={() => setShowBadgeBox((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80"
             >
               <Award className="h-3.5 w-3.5" />
-              {showBadgeBox ? 'Hide Badge' : 'README Badge'}
+              {showBadgeBox ? 'Hide README badge' : 'README badge'}
+            </button>
+
+            <button
+              type="button"
+              disabled={pngBusy}
+              onClick={handleDownloadPng}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80 disabled:opacity-50"
+            >
+              <ImageIcon className="h-3.5 w-3.5" />
+              {pngBusy ? 'Rendering…' : 'Download PNG'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => downloadSvgFile(result)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download SVG
             </button>
 
             <button
               type="button"
               onClick={() => setShowSvgPreview((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-80"
             >
-              {showSvgPreview ? 'Hide Card' : 'Preview Card'}
+              {showSvgPreview ? 'Hide card preview' : 'Preview card'}
             </button>
 
             {onCompareDomain && (
               <button
                 type="button"
                 onClick={() => onCompareDomain(result.domain)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono-tech text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent)] transition-opacity hover:opacity-80"
               >
-                Compare VS…
+                Compare vs…
               </button>
             )}
           </div>
-        </div>
+        )}
 
         {/* Optional Post-PDF Export Lead Prompt */}
         {printPromptVisible && onRequestOffer && (
