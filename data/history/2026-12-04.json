@@ -1,15 +1,15 @@
 {
   "snapshotDate": "2026-12-04",
-  "generatedAt": "2026-12-04T06:30:35Z",
+  "generatedAt": "2026-12-04T08:54:30Z",
   "summary": {
     "totalScanned": 284,
     "reachableCount": 284,
-    "hybridPqCount": 239,
-    "hybridPqPercent": 84.2,
+    "hybridPqCount": 240,
+    "hybridPqPercent": 84.5,
     "nsa256EccLeafCount": 113,
     "nsa256EccLeafPercent": 39.8,
-    "classicalOnlyCount": 45,
-    "classicalOnlyPercent": 15.8,
+    "classicalOnlyCount": 44,
+    "classicalOnlyPercent": 15.5,
     "sshProbedCount": 4,
     "sshHybridPqCount": 4,
     "sshHttpsSplitDomains": [
@@ -18,10 +18,10 @@
     "gradeDistribution": {
       "A": 2,
       "A-": 205,
-      "B": 32,
+      "B": 33,
       "C": 20,
       "D": 8,
-      "F": 17
+      "F": 16
     },
     "categoryStats": {
       "AI Labs": {
@@ -69,7 +69,7 @@
       "Security \u0026 GRC": {
         "total": 32,
         "reachable": 32,
-        "hybridPq": 26,
+        "hybridPq": 27,
         "nsa256EccLeaf": 13
       }
     }
@@ -941,10 +941,10 @@
     },
     "globalsign.com": {
       "date": "2026-12-04",
-      "grade": "F",
-      "score": 25,
-      "hybridPqSupported": false,
-      "negotiatedGroup": "X25519",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
       "leafCertAlgorithm": "RSA 2048"
     },
     "godaddy.com": {

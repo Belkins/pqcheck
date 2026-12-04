@@ -1,55 +1,28 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-04T06:30:35Z",
+  "generatedAt": "2026-12-04T08:54:30Z",
   "snapshotDate": "2026-12-04",
-  "previousDate": "2026-12-03",
+  "previousDate": "2026-12-04",
   "totalTracked": 284,
-  "hybridPqCount": 239,
-  "hybridPqPercent": 84.2,
+  "hybridPqCount": 240,
+  "hybridPqPercent": 84.5,
   "strictACount": 2,
   "upgraded": [
     {
-      "domain": "bitbucket.org",
+      "domain": "globalsign.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-04T06:30:35Z",
-      "previousGrade": "D",
-      "currentGrade": "A-",
-      "previousGroup": "X25519",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "bitbucket.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -\u003e A-)"
-    },
-    {
-      "domain": "pulumi.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-04T06:30:35Z",
-      "previousGrade": "C",
-      "currentGrade": "A-",
+      "detectedAt": "2026-12-04T08:54:30Z",
+      "previousGrade": "F",
+      "currentGrade": "B",
       "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "pulumi.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e A-)"
+      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
     }
   ],
   "regressed": [],
   "certRotated": [],
-  "sshSplitResolved": [
-    {
-      "domain": "bitbucket.org",
-      "eventType": "sshSplitResolved",
-      "detectedAt": "2026-12-04T06:30:35Z",
-      "previousGrade": "D",
-      "currentGrade": "A-",
-      "previousGroup": "X25519",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "bitbucket.org closed its SSH/HTTPS PQ split by enabling X25519MLKEM768 on HTTPS (:443)"
-    }
-  ]
+  "sshSplitResolved": []
 }
