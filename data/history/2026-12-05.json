@@ -1,0 +1,2351 @@
+{
+  "snapshotDate": "2026-12-05",
+  "generatedAt": "2026-12-05T06:28:18Z",
+  "summary": {
+    "totalScanned": 284,
+    "reachableCount": 284,
+    "hybridPqCount": 240,
+    "hybridPqPercent": 84.5,
+    "nsa256EccLeafCount": 112,
+    "nsa256EccLeafPercent": 39.4,
+    "classicalOnlyCount": 44,
+    "classicalOnlyPercent": 15.5,
+    "sshProbedCount": 4,
+    "sshHybridPqCount": 4,
+    "sshHttpsSplitDomains": [
+      "github.com"
+    ],
+    "gradeDistribution": {
+      "A": 3,
+      "A-": 205,
+      "B": 32,
+      "C": 22,
+      "D": 7,
+      "F": 15
+    },
+    "categoryStats": {
+      "AI Labs": {
+        "total": 35,
+        "reachable": 35,
+        "hybridPq": 35,
+        "nsa256EccLeaf": 20
+      },
+      "Auth \u0026 Identity": {
+        "total": 20,
+        "reachable": 20,
+        "hybridPq": 18,
+        "nsa256EccLeaf": 6
+      },
+      "Banking \u0026 Enterprise": {
+        "total": 35,
+        "reachable": 35,
+        "hybridPq": 23,
+        "nsa256EccLeaf": 4
+      },
+      "Cloud \u0026 CDN": {
+        "total": 32,
+        "reachable": 32,
+        "hybridPq": 27,
+        "nsa256EccLeaf": 19
+      },
+      "DevTools": {
+        "total": 58,
+        "reachable": 58,
+        "hybridPq": 46,
+        "nsa256EccLeaf": 19
+      },
+      "Payments \u0026 FinTech": {
+        "total": 35,
+        "reachable": 35,
+        "hybridPq": 30,
+        "nsa256EccLeaf": 17
+      },
+      "Productivity \u0026 SaaS": {
+        "total": 37,
+        "reachable": 37,
+        "hybridPq": 34,
+        "nsa256EccLeaf": 14
+      },
+      "Security \u0026 GRC": {
+        "total": 32,
+        "reachable": 32,
+        "hybridPq": 27,
+        "nsa256EccLeaf": 13
+      }
+    }
+  },
+  "endpoints": {
+    "1password.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "adobe.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "adyen.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "affirm.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "airtable.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "airwallex.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "aistudio.google.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "akamai.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "algolia.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "amd.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "americanexpress.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "amplitude.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "anduril.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "anthropic.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "api.anthropic.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "api.cloudflare.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "api.github.com": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 42,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "api.openai.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "api.stripe.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "api.x.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "apple.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "asana.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "atlassian.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "auth0.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "aws.amazon.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "azure.microsoft.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "backblaze.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "bankofamerica.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "barclays.co.uk": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "bill.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "bitbucket.org": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "bitwarden.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "bloomberg.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "box.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "braintreepayments.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "braze.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "brex.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "bugcrowd.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "buildkite.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "bunny.net": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "calendly.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "canva.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "capitalone.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "carta.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "cerebras.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "chargebee.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "chase.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "chatgpt.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "checkout.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "chime.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "circleci.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "cisco.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "citibank.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "claude.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "clerk.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "clickhouse.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "clickup.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "cloud.google.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "cloudflare.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "codeberg.org": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "cohere.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "coinbase.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "confluent.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "console.aws.amazon.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "contentful.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "coreweave.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "crates.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "crowdstrike.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "cursor.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "cyberark.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "dashlane.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "databricks.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "datadoghq.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "deel.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "deepmind.google": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "deepseek.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "deno.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "descope.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "digicert.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "digitalocean.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "discord.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "dive.vladyslavpodoliako.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "docker.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "docusign.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "drata.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "dropbox.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "duo.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "dwolla.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "elastic.co": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "elevenlabs.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "entrust.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 88,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 4096"
+    },
+    "epic.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "fastly.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "fidelity.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "figma.com": {
+      "date": "2026-12-05",
+      "grade": "A",
+      "score": 98,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-384"
+    },
+    "fireworks.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "fivetran.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "fly.io": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 44,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "fortinet.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 64,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 4096"
+    },
+    "framer.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "freshworks.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "frontegg.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "fusionauth.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "gcore.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "gemini.google.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "getdbt.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "github.com": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 42,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "gitlab.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "globalsign.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "godaddy.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "goldmansachs.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "gong.io": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "grafana.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "groq.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "gusto.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "hackerone.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "hashicorp.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "heroku.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "hetzner.com": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 44,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "honeycomb.io": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "hsbc.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "hub.docker.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "hubspot.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "huggingface.co": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "ibm.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "ing.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "intel.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "intercom.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "intuit.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "jetbrains.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "jfrog.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "jpmorgan.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "jumpcloud.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "keepersecurity.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "keyfactor.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "kinde.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "klarna.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "klaviyo.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "kraken.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "lambdalabs.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "langchain.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "launchdarkly.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "lemonsqueezy.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "letsencrypt.org": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "linear.app": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "linode.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "llamaindex.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "loom.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "mailchimp.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "mailgun.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "marqeta.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "mastercard.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "mercury.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "midjourney.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "miro.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "mistral.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "mixpanel.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "modal.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "monday.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "mongodb.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "monzo.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "morganstanley.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "mullvad.net": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "n26.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "namecheap.com": {
+      "date": "2026-12-05",
+      "grade": "A",
+      "score": 96,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-384"
+    },
+    "nasdaq.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "neon.tech": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "netflix.com": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 44,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "netlify.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "newrelic.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "notion.so": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "npmjs.org": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "nvidia.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "okta.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "onelogin.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "openai.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "openrouter.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "oracle.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "ovhcloud.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "paddle.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "pagerduty.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "palantir.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "paloaltonetworks.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "payoneer.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "paypal.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "perplexity.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "pinecone.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "pingidentity.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "pkg.go.dev": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "plaid.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "planetscale.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "porkbun.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "posthog.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "postman.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "postmarkapp.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "proton.me": {
+      "date": "2026-12-05",
+      "grade": "A",
+      "score": 98,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 4096"
+    },
+    "pulumi.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "pypi.org": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "qdrant.tech": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "qualys.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "railway.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "ramp.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "rapid7.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "reddit.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "redis.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "render.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "replicate.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "replit.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "resend.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "revolut.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "rippling.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "robinhood.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "rubygems.org": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "runwayml.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "safebase.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sailpoint.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "salesforce.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "sandboxaq.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "sanity.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sap.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "scale.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "scaleway.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "schwab.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sectigo.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 64,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 4096"
+    },
+    "secureframe.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "segment.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sendgrid.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sentinelone.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "sentry.io": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "servicenow.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "shopify.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "signal.org": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "slack.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "snowflake.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "snyk.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sourcegraph.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "spotify.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "sprinto.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "squareup.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "stability.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "stripe.com": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 44,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "stytch.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "substack.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "supabase.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "swift.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "tailscale.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "teleport.dev": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "temporal.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "tenable.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "together.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "transmitsecurity.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "turso.tech": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "tuta.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "twilio.com": {
+      "date": "2026-12-05",
+      "grade": "F",
+      "score": 25,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "P-256",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "typeform.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "ubs.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "unitedhealthgroup.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "upstash.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "vanguard.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "vanta.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "veeva.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "venafi.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "vercel.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "visa.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "vultr.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "wandb.ai": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "wasabi.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "weaviate.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "webflow.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "weights.gg": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "wellsfargo.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "wikipedia.org": {
+      "date": "2026-12-05",
+      "grade": "D",
+      "score": 44,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "wise.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "wiz.io": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "workday.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "workos.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "x.ai": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 89,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "xero.com": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "yubico.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "zapier.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 93,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "zendesk.com": {
+      "date": "2026-12-05",
+      "grade": "A-",
+      "score": 91,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "ECDSA P-256"
+    },
+    "zoom.us": {
+      "date": "2026-12-05",
+      "grade": "B",
+      "score": 86,
+      "hybridPqSupported": true,
+      "negotiatedGroup": "X25519MLKEM768",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "zscaler.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    },
+    "zuora.com": {
+      "date": "2026-12-05",
+      "grade": "C",
+      "score": 62,
+      "hybridPqSupported": false,
+      "negotiatedGroup": "X25519",
+      "leafCertAlgorithm": "RSA 2048"
+    }
+  }
+}
