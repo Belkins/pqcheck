@@ -4,48 +4,20 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Sat, 05 Dec 2026 06:28:18 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 06:28:18 +0000</lastBuildDate>
     <item>
-      <title>[UPGRADE] cisco.com (F -&gt; C)</title>
-      <link>https://pqcheck.vercel.app/r/cisco.com</link>
-      <guid>https://pqcheck.vercel.app/r/cisco.com#2026-12-05-upgraded-C</guid>
-      <pubDate>Sat, 05 Dec 2026 06:28:18 +0000</pubDate>
-      <description>cisco.com upgraded from F (X25519) to C (X25519)</description>
+      <title>[UPGRADE] globalsign.com (F -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
+      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-06-upgraded-B</guid>
+      <pubDate>Sun, 06 Dec 2026 06:28:18 +0000</pubDate>
+      <description>globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -&gt; B)</description>
     </item>
     <item>
-      <title>[UPGRADE] figma.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/figma.com</link>
-      <guid>https://pqcheck.vercel.app/r/figma.com#2026-12-05-upgraded-A</guid>
-      <pubDate>Sat, 05 Dec 2026 06:28:18 +0000</pubDate>
-      <description>figma.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
-    </item>
-    <item>
-      <title>[UPGRADE] sectigo.com (F -&gt; C)</title>
-      <link>https://pqcheck.vercel.app/r/sectigo.com</link>
-      <guid>https://pqcheck.vercel.app/r/sectigo.com#2026-12-05-upgraded-C</guid>
-      <pubDate>Sat, 05 Dec 2026 06:28:18 +0000</pubDate>
-      <description>sectigo.com upgraded from F (X25519) to C (X25519)</description>
-    </item>
-    <item>
-      <title>[UPGRADE] tuta.com (D -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/tuta.com</link>
-      <guid>https://pqcheck.vercel.app/r/tuta.com#2026-12-05-upgraded-A-</guid>
-      <pubDate>Sat, 05 Dec 2026 06:28:18 +0000</pubDate>
-      <description>tuta.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · D -&gt; A-)</description>
-    </item>
-    <item>
-      <title>[CERT ROTATED] figma.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/figma.com</link>
-      <guid>https://pqcheck.vercel.app/r/figma.com#2026-12-05-certRotated-A</guid>
-      <pubDate>Sat, 05 Dec 2026 06:28:18 +0000</pubDate>
-      <description>figma.com rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
-    </item>
-    <item>
-      <title>PQC Internet Pulse (2026-12-05): 84.5% Hybrid PQ across 284 top domains (3 strict Grade A)</title>
+      <title>PQC Internet Pulse (2026-12-06): 84.9% Hybrid PQ across 284 top domains (3 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-05</guid>
-      <pubDate>Sat, 05 Dec 2026 06:28:18 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 240 hybrid PQ (84.5%), 3 strict CNSA 2.0 Grade A, 4 upgrades, 0 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 06:28:18 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 241 hybrid PQ (84.9%), 3 strict CNSA 2.0 Grade A, 1 upgrades, 0 regressions.</description>
     </item>
   </channel>
 </rss>

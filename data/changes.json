@@ -1,81 +1,28 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T06:28:18Z",
-  "snapshotDate": "2026-12-05",
-  "previousDate": "2026-12-04",
+  "generatedAt": "2026-12-06T06:28:18Z",
+  "snapshotDate": "2026-12-06",
+  "previousDate": "2026-12-05",
   "totalTracked": 284,
-  "hybridPqCount": 240,
-  "hybridPqPercent": 84.5,
+  "hybridPqCount": 241,
+  "hybridPqPercent": 84.9,
   "strictACount": 3,
   "upgraded": [
     {
-      "domain": "cisco.com",
+      "domain": "globalsign.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-05T06:28:18Z",
+      "detectedAt": "2026-12-06T06:28:18Z",
       "previousGrade": "F",
-      "currentGrade": "C",
+      "currentGrade": "B",
       "previousGroup": "X25519",
-      "currentGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "cisco.com upgraded from F (X25519) to C (X25519)"
-    },
-    {
-      "domain": "figma.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-05T06:28:18Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "figma.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
-    },
-    {
-      "domain": "sectigo.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-05T06:28:18Z",
-      "previousGrade": "F",
-      "currentGrade": "C",
-      "previousGroup": "X25519",
-      "currentGroup": "X25519",
-      "previousCert": "RSA 4096",
-      "currentCert": "RSA 4096",
-      "verifiedTwice": true,
-      "summary": "sectigo.com upgraded from F (X25519) to C (X25519)"
-    },
-    {
-      "domain": "tuta.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-05T06:28:18Z",
-      "previousGrade": "D",
-      "currentGrade": "A-",
-      "previousGroup": "P-256",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "tuta.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · D -\u003e A-)"
+      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
     }
   ],
   "regressed": [],
-  "certRotated": [
-    {
-      "domain": "figma.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-05T06:28:18Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "figma.com rotated leaf cert from ECDSA P-256 to ECDSA P-384"
-    }
-  ],
+  "certRotated": [],
   "sshSplitResolved": []
 }
