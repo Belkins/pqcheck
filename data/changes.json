@@ -1,28 +1,56 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-06T06:28:18Z",
-  "snapshotDate": "2026-12-06",
-  "previousDate": "2026-12-05",
+  "generatedAt": "2026-12-07T06:40:00Z",
+  "snapshotDate": "2026-12-07",
+  "previousDate": "2026-12-06",
   "totalTracked": 284,
   "hybridPqCount": 241,
-  "hybridPqPercent": 84.9,
-  "strictACount": 3,
+  "hybridPqPercent": 85.2,
+  "strictACount": 4,
   "upgraded": [
     {
-      "domain": "globalsign.com",
+      "domain": "pinecone.io",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-06T06:28:18Z",
-      "previousGrade": "F",
+      "detectedAt": "2026-12-07T06:40:00Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "pinecone.io upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+    }
+  ],
+  "regressed": [
+    {
+      "domain": "paypal.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-07T06:40:00Z",
+      "previousGrade": "A-",
       "currentGrade": "B",
-      "previousGroup": "X25519",
+      "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
+      "summary": "paypal.com regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)"
     }
   ],
-  "regressed": [],
-  "certRotated": [],
+  "certRotated": [
+    {
+      "domain": "pinecone.io",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-07T06:40:00Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "pinecone.io rotated leaf cert from RSA 2048 to ECDSA P-384"
+    }
+  ],
   "sshSplitResolved": []
 }

@@ -4,20 +4,34 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Sun, 06 Dec 2026 06:28:18 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 06:40:00 +0000</lastBuildDate>
     <item>
-      <title>[UPGRADE] globalsign.com (F -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
-      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-06-upgraded-B</guid>
-      <pubDate>Sun, 06 Dec 2026 06:28:18 +0000</pubDate>
-      <description>globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -&gt; B)</description>
+      <title>[REGRESSION] paypal.com (A- -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/paypal.com</link>
+      <guid>https://pqcheck.vercel.app/r/paypal.com#2026-12-07-regressed-B</guid>
+      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
+      <description>paypal.com regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-06): 84.9% Hybrid PQ across 284 top domains (3 strict Grade A)</title>
+      <title>[UPGRADE] pinecone.io (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/pinecone.io</link>
+      <guid>https://pqcheck.vercel.app/r/pinecone.io#2026-12-07-upgraded-A</guid>
+      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
+      <description>pinecone.io upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] pinecone.io (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/pinecone.io</link>
+      <guid>https://pqcheck.vercel.app/r/pinecone.io#2026-12-07-certRotated-A</guid>
+      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
+      <description>pinecone.io rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2026-12-07): 85.2% Hybrid PQ across 284 top domains (4 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-06</guid>
-      <pubDate>Sun, 06 Dec 2026 06:28:18 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 241 hybrid PQ (84.9%), 3 strict CNSA 2.0 Grade A, 1 upgrades, 0 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 241 hybrid PQ (85.2%), 4 strict CNSA 2.0 Grade A, 1 upgrades, 1 regressions.</description>
     </item>
   </channel>
 </rss>
