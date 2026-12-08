@@ -4,34 +4,62 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Mon, 07 Dec 2026 06:40:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 06:30:06 +0000</lastBuildDate>
     <item>
-      <title>[REGRESSION] paypal.com (A- -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/paypal.com</link>
-      <guid>https://pqcheck.vercel.app/r/paypal.com#2026-12-07-regressed-B</guid>
-      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
-      <description>paypal.com regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)</description>
+      <title>[REGRESSION] fidelity.com (B -&gt; C)</title>
+      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
+      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-08-regressed-C</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; C)</description>
     </item>
     <item>
-      <title>[UPGRADE] pinecone.io (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/pinecone.io</link>
-      <guid>https://pqcheck.vercel.app/r/pinecone.io#2026-12-07-upgraded-A</guid>
-      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
-      <description>pinecone.io upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+      <title>[REGRESSION] globalsign.com (B -&gt; F)</title>
+      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
+      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-08-regressed-F</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; F)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] pinecone.io (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/pinecone.io</link>
-      <guid>https://pqcheck.vercel.app/r/pinecone.io#2026-12-07-certRotated-A</guid>
-      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
-      <description>pinecone.io rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+      <title>[REGRESSION] temporal.io (A- -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/temporal.io</link>
+      <guid>https://pqcheck.vercel.app/r/temporal.io#2026-12-08-regressed-B</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>temporal.io regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-07): 85.2% Hybrid PQ across 284 top domains (4 strict Grade A)</title>
+      <title>[UPGRADE] fly.io (D -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/fly.io</link>
+      <guid>https://pqcheck.vercel.app/r/fly.io#2026-12-08-upgraded-A-</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>fly.io enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -&gt; A-)</description>
+    </item>
+    <item>
+      <title>[UPGRADE] npmjs.org (F -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/npmjs.org</link>
+      <guid>https://pqcheck.vercel.app/r/npmjs.org#2026-12-08-upgraded-A-</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>npmjs.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -&gt; A-)</description>
+    </item>
+    <item>
+      <title>[UPGRADE] replicate.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/replicate.com</link>
+      <guid>https://pqcheck.vercel.app/r/replicate.com#2026-12-08-upgraded-A</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>replicate.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] replicate.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/replicate.com</link>
+      <guid>https://pqcheck.vercel.app/r/replicate.com#2026-12-08-certRotated-A</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>replicate.com rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2026-12-08): 84.9% Hybrid PQ across 284 top domains (5 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-07</guid>
-      <pubDate>Mon, 07 Dec 2026 06:40:00 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 241 hybrid PQ (85.2%), 4 strict CNSA 2.0 Grade A, 1 upgrades, 1 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 241 hybrid PQ (84.9%), 5 strict CNSA 2.0 Grade A, 3 upgrades, 3 regressions.</description>
     </item>
   </channel>
 </rss>
