@@ -4,62 +4,48 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Tue, 08 Dec 2026 06:30:06 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 06:36:34 +0000</lastBuildDate>
     <item>
-      <title>[REGRESSION] fidelity.com (B -&gt; C)</title>
-      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
-      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-08-regressed-C</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; C)</description>
-    </item>
-    <item>
-      <title>[REGRESSION] globalsign.com (B -&gt; F)</title>
+      <title>[UPGRADE] globalsign.com (F -&gt; B)</title>
       <link>https://pqcheck.vercel.app/r/globalsign.com</link>
-      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-08-regressed-F</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; F)</description>
+      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-09-upgraded-B</guid>
+      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
+      <description>globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -&gt; B)</description>
     </item>
     <item>
-      <title>[REGRESSION] temporal.io (A- -&gt; B)</title>
+      <title>[UPGRADE] tailscale.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/tailscale.com</link>
+      <guid>https://pqcheck.vercel.app/r/tailscale.com#2026-12-09-upgraded-A</guid>
+      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
+      <description>tailscale.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+    </item>
+    <item>
+      <title>[UPGRADE] temporal.io (B -&gt; A-)</title>
       <link>https://pqcheck.vercel.app/r/temporal.io</link>
-      <guid>https://pqcheck.vercel.app/r/temporal.io#2026-12-08-regressed-B</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>temporal.io regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)</description>
+      <guid>https://pqcheck.vercel.app/r/temporal.io#2026-12-09-upgraded-A-</guid>
+      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
+      <description>temporal.io upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[UPGRADE] fly.io (D -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/fly.io</link>
-      <guid>https://pqcheck.vercel.app/r/fly.io#2026-12-08-upgraded-A-</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>fly.io enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -&gt; A-)</description>
+      <title>[UPGRADE] wikipedia.org (D -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/wikipedia.org</link>
+      <guid>https://pqcheck.vercel.app/r/wikipedia.org#2026-12-09-upgraded-A-</guid>
+      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
+      <description>wikipedia.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -&gt; A-)</description>
     </item>
     <item>
-      <title>[UPGRADE] npmjs.org (F -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/npmjs.org</link>
-      <guid>https://pqcheck.vercel.app/r/npmjs.org#2026-12-08-upgraded-A-</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>npmjs.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -&gt; A-)</description>
+      <title>[CERT ROTATED] tailscale.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/tailscale.com</link>
+      <guid>https://pqcheck.vercel.app/r/tailscale.com#2026-12-09-certRotated-A</guid>
+      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
+      <description>tailscale.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
     </item>
     <item>
-      <title>[UPGRADE] replicate.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/replicate.com</link>
-      <guid>https://pqcheck.vercel.app/r/replicate.com#2026-12-08-upgraded-A</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>replicate.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
-    </item>
-    <item>
-      <title>[CERT ROTATED] replicate.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/replicate.com</link>
-      <guid>https://pqcheck.vercel.app/r/replicate.com#2026-12-08-certRotated-A</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>replicate.com rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
-    </item>
-    <item>
-      <title>PQC Internet Pulse (2026-12-08): 84.9% Hybrid PQ across 284 top domains (5 strict Grade A)</title>
+      <title>PQC Internet Pulse (2026-12-09): 85.9% Hybrid PQ across 284 top domains (6 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-08</guid>
-      <pubDate>Tue, 08 Dec 2026 06:30:06 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 241 hybrid PQ (84.9%), 5 strict CNSA 2.0 Grade A, 3 upgrades, 3 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 243 hybrid PQ (85.9%), 6 strict CNSA 2.0 Grade A, 4 upgrades, 0 regressions.</description>
     </item>
   </channel>
 </rss>

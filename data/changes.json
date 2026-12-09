@@ -1,17 +1,56 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T06:30:06Z",
-  "snapshotDate": "2026-12-08",
-  "previousDate": "2026-12-07",
+  "generatedAt": "2026-12-09T06:36:34Z",
+  "snapshotDate": "2026-12-09",
+  "previousDate": "2026-12-08",
   "totalTracked": 284,
-  "hybridPqCount": 241,
-  "hybridPqPercent": 84.9,
-  "strictACount": 5,
+  "hybridPqCount": 243,
+  "hybridPqPercent": 85.9,
+  "strictACount": 6,
   "upgraded": [
     {
-      "domain": "fly.io",
+      "domain": "globalsign.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-08T06:30:06Z",
+      "detectedAt": "2026-12-09T06:36:34Z",
+      "previousGrade": "F",
+      "currentGrade": "B",
+      "previousGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
+    },
+    {
+      "domain": "tailscale.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-09T06:36:34Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "tailscale.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+    },
+    {
+      "domain": "temporal.io",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-09T06:36:34Z",
+      "previousGrade": "B",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "temporal.io upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)"
+    },
+    {
+      "domain": "wikipedia.org",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-09T06:36:34Z",
       "previousGrade": "D",
       "currentGrade": "A-",
       "previousGroup": "X25519",
@@ -19,89 +58,23 @@
       "previousCert": "ECDSA P-256",
       "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "fly.io enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -\u003e A-)"
-    },
-    {
-      "domain": "npmjs.org",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-08T06:30:06Z",
-      "previousGrade": "F",
-      "currentGrade": "A-",
-      "previousGroup": "X25519",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "npmjs.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e A-)"
-    },
-    {
-      "domain": "replicate.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-08T06:30:06Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "replicate.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "wikipedia.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -\u003e A-)"
     }
   ],
-  "regressed": [
-    {
-      "domain": "fidelity.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-08T06:30:06Z",
-      "previousGrade": "B",
-      "currentGrade": "C",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e C)"
-    },
-    {
-      "domain": "globalsign.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-08T06:30:06Z",
-      "previousGrade": "B",
-      "currentGrade": "F",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
-    },
-    {
-      "domain": "temporal.io",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-08T06:30:06Z",
-      "previousGrade": "A-",
-      "currentGrade": "B",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "temporal.io regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)"
-    }
-  ],
+  "regressed": [],
   "certRotated": [
     {
-      "domain": "replicate.com",
+      "domain": "tailscale.com",
       "eventType": "certRotated",
-      "detectedAt": "2026-12-08T06:30:06Z",
+      "detectedAt": "2026-12-09T06:36:34Z",
       "previousGrade": "A-",
       "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
+      "previousCert": "RSA 2048",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "replicate.com rotated leaf cert from ECDSA P-256 to ECDSA P-384"
+      "summary": "tailscale.com rotated leaf cert from RSA 2048 to ECDSA P-384"
     }
   ],
   "sshSplitResolved": []
