@@ -4,48 +4,83 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Wed, 09 Dec 2026 06:36:34 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 06:36:57 +0000</lastBuildDate>
     <item>
-      <title>[UPGRADE] globalsign.com (F -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
-      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-09-upgraded-B</guid>
-      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
-      <description>globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -&gt; B)</description>
+      <title>[UPGRADE] bankofamerica.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/bankofamerica.com</link>
+      <guid>https://pqcheck.vercel.app/r/bankofamerica.com#2026-12-10-upgraded-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>bankofamerica.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[UPGRADE] tailscale.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/tailscale.com</link>
-      <guid>https://pqcheck.vercel.app/r/tailscale.com#2026-12-09-upgraded-A</guid>
-      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
-      <description>tailscale.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+      <title>[UPGRADE] bitbucket.org (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/bitbucket.org</link>
+      <guid>https://pqcheck.vercel.app/r/bitbucket.org#2026-12-10-upgraded-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>bitbucket.org upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[UPGRADE] temporal.io (B -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/temporal.io</link>
-      <guid>https://pqcheck.vercel.app/r/temporal.io#2026-12-09-upgraded-A-</guid>
-      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
-      <description>temporal.io upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)</description>
+      <title>[UPGRADE] hub.docker.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/hub.docker.com</link>
+      <guid>https://pqcheck.vercel.app/r/hub.docker.com#2026-12-10-upgraded-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>hub.docker.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[UPGRADE] wikipedia.org (D -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/wikipedia.org</link>
-      <guid>https://pqcheck.vercel.app/r/wikipedia.org#2026-12-09-upgraded-A-</guid>
-      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
-      <description>wikipedia.org enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -&gt; A-)</description>
+      <title>[UPGRADE] modal.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/modal.com</link>
+      <guid>https://pqcheck.vercel.app/r/modal.com#2026-12-10-upgraded-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>modal.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] tailscale.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/tailscale.com</link>
-      <guid>https://pqcheck.vercel.app/r/tailscale.com#2026-12-09-certRotated-A</guid>
-      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
-      <description>tailscale.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+      <title>[UPGRADE] sentry.io (B -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/sentry.io</link>
+      <guid>https://pqcheck.vercel.app/r/sentry.io#2026-12-10-upgraded-A-</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>sentry.io upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-09): 85.9% Hybrid PQ across 284 top domains (6 strict Grade A)</title>
+      <title>[CERT ROTATED] bankofamerica.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/bankofamerica.com</link>
+      <guid>https://pqcheck.vercel.app/r/bankofamerica.com#2026-12-10-certRotated-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>bankofamerica.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] bitbucket.org (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/bitbucket.org</link>
+      <guid>https://pqcheck.vercel.app/r/bitbucket.org#2026-12-10-certRotated-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>bitbucket.org rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] databricks.com (B -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/databricks.com</link>
+      <guid>https://pqcheck.vercel.app/r/databricks.com#2026-12-10-certRotated-B</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>databricks.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] hub.docker.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/hub.docker.com</link>
+      <guid>https://pqcheck.vercel.app/r/hub.docker.com#2026-12-10-certRotated-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>hub.docker.com rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] modal.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/modal.com</link>
+      <guid>https://pqcheck.vercel.app/r/modal.com#2026-12-10-certRotated-A</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>modal.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2026-12-10): 85.6% Hybrid PQ across 284 top domains (10 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-09</guid>
-      <pubDate>Wed, 09 Dec 2026 06:36:34 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 243 hybrid PQ (85.9%), 6 strict CNSA 2.0 Grade A, 4 upgrades, 0 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 06:36:57 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 243 hybrid PQ (85.6%), 10 strict CNSA 2.0 Grade A, 5 upgrades, 0 regressions.</description>
     </item>
   </channel>
 </rss>
