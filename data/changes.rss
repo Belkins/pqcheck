@@ -4,48 +4,90 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Fri, 11 Dec 2026 06:36:31 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:33:32 +0000</lastBuildDate>
     <item>
-      <title>[REGRESSION] coreweave.com (A- -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/coreweave.com</link>
-      <guid>https://pqcheck.vercel.app/r/coreweave.com#2026-12-11-regressed-B</guid>
-      <pubDate>Fri, 11 Dec 2026 06:36:31 +0000</pubDate>
-      <description>coreweave.com regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)</description>
+      <title>[UPGRADE] backblaze.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/backblaze.com</link>
+      <guid>https://pqcheck.vercel.app/r/backblaze.com#2026-12-12-upgraded-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>backblaze.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[REGRESSION] replicate.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/replicate.com</link>
-      <guid>https://pqcheck.vercel.app/r/replicate.com#2026-12-11-regressed-A-</guid>
-      <pubDate>Fri, 11 Dec 2026 06:36:31 +0000</pubDate>
-      <description>replicate.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)</description>
+      <title>[UPGRADE] chase.com (C -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/chase.com</link>
+      <guid>https://pqcheck.vercel.app/r/chase.com#2026-12-12-upgraded-B</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>chase.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; B)</description>
     </item>
     <item>
-      <title>[UPGRADE] sectigo.com (C -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/sectigo.com</link>
-      <guid>https://pqcheck.vercel.app/r/sectigo.com#2026-12-11-upgraded-B</guid>
-      <pubDate>Fri, 11 Dec 2026 06:36:31 +0000</pubDate>
-      <description>sectigo.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; B)</description>
+      <title>[UPGRADE] fidelity.com (C -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
+      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-12-upgraded-B</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; B)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] coreweave.com (A- -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/coreweave.com</link>
-      <guid>https://pqcheck.vercel.app/r/coreweave.com#2026-12-11-certRotated-B</guid>
-      <pubDate>Fri, 11 Dec 2026 06:36:31 +0000</pubDate>
-      <description>coreweave.com rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+      <title>[UPGRADE] fireworks.ai (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/fireworks.ai</link>
+      <guid>https://pqcheck.vercel.app/r/fireworks.ai#2026-12-12-upgraded-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>fireworks.ai upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] replicate.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/replicate.com</link>
-      <guid>https://pqcheck.vercel.app/r/replicate.com#2026-12-11-certRotated-A-</guid>
-      <pubDate>Fri, 11 Dec 2026 06:36:31 +0000</pubDate>
-      <description>replicate.com rotated leaf cert from ECDSA P-384 to ECDSA P-256</description>
+      <title>[UPGRADE] jpmorgan.com (C -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/jpmorgan.com</link>
+      <guid>https://pqcheck.vercel.app/r/jpmorgan.com#2026-12-12-upgraded-A-</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>jpmorgan.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; A-)</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-11): 85.9% Hybrid PQ across 284 top domains (9 strict Grade A)</title>
+      <title>[UPGRADE] linear.app (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/linear.app</link>
+      <guid>https://pqcheck.vercel.app/r/linear.app#2026-12-12-upgraded-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>linear.app upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+    </item>
+    <item>
+      <title>[UPGRADE] perplexity.ai (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/perplexity.ai</link>
+      <guid>https://pqcheck.vercel.app/r/perplexity.ai#2026-12-12-upgraded-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>perplexity.ai upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] backblaze.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/backblaze.com</link>
+      <guid>https://pqcheck.vercel.app/r/backblaze.com#2026-12-12-certRotated-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>backblaze.com rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] fireworks.ai (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/fireworks.ai</link>
+      <guid>https://pqcheck.vercel.app/r/fireworks.ai#2026-12-12-certRotated-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>fireworks.ai rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] linear.app (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/linear.app</link>
+      <guid>https://pqcheck.vercel.app/r/linear.app#2026-12-12-certRotated-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>linear.app rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] perplexity.ai (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/perplexity.ai</link>
+      <guid>https://pqcheck.vercel.app/r/perplexity.ai#2026-12-12-certRotated-A</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>perplexity.ai rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2026-12-12): 87.0% Hybrid PQ across 284 top domains (13 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-11</guid>
-      <pubDate>Fri, 11 Dec 2026 06:36:31 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 244 hybrid PQ (85.9%), 9 strict CNSA 2.0 Grade A, 1 upgrades, 2 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 06:33:32 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 247 hybrid PQ (87.0%), 13 strict CNSA 2.0 Grade A, 7 upgrades, 0 regressions.</description>
     </item>
   </channel>
 </rss>
