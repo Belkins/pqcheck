@@ -1,56 +1,81 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T06:33:26Z",
-  "snapshotDate": "2026-12-13",
-  "previousDate": "2026-12-12",
+  "generatedAt": "2026-12-14T06:46:39Z",
+  "snapshotDate": "2026-12-14",
+  "previousDate": "2026-12-13",
   "totalTracked": 284,
-  "hybridPqCount": 246,
-  "hybridPqPercent": 86.6,
+  "hybridPqCount": 249,
+  "hybridPqPercent": 87.7,
   "strictACount": 14,
   "upgraded": [
     {
-      "domain": "digicert.com",
+      "domain": "cisco.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-13T06:33:26Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
+      "detectedAt": "2026-12-14T06:46:39Z",
+      "previousGrade": "C",
+      "currentGrade": "B",
+      "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
-      "currentCert": "RSA 3072",
+      "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "digicert.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "cisco.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e B)"
+    },
+    {
+      "domain": "fidelity.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-14T06:46:39Z",
+      "previousGrade": "C",
+      "currentGrade": "B",
+      "previousGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e B)"
+    },
+    {
+      "domain": "slack.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-14T06:46:39Z",
+      "previousGrade": "C",
+      "currentGrade": "A-",
+      "previousGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "slack.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e A-)"
+    },
+    {
+      "domain": "zscaler.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-14T06:46:39Z",
+      "previousGrade": "C",
+      "currentGrade": "A-",
+      "previousGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "zscaler.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e A-)"
     }
   ],
   "regressed": [
     {
-      "domain": "fidelity.com",
+      "domain": "globalsign.com",
       "eventType": "regressed",
-      "detectedAt": "2026-12-13T06:33:26Z",
+      "detectedAt": "2026-12-14T06:46:39Z",
       "previousGrade": "B",
-      "currentGrade": "C",
+      "currentGrade": "F",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e C)"
+      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
     }
   ],
-  "certRotated": [
-    {
-      "domain": "digicert.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-13T06:33:26Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 3072",
-      "verifiedTwice": true,
-      "summary": "digicert.com rotated leaf cert from RSA 2048 to RSA 3072"
-    }
-  ],
+  "certRotated": [],
   "sshSplitResolved": []
 }
