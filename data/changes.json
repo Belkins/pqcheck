@@ -1,68 +1,108 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-15T06:36:52Z",
-  "snapshotDate": "2026-12-15",
-  "previousDate": "2026-12-14",
+  "generatedAt": "2026-12-16T06:27:09Z",
+  "snapshotDate": "2026-12-16",
+  "previousDate": "2026-12-15",
   "totalTracked": 284,
-  "hybridPqCount": 249,
-  "hybridPqPercent": 87.7,
+  "hybridPqCount": 251,
+  "hybridPqPercent": 88.7,
   "strictACount": 14,
   "upgraded": [
     {
-      "domain": "globalsign.com",
+      "domain": "canva.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-15T06:36:52Z",
-      "previousGrade": "F",
+      "detectedAt": "2026-12-16T06:27:09Z",
+      "previousGrade": "B",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "canva.com upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)"
+    },
+    {
+      "domain": "coreweave.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-16T06:27:09Z",
+      "previousGrade": "B",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
+      "verifiedTwice": true,
+      "summary": "coreweave.com upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)"
+    },
+    {
+      "domain": "fidelity.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-16T06:27:09Z",
+      "previousGrade": "C",
       "currentGrade": "B",
       "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
+      "summary": "fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e B)"
     },
     {
-      "domain": "honeycomb.io",
+      "domain": "sendgrid.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-15T06:36:52Z",
-      "previousGrade": "F",
+      "detectedAt": "2026-12-16T06:27:09Z",
+      "previousGrade": "C",
       "currentGrade": "A-",
-      "previousGroup": "P-256",
+      "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "honeycomb.io enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · F -\u003e A-)"
+      "summary": "sendgrid.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e A-)"
+    },
+    {
+      "domain": "slack.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-16T06:27:09Z",
+      "previousGrade": "C",
+      "currentGrade": "A-",
+      "previousGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "slack.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e A-)"
     }
   ],
   "regressed": [
     {
-      "domain": "fidelity.com",
+      "domain": "globalsign.com",
       "eventType": "regressed",
-      "detectedAt": "2026-12-15T06:36:52Z",
+      "detectedAt": "2026-12-16T06:27:09Z",
       "previousGrade": "B",
-      "currentGrade": "C",
+      "currentGrade": "F",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e C)"
-    },
-    {
-      "domain": "slack.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-15T06:36:52Z",
-      "previousGrade": "A-",
-      "currentGrade": "C",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "slack.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (A- -\u003e C)"
+      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
     }
   ],
-  "certRotated": [],
+  "certRotated": [
+    {
+      "domain": "coreweave.com",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-16T06:27:09Z",
+      "previousGrade": "B",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
+      "verifiedTwice": true,
+      "summary": "coreweave.com rotated leaf cert from ECDSA P-384 to ECDSA P-256"
+    }
+  ],
   "sshSplitResolved": []
 }
