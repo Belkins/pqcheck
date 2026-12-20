@@ -1,67 +1,68 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-19T06:25:12Z",
-  "snapshotDate": "2026-12-19",
-  "previousDate": "2026-12-18",
+  "generatedAt": "2026-12-20T06:26:31Z",
+  "snapshotDate": "2026-12-20",
+  "previousDate": "2026-12-19",
   "totalTracked": 284,
   "hybridPqCount": 254,
-  "hybridPqPercent": 89.8,
-  "strictACount": 14,
+  "hybridPqPercent": 89.4,
+  "strictACount": 13,
   "upgraded": [
     {
-      "domain": "amplitude.com",
+      "domain": "globalsign.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-19T06:25:12Z",
+      "detectedAt": "2026-12-20T06:26:31Z",
       "previousGrade": "F",
-      "currentGrade": "A-",
-      "previousGroup": "P-256",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "amplitude.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · F -\u003e A-)"
-    },
-    {
-      "domain": "api.stripe.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-19T06:25:12Z",
-      "previousGrade": "C",
-      "currentGrade": "A-",
+      "currentGrade": "B",
       "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "api.stripe.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e A-)"
-    },
-    {
-      "domain": "codeberg.org",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-19T06:25:12Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "codeberg.org upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
     }
   ],
-  "regressed": [],
-  "certRotated": [
+  "regressed": [
     {
-      "domain": "codeberg.org",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-19T06:25:12Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
+      "domain": "perplexity.ai",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-20T06:26:31Z",
+      "previousGrade": "A",
+      "currentGrade": "A-",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "codeberg.org rotated leaf cert from ECDSA P-256 to ECDSA P-384"
+      "summary": "perplexity.ai regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
+    },
+    {
+      "domain": "stripe.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-20T06:26:31Z",
+      "previousGrade": "A-",
+      "currentGrade": "D",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519",
+      "previousCert": "ECDSA P-256",
+      "currentCert": "ECDSA P-256",
+      "verifiedTwice": true,
+      "summary": "stripe.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (A- -\u003e D)"
+    }
+  ],
+  "certRotated": [
+    {
+      "domain": "perplexity.ai",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-20T06:26:31Z",
+      "previousGrade": "A",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
+      "verifiedTwice": true,
+      "summary": "perplexity.ai rotated leaf cert from ECDSA P-384 to ECDSA P-256"
     }
   ],
   "sshSplitResolved": []
