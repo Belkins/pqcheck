@@ -1,68 +1,41 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-20T06:26:31Z",
-  "snapshotDate": "2026-12-20",
-  "previousDate": "2026-12-19",
+  "generatedAt": "2026-12-21T06:35:33Z",
+  "snapshotDate": "2026-12-21",
+  "previousDate": "2026-12-20",
   "totalTracked": 284,
   "hybridPqCount": 254,
-  "hybridPqPercent": 89.4,
-  "strictACount": 13,
+  "hybridPqPercent": 89.8,
+  "strictACount": 14,
   "upgraded": [
     {
-      "domain": "globalsign.com",
+      "domain": "frontegg.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-20T06:26:31Z",
-      "previousGrade": "F",
-      "currentGrade": "B",
-      "previousGroup": "X25519",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
-    }
-  ],
-  "regressed": [
-    {
-      "domain": "perplexity.ai",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-20T06:26:31Z",
-      "previousGrade": "A",
-      "currentGrade": "A-",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-384",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "perplexity.ai regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
-    },
-    {
-      "domain": "stripe.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-20T06:26:31Z",
+      "detectedAt": "2026-12-21T06:35:33Z",
       "previousGrade": "A-",
-      "currentGrade": "D",
+      "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
       "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-256",
+      "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "stripe.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (A- -\u003e D)"
+      "summary": "frontegg.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
     }
   ],
+  "regressed": [],
   "certRotated": [
     {
-      "domain": "perplexity.ai",
+      "domain": "frontegg.com",
       "eventType": "certRotated",
-      "detectedAt": "2026-12-20T06:26:31Z",
-      "previousGrade": "A",
-      "currentGrade": "A-",
+      "detectedAt": "2026-12-21T06:35:33Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-384",
-      "currentCert": "ECDSA P-256",
+      "previousCert": "ECDSA P-256",
+      "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "perplexity.ai rotated leaf cert from ECDSA P-384 to ECDSA P-256"
+      "summary": "frontegg.com rotated leaf cert from ECDSA P-256 to ECDSA P-384"
     }
   ],
   "sshSplitResolved": []
