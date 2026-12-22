@@ -1,42 +1,42 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-21T06:35:33Z",
-  "snapshotDate": "2026-12-21",
-  "previousDate": "2026-12-20",
+  "generatedAt": "2026-12-22T06:28:40Z",
+  "snapshotDate": "2026-12-22",
+  "previousDate": "2026-12-21",
   "totalTracked": 284,
   "hybridPqCount": 254,
-  "hybridPqPercent": 89.8,
+  "hybridPqPercent": 89.4,
   "strictACount": 14,
   "upgraded": [
     {
-      "domain": "frontegg.com",
+      "domain": "stripe.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-21T06:35:33Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
+      "detectedAt": "2026-12-22T06:28:40Z",
+      "previousGrade": "D",
+      "currentGrade": "A-",
+      "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "frontegg.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "stripe.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -\u003e A-)"
     }
   ],
-  "regressed": [],
-  "certRotated": [
+  "regressed": [
     {
-      "domain": "frontegg.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-21T06:35:33Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
+      "domain": "globalsign.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-22T06:28:40Z",
+      "previousGrade": "B",
+      "currentGrade": "F",
       "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
+      "currentGroup": "X25519",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "frontegg.com rotated leaf cert from ECDSA P-256 to ECDSA P-384"
+      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
     }
   ],
+  "certRotated": [],
   "sshSplitResolved": []
 }
