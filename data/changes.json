@@ -1,42 +1,41 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T06:28:40Z",
-  "snapshotDate": "2026-12-22",
-  "previousDate": "2026-12-21",
+  "generatedAt": "2026-12-23T06:28:56Z",
+  "snapshotDate": "2026-12-23",
+  "previousDate": "2026-12-22",
   "totalTracked": 284,
-  "hybridPqCount": 254,
-  "hybridPqPercent": 89.4,
+  "hybridPqCount": 255,
+  "hybridPqPercent": 89.8,
   "strictACount": 14,
   "upgraded": [
     {
-      "domain": "stripe.com",
+      "domain": "globalsign.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-22T06:28:40Z",
-      "previousGrade": "D",
-      "currentGrade": "A-",
+      "detectedAt": "2026-12-23T06:28:56Z",
+      "previousGrade": "F",
+      "currentGrade": "B",
       "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "stripe.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · D -\u003e A-)"
-    }
-  ],
-  "regressed": [
-    {
-      "domain": "globalsign.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-22T06:28:40Z",
-      "previousGrade": "B",
-      "currentGrade": "F",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
+      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
+    },
+    {
+      "domain": "paypal.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-23T06:28:56Z",
+      "previousGrade": "B",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "paypal.com upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)"
     }
   ],
+  "regressed": [],
   "certRotated": [],
   "sshSplitResolved": []
 }
