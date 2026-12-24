@@ -1,41 +1,108 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-23T06:28:56Z",
-  "snapshotDate": "2026-12-23",
-  "previousDate": "2026-12-22",
+  "generatedAt": "2026-12-24T06:28:43Z",
+  "snapshotDate": "2026-12-24",
+  "previousDate": "2026-12-23",
   "totalTracked": 284,
   "hybridPqCount": 255,
   "hybridPqPercent": 89.8,
   "strictACount": 14,
   "upgraded": [
     {
-      "domain": "globalsign.com",
+      "domain": "chargebee.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-23T06:28:56Z",
+      "detectedAt": "2026-12-24T06:28:43Z",
       "previousGrade": "F",
       "currentGrade": "B",
-      "previousGroup": "X25519",
+      "previousGroup": "P-256",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
+      "summary": "chargebee.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · F -\u003e B)"
     },
     {
-      "domain": "paypal.com",
+      "domain": "getdbt.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-23T06:28:56Z",
-      "previousGrade": "B",
-      "currentGrade": "A-",
+      "detectedAt": "2026-12-24T06:28:43Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "paypal.com upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)"
+      "summary": "getdbt.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
     }
   ],
-  "regressed": [],
-  "certRotated": [],
+  "regressed": [
+    {
+      "domain": "backblaze.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-24T06:28:43Z",
+      "previousGrade": "A",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
+      "verifiedTwice": true,
+      "summary": "backblaze.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
+    },
+    {
+      "domain": "fidelity.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-24T06:28:43Z",
+      "previousGrade": "B",
+      "currentGrade": "C",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e C)"
+    }
+  ],
+  "certRotated": [
+    {
+      "domain": "backblaze.com",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-24T06:28:43Z",
+      "previousGrade": "A",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
+      "verifiedTwice": true,
+      "summary": "backblaze.com rotated leaf cert from ECDSA P-384 to ECDSA P-256"
+    },
+    {
+      "domain": "contentful.com",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-24T06:28:43Z",
+      "previousGrade": "B",
+      "currentGrade": "B",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "contentful.com rotated leaf cert from RSA 2048 to ECDSA P-384"
+    },
+    {
+      "domain": "getdbt.com",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-24T06:28:43Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "getdbt.com rotated leaf cert from RSA 2048 to ECDSA P-384"
+    }
+  ],
   "sshSplitResolved": []
 }
