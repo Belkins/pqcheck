@@ -4,62 +4,34 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Thu, 24 Dec 2026 06:28:43 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 06:28:45 +0000</lastBuildDate>
     <item>
-      <title>[REGRESSION] backblaze.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/backblaze.com</link>
-      <guid>https://pqcheck.vercel.app/r/backblaze.com#2026-12-24-regressed-A-</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>backblaze.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)</description>
+      <title>[UPGRADE] cohere.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/cohere.com</link>
+      <guid>https://pqcheck.vercel.app/r/cohere.com#2026-12-25-upgraded-A</guid>
+      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
+      <description>cohere.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[REGRESSION] fidelity.com (B -&gt; C)</title>
-      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
-      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-24-regressed-C</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; C)</description>
+      <title>[CERT ROTATED] cohere.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/cohere.com</link>
+      <guid>https://pqcheck.vercel.app/r/cohere.com#2026-12-25-certRotated-A</guid>
+      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
+      <description>cohere.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
     </item>
     <item>
-      <title>[UPGRADE] chargebee.com (F -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/chargebee.com</link>
-      <guid>https://pqcheck.vercel.app/r/chargebee.com#2026-12-24-upgraded-B</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>chargebee.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · F -&gt; B)</description>
+      <title>[CERT ROTATED] postmarkapp.com (A- -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/postmarkapp.com</link>
+      <guid>https://pqcheck.vercel.app/r/postmarkapp.com#2026-12-25-certRotated-A-</guid>
+      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
+      <description>postmarkapp.com rotated leaf cert from ECDSA P-256 to RSA 2048</description>
     </item>
     <item>
-      <title>[UPGRADE] getdbt.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/getdbt.com</link>
-      <guid>https://pqcheck.vercel.app/r/getdbt.com#2026-12-24-upgraded-A</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>getdbt.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
-    </item>
-    <item>
-      <title>[CERT ROTATED] backblaze.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/backblaze.com</link>
-      <guid>https://pqcheck.vercel.app/r/backblaze.com#2026-12-24-certRotated-A-</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>backblaze.com rotated leaf cert from ECDSA P-384 to ECDSA P-256</description>
-    </item>
-    <item>
-      <title>[CERT ROTATED] contentful.com (B -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/contentful.com</link>
-      <guid>https://pqcheck.vercel.app/r/contentful.com#2026-12-24-certRotated-B</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>contentful.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
-    </item>
-    <item>
-      <title>[CERT ROTATED] getdbt.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/getdbt.com</link>
-      <guid>https://pqcheck.vercel.app/r/getdbt.com#2026-12-24-certRotated-A</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>getdbt.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
-    </item>
-    <item>
-      <title>PQC Internet Pulse (2026-12-24): 89.8% Hybrid PQ across 284 top domains (14 strict Grade A)</title>
+      <title>PQC Internet Pulse (2026-12-25): 89.8% Hybrid PQ across 284 top domains (15 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-24</guid>
-      <pubDate>Thu, 24 Dec 2026 06:28:43 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (89.8%), 14 strict CNSA 2.0 Grade A, 2 upgrades, 2 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (89.8%), 15 strict CNSA 2.0 Grade A, 1 upgrades, 0 regressions.</description>
     </item>
   </channel>
 </rss>

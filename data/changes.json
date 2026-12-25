@@ -1,30 +1,17 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T06:28:43Z",
-  "snapshotDate": "2026-12-24",
-  "previousDate": "2026-12-23",
+  "generatedAt": "2026-12-25T06:28:45Z",
+  "snapshotDate": "2026-12-25",
+  "previousDate": "2026-12-24",
   "totalTracked": 284,
   "hybridPqCount": 255,
   "hybridPqPercent": 89.8,
-  "strictACount": 14,
+  "strictACount": 15,
   "upgraded": [
     {
-      "domain": "chargebee.com",
+      "domain": "cohere.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-24T06:28:43Z",
-      "previousGrade": "F",
-      "currentGrade": "B",
-      "previousGroup": "P-256",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "chargebee.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical P-256 · F -\u003e B)"
-    },
-    {
-      "domain": "getdbt.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-24T06:28:43Z",
+      "detectedAt": "2026-12-25T06:28:45Z",
       "previousGrade": "A-",
       "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
@@ -32,68 +19,15 @@
       "previousCert": "RSA 2048",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "getdbt.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "cohere.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
     }
   ],
-  "regressed": [
-    {
-      "domain": "backblaze.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-24T06:28:43Z",
-      "previousGrade": "A",
-      "currentGrade": "A-",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-384",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "backblaze.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
-    },
-    {
-      "domain": "fidelity.com",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-24T06:28:43Z",
-      "previousGrade": "B",
-      "currentGrade": "C",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e C)"
-    }
-  ],
+  "regressed": [],
   "certRotated": [
     {
-      "domain": "backblaze.com",
+      "domain": "cohere.com",
       "eventType": "certRotated",
-      "detectedAt": "2026-12-24T06:28:43Z",
-      "previousGrade": "A",
-      "currentGrade": "A-",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-384",
-      "currentCert": "ECDSA P-256",
-      "verifiedTwice": true,
-      "summary": "backblaze.com rotated leaf cert from ECDSA P-384 to ECDSA P-256"
-    },
-    {
-      "domain": "contentful.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-24T06:28:43Z",
-      "previousGrade": "B",
-      "currentGrade": "B",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "contentful.com rotated leaf cert from RSA 2048 to ECDSA P-384"
-    },
-    {
-      "domain": "getdbt.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-24T06:28:43Z",
+      "detectedAt": "2026-12-25T06:28:45Z",
       "previousGrade": "A-",
       "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
@@ -101,7 +35,20 @@
       "previousCert": "RSA 2048",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "getdbt.com rotated leaf cert from RSA 2048 to ECDSA P-384"
+      "summary": "cohere.com rotated leaf cert from RSA 2048 to ECDSA P-384"
+    },
+    {
+      "domain": "postmarkapp.com",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-25T06:28:45Z",
+      "previousGrade": "A-",
+      "currentGrade": "A-",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "ECDSA P-256",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "postmarkapp.com rotated leaf cert from ECDSA P-256 to RSA 2048"
     }
   ],
   "sshSplitResolved": []
