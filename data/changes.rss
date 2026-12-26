@@ -4,34 +4,55 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Fri, 25 Dec 2026 06:28:45 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 06:26:42 +0000</lastBuildDate>
     <item>
-      <title>[UPGRADE] cohere.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/cohere.com</link>
-      <guid>https://pqcheck.vercel.app/r/cohere.com#2026-12-25-upgraded-A</guid>
-      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
-      <description>cohere.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+      <title>[REGRESSION] globalsign.com (B -&gt; F)</title>
+      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
+      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-26-regressed-F</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; F)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] cohere.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/cohere.com</link>
-      <guid>https://pqcheck.vercel.app/r/cohere.com#2026-12-25-certRotated-A</guid>
-      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
-      <description>cohere.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+      <title>[UPGRADE] fidelity.com (C -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
+      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-26-upgraded-B</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; B)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] postmarkapp.com (A- -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/postmarkapp.com</link>
-      <guid>https://pqcheck.vercel.app/r/postmarkapp.com#2026-12-25-certRotated-A-</guid>
-      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
-      <description>postmarkapp.com rotated leaf cert from ECDSA P-256 to RSA 2048</description>
+      <title>[UPGRADE] sailpoint.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/sailpoint.com</link>
+      <guid>https://pqcheck.vercel.app/r/sailpoint.com#2026-12-26-upgraded-A</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>sailpoint.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-25): 89.8% Hybrid PQ across 284 top domains (15 strict Grade A)</title>
+      <title>[UPGRADE] temporal.io (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/temporal.io</link>
+      <guid>https://pqcheck.vercel.app/r/temporal.io#2026-12-26-upgraded-A</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>temporal.io upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] sailpoint.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/sailpoint.com</link>
+      <guid>https://pqcheck.vercel.app/r/sailpoint.com#2026-12-26-certRotated-A</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>sailpoint.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] temporal.io (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/temporal.io</link>
+      <guid>https://pqcheck.vercel.app/r/temporal.io#2026-12-26-certRotated-A</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>temporal.io rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2026-12-26): 90.1% Hybrid PQ across 284 top domains (17 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-25</guid>
-      <pubDate>Fri, 25 Dec 2026 06:28:45 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (89.8%), 15 strict CNSA 2.0 Grade A, 1 upgrades, 0 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 06:26:42 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (90.1%), 17 strict CNSA 2.0 Grade A, 3 upgrades, 1 regressions.</description>
     </item>
   </channel>
 </rss>

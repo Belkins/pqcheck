@@ -1,54 +1,94 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-25T06:28:45Z",
-  "snapshotDate": "2026-12-25",
-  "previousDate": "2026-12-24",
+  "generatedAt": "2026-12-26T06:26:42Z",
+  "snapshotDate": "2026-12-26",
+  "previousDate": "2026-12-25",
   "totalTracked": 284,
   "hybridPqCount": 255,
-  "hybridPqPercent": 89.8,
-  "strictACount": 15,
+  "hybridPqPercent": 90.1,
+  "strictACount": 17,
   "upgraded": [
     {
-      "domain": "cohere.com",
+      "domain": "fidelity.com",
       "eventType": "upgraded",
-      "detectedAt": "2026-12-25T06:28:45Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
+      "detectedAt": "2026-12-26T06:26:42Z",
+      "previousGrade": "C",
+      "currentGrade": "B",
+      "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "cohere.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
-    }
-  ],
-  "regressed": [],
-  "certRotated": [
-    {
-      "domain": "cohere.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-25T06:28:45Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "cohere.com rotated leaf cert from RSA 2048 to ECDSA P-384"
-    },
-    {
-      "domain": "postmarkapp.com",
-      "eventType": "certRotated",
-      "detectedAt": "2026-12-25T06:28:45Z",
-      "previousGrade": "A-",
-      "currentGrade": "A-",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
       "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "postmarkapp.com rotated leaf cert from ECDSA P-256 to RSA 2048"
+      "summary": "fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e B)"
+    },
+    {
+      "domain": "sailpoint.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-26T06:26:42Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "sailpoint.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+    },
+    {
+      "domain": "temporal.io",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-26T06:26:42Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "temporal.io upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+    }
+  ],
+  "regressed": [
+    {
+      "domain": "globalsign.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-26T06:26:42Z",
+      "previousGrade": "B",
+      "currentGrade": "F",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
+    }
+  ],
+  "certRotated": [
+    {
+      "domain": "sailpoint.com",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-26T06:26:42Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "sailpoint.com rotated leaf cert from RSA 2048 to ECDSA P-384"
+    },
+    {
+      "domain": "temporal.io",
+      "eventType": "certRotated",
+      "detectedAt": "2026-12-26T06:26:42Z",
+      "previousGrade": "A-",
+      "currentGrade": "A",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "ECDSA P-384",
+      "verifiedTwice": true,
+      "summary": "temporal.io rotated leaf cert from RSA 2048 to ECDSA P-384"
     }
   ],
   "sshSplitResolved": []
