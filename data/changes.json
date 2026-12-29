@@ -1,81 +1,54 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28T06:37:21Z",
-  "snapshotDate": "2026-12-28",
-  "previousDate": "2026-12-27",
+  "generatedAt": "2026-12-29T06:28:58Z",
+  "snapshotDate": "2026-12-29",
+  "previousDate": "2026-12-28",
   "totalTracked": 284,
   "hybridPqCount": 255,
-  "hybridPqPercent": 90.1,
-  "strictACount": 17,
+  "hybridPqPercent": 89.8,
+  "strictACount": 19,
   "upgraded": [
     {
-      "domain": "globalsign.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-28T06:37:21Z",
-      "previousGrade": "F",
-      "currentGrade": "B",
-      "previousGroup": "X25519",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
-    },
-    {
-      "domain": "paypal.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-28T06:37:21Z",
-      "previousGrade": "B",
-      "currentGrade": "A-",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "RSA 2048",
-      "verifiedTwice": true,
-      "summary": "paypal.com upgraded from B (X25519MLKEM768) to A- (X25519MLKEM768)"
-    }
-  ],
-  "regressed": [
-    {
       "domain": "codeberg.org",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-28T06:37:21Z",
-      "previousGrade": "A",
-      "currentGrade": "B",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-29T06:28:58Z",
+      "previousGrade": "B",
+      "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "ECDSA P-384",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "codeberg.org regressed from A (X25519MLKEM768) to B (X25519MLKEM768)"
+      "summary": "codeberg.org upgraded from B (X25519MLKEM768) to A (X25519MLKEM768)"
     },
     {
-      "domain": "weights.gg",
-      "eventType": "regressed",
-      "detectedAt": "2026-12-28T06:37:21Z",
+      "domain": "scale.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-29T06:28:58Z",
       "previousGrade": "A-",
-      "currentGrade": "B",
+      "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
+      "previousCert": "RSA 2048",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "weights.gg regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)"
+      "summary": "scale.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
     }
   ],
+  "regressed": [],
   "certRotated": [
     {
-      "domain": "weights.gg",
+      "domain": "scale.com",
       "eventType": "certRotated",
-      "detectedAt": "2026-12-28T06:37:21Z",
+      "detectedAt": "2026-12-29T06:28:58Z",
       "previousGrade": "A-",
-      "currentGrade": "B",
+      "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
+      "previousCert": "RSA 2048",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "weights.gg rotated leaf cert from ECDSA P-256 to ECDSA P-384"
+      "summary": "scale.com rotated leaf cert from RSA 2048 to ECDSA P-384"
     }
   ],
   "sshSplitResolved": []
