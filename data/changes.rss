@@ -4,34 +4,27 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Tue, 29 Dec 2026 06:28:58 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:29:08 +0000</lastBuildDate>
     <item>
-      <title>[UPGRADE] codeberg.org (B -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/codeberg.org</link>
-      <guid>https://pqcheck.vercel.app/r/codeberg.org#2026-12-29-upgraded-A</guid>
-      <pubDate>Tue, 29 Dec 2026 06:28:58 +0000</pubDate>
-      <description>codeberg.org upgraded from B (X25519MLKEM768) to A (X25519MLKEM768)</description>
+      <title>[REGRESSION] namecheap.com (A -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/namecheap.com</link>
+      <guid>https://pqcheck.vercel.app/r/namecheap.com#2026-12-30-regressed-A-</guid>
+      <pubDate>Wed, 30 Dec 2026 06:29:08 +0000</pubDate>
+      <description>namecheap.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[UPGRADE] scale.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/scale.com</link>
-      <guid>https://pqcheck.vercel.app/r/scale.com#2026-12-29-upgraded-A</guid>
-      <pubDate>Tue, 29 Dec 2026 06:28:58 +0000</pubDate>
-      <description>scale.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
+      <title>[CERT ROTATED] namecheap.com (A -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/namecheap.com</link>
+      <guid>https://pqcheck.vercel.app/r/namecheap.com#2026-12-30-certRotated-A-</guid>
+      <pubDate>Wed, 30 Dec 2026 06:29:08 +0000</pubDate>
+      <description>namecheap.com rotated leaf cert from ECDSA P-384 to ECDSA P-256</description>
     </item>
     <item>
-      <title>[CERT ROTATED] scale.com (A- -&gt; A)</title>
-      <link>https://pqcheck.vercel.app/r/scale.com</link>
-      <guid>https://pqcheck.vercel.app/r/scale.com#2026-12-29-certRotated-A</guid>
-      <pubDate>Tue, 29 Dec 2026 06:28:58 +0000</pubDate>
-      <description>scale.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
-    </item>
-    <item>
-      <title>PQC Internet Pulse (2026-12-29): 89.8% Hybrid PQ across 284 top domains (19 strict Grade A)</title>
+      <title>PQC Internet Pulse (2026-12-30): 89.8% Hybrid PQ across 284 top domains (18 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-29</guid>
-      <pubDate>Tue, 29 Dec 2026 06:28:58 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (89.8%), 19 strict CNSA 2.0 Grade A, 2 upgrades, 0 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 06:29:08 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (89.8%), 18 strict CNSA 2.0 Grade A, 0 upgrades, 1 regressions.</description>
     </item>
   </channel>
 </rss>

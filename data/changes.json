@@ -1,54 +1,41 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-29T06:28:58Z",
-  "snapshotDate": "2026-12-29",
-  "previousDate": "2026-12-28",
+  "generatedAt": "2026-12-30T06:29:08Z",
+  "snapshotDate": "2026-12-30",
+  "previousDate": "2026-12-29",
   "totalTracked": 284,
   "hybridPqCount": 255,
   "hybridPqPercent": 89.8,
-  "strictACount": 19,
-  "upgraded": [
+  "strictACount": 18,
+  "upgraded": [],
+  "regressed": [
     {
-      "domain": "codeberg.org",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-29T06:28:58Z",
-      "previousGrade": "B",
-      "currentGrade": "A",
+      "domain": "namecheap.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-30T06:29:08Z",
+      "previousGrade": "A",
+      "currentGrade": "A-",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "ECDSA P-384",
-      "currentCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "codeberg.org upgraded from B (X25519MLKEM768) to A (X25519MLKEM768)"
-    },
-    {
-      "domain": "scale.com",
-      "eventType": "upgraded",
-      "detectedAt": "2026-12-29T06:28:58Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "scale.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "namecheap.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
     }
   ],
-  "regressed": [],
   "certRotated": [
     {
-      "domain": "scale.com",
+      "domain": "namecheap.com",
       "eventType": "certRotated",
-      "detectedAt": "2026-12-29T06:28:58Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
+      "detectedAt": "2026-12-30T06:29:08Z",
+      "previousGrade": "A",
+      "currentGrade": "A-",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
+      "previousCert": "ECDSA P-384",
+      "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "scale.com rotated leaf cert from RSA 2048 to ECDSA P-384"
+      "summary": "namecheap.com rotated leaf cert from ECDSA P-384 to ECDSA P-256"
     }
   ],
   "sshSplitResolved": []
