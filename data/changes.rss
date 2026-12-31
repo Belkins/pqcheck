@@ -4,27 +4,41 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 06:29:08 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:29:53 +0000</lastBuildDate>
     <item>
-      <title>[REGRESSION] namecheap.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/namecheap.com</link>
-      <guid>https://pqcheck.vercel.app/r/namecheap.com#2026-12-30-regressed-A-</guid>
-      <pubDate>Wed, 30 Dec 2026 06:29:08 +0000</pubDate>
-      <description>namecheap.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)</description>
+      <title>[REGRESSION] globalsign.com (B -&gt; F)</title>
+      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
+      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-31-regressed-F</guid>
+      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
+      <description>globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; F)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] namecheap.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/namecheap.com</link>
-      <guid>https://pqcheck.vercel.app/r/namecheap.com#2026-12-30-certRotated-A-</guid>
-      <pubDate>Wed, 30 Dec 2026 06:29:08 +0000</pubDate>
-      <description>namecheap.com rotated leaf cert from ECDSA P-384 to ECDSA P-256</description>
+      <title>[REGRESSION] hub.docker.com (A -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/hub.docker.com</link>
+      <guid>https://pqcheck.vercel.app/r/hub.docker.com#2026-12-31-regressed-A-</guid>
+      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
+      <description>hub.docker.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-30): 89.8% Hybrid PQ across 284 top domains (18 strict Grade A)</title>
+      <title>[UPGRADE] fidelity.com (C -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
+      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-31-upgraded-B</guid>
+      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
+      <description>fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; B)</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] hub.docker.com (A -&gt; A-)</title>
+      <link>https://pqcheck.vercel.app/r/hub.docker.com</link>
+      <guid>https://pqcheck.vercel.app/r/hub.docker.com#2026-12-31-certRotated-A-</guid>
+      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
+      <description>hub.docker.com rotated leaf cert from ECDSA P-384 to ECDSA P-256</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2026-12-31): 90.1% Hybrid PQ across 284 top domains (17 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-30</guid>
-      <pubDate>Wed, 30 Dec 2026 06:29:08 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (89.8%), 18 strict CNSA 2.0 Grade A, 0 upgrades, 1 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (90.1%), 17 strict CNSA 2.0 Grade A, 1 upgrades, 2 regressions.</description>
     </item>
   </channel>
 </rss>

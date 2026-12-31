@@ -1,18 +1,45 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T06:29:08Z",
-  "snapshotDate": "2026-12-30",
-  "previousDate": "2026-12-29",
+  "generatedAt": "2026-12-31T06:29:53Z",
+  "snapshotDate": "2026-12-31",
+  "previousDate": "2026-12-30",
   "totalTracked": 284,
   "hybridPqCount": 255,
-  "hybridPqPercent": 89.8,
-  "strictACount": 18,
-  "upgraded": [],
+  "hybridPqPercent": 90.1,
+  "strictACount": 17,
+  "upgraded": [
+    {
+      "domain": "fidelity.com",
+      "eventType": "upgraded",
+      "detectedAt": "2026-12-31T06:29:53Z",
+      "previousGrade": "C",
+      "currentGrade": "B",
+      "previousGroup": "X25519",
+      "currentGroup": "X25519MLKEM768",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -\u003e B)"
+    }
+  ],
   "regressed": [
     {
-      "domain": "namecheap.com",
+      "domain": "globalsign.com",
       "eventType": "regressed",
-      "detectedAt": "2026-12-30T06:29:08Z",
+      "detectedAt": "2026-12-31T06:29:53Z",
+      "previousGrade": "B",
+      "currentGrade": "F",
+      "previousGroup": "X25519MLKEM768",
+      "currentGroup": "X25519",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
+      "verifiedTwice": true,
+      "summary": "globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e F)"
+    },
+    {
+      "domain": "hub.docker.com",
+      "eventType": "regressed",
+      "detectedAt": "2026-12-31T06:29:53Z",
       "previousGrade": "A",
       "currentGrade": "A-",
       "previousGroup": "X25519MLKEM768",
@@ -20,14 +47,14 @@
       "previousCert": "ECDSA P-384",
       "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "namecheap.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
+      "summary": "hub.docker.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)"
     }
   ],
   "certRotated": [
     {
-      "domain": "namecheap.com",
+      "domain": "hub.docker.com",
       "eventType": "certRotated",
-      "detectedAt": "2026-12-30T06:29:08Z",
+      "detectedAt": "2026-12-31T06:29:53Z",
       "previousGrade": "A",
       "currentGrade": "A-",
       "previousGroup": "X25519MLKEM768",
@@ -35,7 +62,7 @@
       "previousCert": "ECDSA P-384",
       "currentCert": "ECDSA P-256",
       "verifiedTwice": true,
-      "summary": "namecheap.com rotated leaf cert from ECDSA P-384 to ECDSA P-256"
+      "summary": "hub.docker.com rotated leaf cert from ECDSA P-384 to ECDSA P-256"
     }
   ],
   "sshSplitResolved": []
