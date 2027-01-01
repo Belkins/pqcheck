@@ -4,41 +4,55 @@
     <title>PQCheck — Daily PQC Internet Pulse</title>
     <link>https://pqcheck.vercel.app</link>
     <description>Daily live post-quantum TLS 1.3 (RFC 10024 X25519MLKEM768), SSH KEX, and Dec 2 NSA certificate transition feed.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 06:29:53 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:29:52 +0000</lastBuildDate>
     <item>
-      <title>[REGRESSION] globalsign.com (B -&gt; F)</title>
-      <link>https://pqcheck.vercel.app/r/globalsign.com</link>
-      <guid>https://pqcheck.vercel.app/r/globalsign.com#2026-12-31-regressed-F</guid>
-      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
-      <description>globalsign.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -&gt; F)</description>
+      <title>[REGRESSION] signal.org (A- -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/signal.org</link>
+      <guid>https://pqcheck.vercel.app/r/signal.org#2027-01-01-regressed-B</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>signal.org regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[REGRESSION] hub.docker.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/hub.docker.com</link>
-      <guid>https://pqcheck.vercel.app/r/hub.docker.com#2026-12-31-regressed-A-</guid>
-      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
-      <description>hub.docker.com regressed from A (X25519MLKEM768) to A- (X25519MLKEM768)</description>
+      <title>[UPGRADE] brex.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/brex.com</link>
+      <guid>https://pqcheck.vercel.app/r/brex.com#2027-01-01-upgraded-A</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>brex.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[UPGRADE] fidelity.com (C -&gt; B)</title>
-      <link>https://pqcheck.vercel.app/r/fidelity.com</link>
-      <guid>https://pqcheck.vercel.app/r/fidelity.com#2026-12-31-upgraded-B</guid>
-      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
-      <description>fidelity.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · C -&gt; B)</description>
+      <title>[UPGRADE] runwayml.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/runwayml.com</link>
+      <guid>https://pqcheck.vercel.app/r/runwayml.com#2027-01-01-upgraded-A</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>runwayml.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)</description>
     </item>
     <item>
-      <title>[CERT ROTATED] hub.docker.com (A -&gt; A-)</title>
-      <link>https://pqcheck.vercel.app/r/hub.docker.com</link>
-      <guid>https://pqcheck.vercel.app/r/hub.docker.com#2026-12-31-certRotated-A-</guid>
-      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
-      <description>hub.docker.com rotated leaf cert from ECDSA P-384 to ECDSA P-256</description>
+      <title>[CERT ROTATED] brex.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/brex.com</link>
+      <guid>https://pqcheck.vercel.app/r/brex.com#2027-01-01-certRotated-A</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>brex.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
     </item>
     <item>
-      <title>PQC Internet Pulse (2026-12-31): 90.1% Hybrid PQ across 284 top domains (17 strict Grade A)</title>
+      <title>[CERT ROTATED] runwayml.com (A- -&gt; A)</title>
+      <link>https://pqcheck.vercel.app/r/runwayml.com</link>
+      <guid>https://pqcheck.vercel.app/r/runwayml.com#2027-01-01-certRotated-A</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>runwayml.com rotated leaf cert from RSA 2048 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>[CERT ROTATED] signal.org (A- -&gt; B)</title>
+      <link>https://pqcheck.vercel.app/r/signal.org</link>
+      <guid>https://pqcheck.vercel.app/r/signal.org#2027-01-01-certRotated-B</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>signal.org rotated leaf cert from ECDSA P-256 to ECDSA P-384</description>
+    </item>
+    <item>
+      <title>PQC Internet Pulse (2027-01-01): 90.1% Hybrid PQ across 284 top domains (19 strict Grade A)</title>
       <link>https://pqcheck.vercel.app</link>
-      <guid>https://pqcheck.vercel.app/#pulse-2026-12-31</guid>
-      <pubDate>Thu, 31 Dec 2026 06:29:53 +0000</pubDate>
-      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (90.1%), 17 strict CNSA 2.0 Grade A, 1 upgrades, 2 regressions.</description>
+      <guid>https://pqcheck.vercel.app/#pulse-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 06:29:52 +0000</pubDate>
+      <description>Daily live Go 1.26 crypto/tls X25519MLKEM768 scan of 284 endpoints: 255 hybrid PQ (90.1%), 19 strict CNSA 2.0 Grade A, 2 upgrades, 1 regressions.</description>
     </item>
   </channel>
 </rss>
