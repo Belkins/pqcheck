@@ -1,94 +1,68 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-01T06:29:52Z",
-  "snapshotDate": "2027-01-01",
-  "previousDate": "2026-12-31",
+  "generatedAt": "2027-01-02T06:26:25Z",
+  "snapshotDate": "2027-01-02",
+  "previousDate": "2027-01-01",
   "totalTracked": 284,
   "hybridPqCount": 255,
   "hybridPqPercent": 90.1,
-  "strictACount": 19,
+  "strictACount": 20,
   "upgraded": [
     {
-      "domain": "brex.com",
+      "domain": "globalsign.com",
       "eventType": "upgraded",
-      "detectedAt": "2027-01-01T06:29:52Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
+      "detectedAt": "2027-01-02T06:26:25Z",
+      "previousGrade": "F",
+      "currentGrade": "B",
+      "previousGroup": "X25519",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
+      "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "brex.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "globalsign.com enabled hybrid PQ X25519MLKEM768 (upgraded from classical X25519 · F -\u003e B)"
     },
     {
-      "domain": "runwayml.com",
+      "domain": "sentinelone.com",
       "eventType": "upgraded",
-      "detectedAt": "2027-01-01T06:29:52Z",
+      "detectedAt": "2027-01-02T06:26:25Z",
       "previousGrade": "A-",
       "currentGrade": "A",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
+      "previousCert": "ECDSA P-256",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "runwayml.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
+      "summary": "sentinelone.com upgraded from A- (X25519MLKEM768) to A (X25519MLKEM768)"
     }
   ],
   "regressed": [
     {
-      "domain": "signal.org",
+      "domain": "fidelity.com",
       "eventType": "regressed",
-      "detectedAt": "2027-01-01T06:29:52Z",
-      "previousGrade": "A-",
-      "currentGrade": "B",
+      "detectedAt": "2027-01-02T06:26:25Z",
+      "previousGrade": "B",
+      "currentGrade": "C",
       "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "ECDSA P-256",
-      "currentCert": "ECDSA P-384",
+      "currentGroup": "X25519",
+      "previousCert": "RSA 2048",
+      "currentCert": "RSA 2048",
       "verifiedTwice": true,
-      "summary": "signal.org regressed from A- (X25519MLKEM768) to B (X25519MLKEM768)"
+      "summary": "fidelity.com REGRESSED from hybrid PQ X25519MLKEM768 back to classical X25519 (B -\u003e C)"
     }
   ],
   "certRotated": [
     {
-      "domain": "brex.com",
+      "domain": "sentinelone.com",
       "eventType": "certRotated",
-      "detectedAt": "2027-01-01T06:29:52Z",
+      "detectedAt": "2027-01-02T06:26:25Z",
       "previousGrade": "A-",
       "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "brex.com rotated leaf cert from RSA 2048 to ECDSA P-384"
-    },
-    {
-      "domain": "runwayml.com",
-      "eventType": "certRotated",
-      "detectedAt": "2027-01-01T06:29:52Z",
-      "previousGrade": "A-",
-      "currentGrade": "A",
-      "previousGroup": "X25519MLKEM768",
-      "currentGroup": "X25519MLKEM768",
-      "previousCert": "RSA 2048",
-      "currentCert": "ECDSA P-384",
-      "verifiedTwice": true,
-      "summary": "runwayml.com rotated leaf cert from RSA 2048 to ECDSA P-384"
-    },
-    {
-      "domain": "signal.org",
-      "eventType": "certRotated",
-      "detectedAt": "2027-01-01T06:29:52Z",
-      "previousGrade": "A-",
-      "currentGrade": "B",
       "previousGroup": "X25519MLKEM768",
       "currentGroup": "X25519MLKEM768",
       "previousCert": "ECDSA P-256",
       "currentCert": "ECDSA P-384",
       "verifiedTwice": true,
-      "summary": "signal.org rotated leaf cert from ECDSA P-256 to ECDSA P-384"
+      "summary": "sentinelone.com rotated leaf cert from ECDSA P-256 to ECDSA P-384"
     }
   ],
   "sshSplitResolved": []
